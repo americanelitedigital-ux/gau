@@ -1,0 +1,54 @@
+{
+  "_note": "Directory of outside institutions. GAU's own schools come from schools.json. An entry appears on a production build only when relationship is one of the confirmed types, evidence names a signed document, and status is 'approved'. Everything else is visible on staging only.",
+  "relationshipTypes": {
+    "confirmed-partner": { "label": "Confirmed academic partner", "confirmed": true },
+    "collaborating": { "label": "Collaborating institution", "confirmed": true },
+    "alliance-member": { "label": "Alliance member", "confirmed": true },
+    "proposed-partner": { "label": "Proposed partner (not confirmed)", "confirmed": false },
+    "prospective": { "label": "Named in planning only (no relationship)", "confirmed": false },
+    "independent": { "label": "Independent institution (no relationship)", "confirmed": false },
+    "authority": { "label": "Accreditation or degree-awarding authority", "confirmed": false }
+  },
+  "institutions": [
+    {
+      "slug": "university-of-oxford",
+      "name": "University of Oxford",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "relationship": "prospective",
+      "evidence": null,
+      "source": "Named in GAU planning discussions (brief, Nov 2026). No agreement, correspondence or approval is on file.",
+      "status": "pending"
+    },
+    {
+      "slug": "university-of-karachi",
+      "name": "University of Karachi",
+      "country": "Pakistan",
+      "region": "Asia",
+      "relationship": "prospective",
+      "evidence": null,
+      "source": "Named in GAU planning discussions (brief, Nov 2026). No agreement, correspondence or approval is on file.",
+      "status": "pending"
+    },
+    {
+      "slug": "ilma-university",
+      "name": "Ilma University",
+      "country": "Pakistan",
+      "region": "Asia",
+      "relationship": "prospective",
+      "evidence": null,
+      "source": "Named in GAU planning discussions (brief, Nov 2026). No agreement, correspondence or approval is on file.",
+      "status": "pending"
+    },
+    {
+      "slug": "california-bppe",
+      "name": "California Bureau for Private Postsecondary Education (BPPE)",
+      "country": "United States",
+      "region": "North America",
+      "relationship": "authority",
+      "evidence": null,
+      "source": "The live Thinkific footer states GAU is 'not approved by the California BPPE'. Listed for legal review context only.",
+      "status": "pending"
+    }
+  ]
+}

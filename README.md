@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GAU website (staging)
 
-## Getting Started
+The proposed central website for Global Allied Universities Online. Visitors find a course here, then
+enroll and pay on Kajabi or Thinkific, which stay in place.
 
-First, run the development server:
+**Status: local staging only. Not approved for publication.** The move from WordPress to this build is
+pending Dr. Davidson's approval.
+
+## What is in it
+
+- 163 pages: home, catalog, 139 course pages, programs by topic, 7 school profiles, admissions, online
+  learning, about, institutions directory, student sign-in, contact, disclosures, and a staging-only
+  **Review status** page (`/review/`)
+- Course data as listed on the live sites (checked 26 and 27 Nov 2026): 34 Kajabi and 105 Thinkific listings
+- Original illustrations in every image slot until approved photographs are supplied
+
+Nothing is invented. Unwritten or unapproved text shows as a "Content pending" box naming the task that
+tracks it.
+
+## Run it on this computer
+
+Requires Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # first time only
+npm run dev          # live-reloading preview at http://localhost:3000
+npm run build        # staging build into the "out" folder
+npm run preview      # serve the built "out" folder at http://localhost:4173
+npm run qa           # links, layout, accessibility and feature checks (uses installed Microsoft Edge)
+npm run check        # summary of what is still unapproved
+npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How content is approved
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All content lives in `content/`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | Holds |
+| --- | --- |
+| `courses.json` | Courses: title, school, price, platform link, review flags, link-check date |
+| `schools.json` | Schools, profile fields, name check, classification |
+| `institutions.json` | Outside institutions and their documented relationship (if any) |
+| `disclosures.json` | Disclosure wording and proposed level |
+| `media.json` | Image slots, shot briefs, licences |
+| `site.json` | Brand name, operator line, founder name, enrollment steps |
 
-## Learn More
+Each item has a `status` of `pending` or `approved`. To approve one: get written approval from the
+named reviewer, change `status` to `approved` (adding who and when), clear resolved `flags`, then run
+`npm run check:production`.
 
-To learn more about Next.js, take a look at the following resources:
+## Safety rules built into the code
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Staging builds** show a staging bar, review markers (a switch can hide them), and send `noindex`.
+- **Production builds** (`npm run build:production`) include approved items only, and refuse to run while
+  any disclosure, site-wide wording, school name, placeholder or claim on a page is unapproved. Outside
+  institutions need a confirmed relationship, a document on file and approval.
+- Disclosures come from one file and are built into the page templates.
+- Kajabi course buttons go to the store until each offer is matched to its course.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentation
 
-## Deploy on Vercel
+- [docs/GAU-PROJECT-REVIEW.md](docs/GAU-PROJECT-REVIEW.md): progress report for Dr. Davidson
+- [docs/GAU-DECISIONS-FOR-DR-DAVIDSON.md](docs/GAU-DECISIONS-FOR-DR-DAVIDSON.md): decisions and approval tracker
+- `docs/reports/`: Word and PDF versions of both, rebuilt with `npm run reports`
+- [docs/AUDIT.md](docs/AUDIT.md): latest project audit
+- [docs/REVIEW-PACKAGE.md](docs/REVIEW-PACKAGE.md): earlier review package (superseded)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system design, course integration, student and live learning plans, AI
+- [docs/DESIGN.md](docs/DESIGN.md): four-reference analysis and design system
+- [docs/ASSETS.md](docs/ASSETS.md): visual asset inventory and photo rules
+- [docs/TESTING.md](docs/TESTING.md): how to test, latest results
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): hosting, deployment, backups, launch checklist
+- [CHANGELOG.md](CHANGELOG.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Built with
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4. Instrument Serif and Geist fonts.
+Testing: playwright-core with the installed Microsoft Edge, and axe-core.

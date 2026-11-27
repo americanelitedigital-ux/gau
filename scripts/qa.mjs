@@ -1,0 +1,220 @@
+// Quality checks on the built site in /out. Run: npm run qa   (after npm run build)
+//
+//  1. Link check: every internal link and in-page anchor in every page resolves.
+//  2. Browser checks (Microsoft Edge, headless) on key pages at phone, tablet and desktop widths:
+//     page loads, no browser errors, no sideways scrolling, accessibility scan (axe-core, WCAG 2.2 A/AA).
+//  3. Feature checks: search, school filter, hero search, Schools menu, mobile menu, review-marks switch.
+//
+// Results: qa-report/REPORT.md and screenshots in qa-report/screens/. Nothing leaves this computer.
+
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const out = path.join(root, "out");
+const reportDir = path.join(root, "qa-report");
+const PORT = 4174;
+const BASE = `http://localhost:${PORT}`;
+const require = createRequire(import.meta.url);
+
+if (!existsSync(out)) {
+  console.error('No "out" folder. Run "npm run build" first.');
+  process.exit(1);
+}
+rmSync(reportDir, { recursive: true, force: true });
+mkdirSync(path.join(reportDir, "screens"), { recursive: true });
+
+const lines = [];
+const log = (s = "") => {
+  lines.push(s);
+  console.log(s);
+};
+let failures = 0;
+
+// ---------- 1. Link check ----------
+function htmlFiles(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = path.join(dir, f);
+    return statSync(p).isDirectory() ? htmlFiles(p) : f.endsWith(".html") ? [p] : [];
+  });
+}
+const files = htmlFiles(out);
+const idsByFile = new Map(files.map((f) => [f, new Set([...readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+const broken = [];
+let linkCount = 0;
+for (const file of files) {
+  const html = readFileSync(file, "utf8");
+  for (const m of html.matchAll(/\shref="([^"]+)"/g)) {
+    const href = m[1].replace(/&amp;/g, "&");
+    if (/^(https?:|mailto:|tel:)/.test(href) || href.startsWith("/_next/")) continue;
+    linkCount++;
+    const [pathPart, hash] = href.split("#");
+    const clean = pathPart.split("?")[0];
+    let target = file;
+    if (clean) {
+      const rel = clean.startsWith("/") ? clean : path.posix.join(path.relative(out, path.dirname(file)).replaceAll("\\", "/"), clean);
+      const p = path.join(out, rel);
+      target = [p, path.join(p, "index.html"), p + ".html"].find((x) => existsSync(x) && statSync(x).isFile());
+      if (!target) {
+        broken.push(`${path.relative(out, file)} -> ${href}`);
+        continue;
+      }
+    }
+    if (hash && target.endsWith(".html") && !idsByFile.get(target)?.has(hash)) broken.push(`${path.relative(out, file)} -> ${href} (missing #${hash})`);
+  }
+}
+log("# GAU website quality report");
+log(`\nRun on ${new Date().toISOString().slice(0, 16).replace("T", " ")} against the staging build in /out.\n`);
+log("## 1. Link check");
+log(`- Pages scanned: ${files.length}`);
+log(`- Internal links checked: ${linkCount}`);
+log(`- Broken: ${[...new Set(broken)].length}`);
+[...new Set(broken)].slice(0, 30).forEach((b) => log(`  - ${b}`));
+if (broken.length) failures++;
+
+// ---------- Start a local server for the browser checks ----------
+const server = spawn(process.execPath, [path.join(root, "scripts", "preview.mjs")], { env: { ...process.env, PORT: String(PORT) }, stdio: "pipe" });
+await new Promise((resolve) => server.stdout.on("data", (d) => String(d).includes("Preview") && resolve()));
+
+const { chromium } = require("playwright-core");
+const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+
+const PAGES = [
+  "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
+  "/courses/weekend-ai-workflow-implementation-specialist/", "/programs/", "/schools/", "/schools/aeit/", "/schools/psm/",
+  "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/", "/legal/disclosures/", "/review/",
+];
+const WIDTHS = [
+  ["phone", 390, 844],
+  ["tablet", 820, 1180],
+  ["desktop", 1440, 900],
+];
+
+log("\n## 2. Page checks (phone 390px, tablet 820px, desktop 1440px)");
+log("\n| Page | Loads | Browser errors | Sideways scroll | Accessibility issues (desktop) |");
+log("|---|---|---|---|---|");
+const axeDetails = [];
+for (const url of PAGES) {
+  let loads = true;
+  const errors = [];
+  const overflow = [];
+  let axeCount = "n/a";
+  for (const [name, w, h] of WIDTHS) {
+    // Reduced motion: scroll fade-ins are skipped, so the scan measures sections in their final, fully shown state
+    const page = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+    page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
+    page.on("console", (m) => m.type() === "error" && errors.push(`${name}: ${m.text()}`));
+    page.on("response", (r) => r.status() >= 400 && errors.push(`${name}: HTTP ${r.status()} ${r.url().replace(BASE, "")}`));
+    const res = await page.goto(BASE + url, { waitUntil: "networkidle" });
+    if (!res || res.status() !== 200) loads = false;
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > w) overflow.push(`${name} ${sw}px`);
+    if (name !== "tablet") {
+      const file = (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replaceAll("/", "_")) + `-${name}.png`;
+      await page.screenshot({ path: path.join(reportDir, "screens", file), fullPage: name === "desktop" });
+    }
+    if (name === "desktop") {
+      await page.addScriptTag({ content: axeSource });
+      const result = await page.evaluate(async () =>
+        axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }),
+      );
+      axeCount = String(result.violations.length);
+      for (const v of result.violations) axeDetails.push(`${url}: [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length === 1 ? "" : "s"})`);
+    }
+    await page.close();
+  }
+  if (!loads || errors.length || overflow.length || axeCount !== "0") failures++;
+  log(`| ${url} | ${loads ? "yes" : "NO"} | ${errors.length ? errors.slice(0, 2).join("; ") : "none"} | ${overflow.length ? overflow.join(", ") : "none"} | ${axeCount} |`);
+}
+if (axeDetails.length) {
+  log("\nAccessibility issues found:");
+  axeDetails.forEach((d) => log(`- ${d}`));
+}
+
+// ---------- 3. Feature checks ----------
+log("\n## 3. Feature checks");
+const checks = [];
+async function check(name, fn) {
+  try {
+    const detail = await fn();
+    checks.push(`- PASS ${name}${detail ? `: ${detail}` : ""}`);
+  } catch (e) {
+    failures++;
+    checks.push(`- FAIL ${name}: ${e.message.split("\n")[0]}`);
+  }
+}
+const desk = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await check("404 page for an unknown address", async () => {
+  const r = await desk.goto(BASE + "/no-such-page/");
+  if (r.status() !== 404) throw new Error(`status ${r.status()}`);
+  if (!(await desk.getByRole("heading", { name: /couldn.t find/i }).count())) throw new Error("404 heading missing");
+});
+await check("Catalog search finds courses", async () => {
+  await desk.goto(BASE + "/courses/", { waitUntil: "networkidle" });
+  await desk.getByRole("searchbox", { name: /search courses/i }).fill("handoffs");
+  const text = await desk.locator("[aria-live=polite]").first().innerText();
+  if (!/^\d+ of \d+ courses match/.test(text) || text.startsWith("0 ")) throw new Error(text);
+  return text;
+});
+await check("Catalog school filter from a link (?school=guhs)", async () => {
+  await desk.goto(BASE + "/courses/?school=guhs", { waitUntil: "networkidle" });
+  const text = await desk.locator("[aria-live=polite]").first().innerText();
+  if (!text.startsWith("5 of")) throw new Error(text);
+  return text;
+});
+await check("Home search box sends the query to the catalog", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  await desk.locator("#hero-q").fill("decision rights");
+  await Promise.all([desk.waitForURL(/\/courses\/\?q=decision/), desk.getByRole("button", { name: "Search", exact: true }).click()]);
+  await desk.waitForLoadState("networkidle");
+  const text = await desk.locator("[aria-live=polite]").first().innerText();
+  if (text.startsWith("0 ")) throw new Error(text);
+  return text;
+});
+await check("Schools menu opens and lists every school", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  await desk.getByRole("button", { name: "Schools" }).click();
+  const n = await desk.locator("header [id] a[href^='/schools/']:visible").count();
+  if (n < 7) throw new Error(`${n} links`);
+  await desk.keyboard.press("Escape");
+  return `${n} school links`;
+});
+await check("Review-marks switch hides staging markers", async () => {
+  await desk.getByRole("button", { name: /hide review marks/i }).click();
+  const hidden = await desk.evaluate(() => document.documentElement.classList.contains("hide-review"));
+  if (!hidden) throw new Error("class not set");
+});
+await check("Course page enroll button points to the platform", async () => {
+  await desk.goto(BASE + "/courses/guhs-mapping-who-owns-what/", { waitUntil: "networkidle" });
+  const href = await desk.getByRole("link", { name: /enroll on thinkific/i }).getAttribute("href");
+  if (!href?.startsWith("https://professor-daniel-s-site.thinkific.com/courses/guhs-mapping-who-owns-what")) throw new Error(href);
+});
+await check("Kajabi course button goes to the store, not a guessed checkout", async () => {
+  await desk.goto(BASE + "/courses/aeu-telehealth-program-operations/", { waitUntil: "networkidle" });
+  const href = await desk.getByRole("link", { name: /view on the store/i }).getAttribute("href");
+  if (href !== "https://americaneliteuniversity.mykajabi.com/store") throw new Error(href);
+});
+await check("Staging pages tell search engines not to index", async () => {
+  const robots = await desk.locator('meta[name="robots"]').getAttribute("content");
+  if (!/noindex/.test(robots ?? "")) throw new Error(robots);
+});
+const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await check("Mobile menu opens and closes", async () => {
+  await phone.goto(BASE + "/", { waitUntil: "networkidle" });
+  await phone.getByRole("button", { name: /open menu/i }).click();
+  if (!(await phone.getByRole("link", { name: "Programs" }).first().isVisible())) throw new Error("menu links not visible");
+  await phone.getByRole("button", { name: /close menu/i }).click();
+});
+checks.forEach((c) => log(c));
+
+await browser.close();
+server.kill();
+
+log(`\n## Summary\n\n${failures ? `${failures} check group(s) need attention.` : "All checks passed."}`);
+writeFileSync(path.join(reportDir, "REPORT.md"), lines.join("\n") + "\n");
+console.log(`\nReport written to qa-report/REPORT.md`);
+process.exit(failures ? 1 : 0);

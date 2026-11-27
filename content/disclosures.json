@@ -1,0 +1,74 @@
+[
+  {
+    "id": "namesake",
+    "label": "Not an accredited university",
+    "level": "III",
+    "text": "Not an accredited university. School names are used for namesake purposes only; these are not legitimate degree-granting universities and are in the process of seeking recognition.",
+    "source": "Kajabi home page and Thinkific home page, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 issues 1 and 2 ('university' naming; 'seeking recognition')"
+  },
+  {
+    "id": "footer",
+    "label": "Site footer notice",
+    "level": "III",
+    "text": "Online, non-degree professional certificate programs. Not an accredited university and not approved by the California BPPE. Results vary.",
+    "source": "Thinkific home page footer, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 disclosure placements"
+  },
+  {
+    "id": "certificate",
+    "label": "What you receive",
+    "level": "II",
+    "text": "You receive a certificate of completion. This is non-credit, non-degree professional education. It is not accreditation, licensure, academic credit, or CE/CME credit.",
+    "source": "Thinkific home page, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 issue 6 ('Certification' labels)"
+  },
+  {
+    "id": "no-credit",
+    "label": "No academic credit",
+    "level": "II",
+    "text": "These courses do not count toward any university credentials or academic credit. No university credit will be granted for any amount spent on these courses.",
+    "source": "Kajabi home page, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 disclosure placements"
+  },
+  {
+    "id": "skills-only",
+    "label": "Skills course",
+    "level": "II",
+    "text": "This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "source": "Every Kajabi store item, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 disclosure placements"
+  },
+  {
+    "id": "results",
+    "label": "Results vary",
+    "level": "II",
+    "text": "Results vary. These courses do not promise or guarantee income, clients, a job, a promotion, a raise, or any financial result.",
+    "source": "Thinkific weekend intensives page, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 disclosure placements"
+  },
+  {
+    "id": "health",
+    "label": "Health topics",
+    "level": "II",
+    "text": "This course is not a degree, not accreditation, not CE/CME credit, and not medical advice.",
+    "source": "Global University of Health Sciences course pages, 2026-11-26 (paraphrase in the listing report; exact wording to be confirmed)",
+    "status": "pending",
+    "reviewRef": "S7 issue 7 (clinical content); clinical reviewer not yet assigned"
+  },
+  {
+    "id": "exchange",
+    "label": "Exchange policy",
+    "level": "I",
+    "text": "Exchange only, no refunds: one lifetime exchange to a catalog course of equal or lesser value.",
+    "source": "Thinkific weekend intensives page and course pages, 2026-11-26",
+    "status": "pending",
+    "reviewRef": "S7 issue 5 (no-refund policy)"
+  }
+]

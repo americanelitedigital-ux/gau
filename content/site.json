@@ -1,0 +1,43 @@
+{
+  "_note": "Site-wide facts. Every value here was read from the public sites on 2026-11-26. Items with status 'pending' are shown with a review marker on staging and block a production build.",
+  "brand": {
+    "name": "Global Allied Universities Online",
+    "shortName": "Global Allied Universities",
+    "status": "pending",
+    "reviewRef": "Q1 brand name; S7 issue 1 ('university' naming)"
+  },
+  "operator": {
+    "text": "Operated by EntireoPathic University",
+    "status": "pending",
+    "reviewRef": "S7 issue 9 (operating entity)"
+  },
+  "founder": {
+    "name": "Daniel Davidson",
+    "titleAsShownOnLiveSites": "Professor Daniel Shane Sheibani Davidson, MD, MBA",
+    "status": "pending",
+    "reviewRef": "S7 issue 3 (founder titles); R-10 credential verification"
+  },
+  "platforms": {
+    "kajabi": {
+      "label": "American Elite University store (Kajabi)",
+      "siteUrl": "https://americaneliteuniversity.mykajabi.com/",
+      "storeUrl": "https://americaneliteuniversity.mykajabi.com/store"
+    },
+    "thinkific": {
+      "label": "Global Allied Universities Online (Thinkific)",
+      "siteUrl": "https://professor-daniel-s-site.thinkific.com/",
+      "catalogUrl": "https://professor-daniel-s-site.thinkific.com/collections",
+      "signInUrl": "https://professor-daniel-s-site.thinkific.com/users/sign_in"
+    }
+  },
+  "enrollmentSteps": {
+    "_source": "Thinkific home page, 2026-11-26",
+    "status": "pending",
+    "steps": [
+      { "title": "Choose your school", "text": "Pick the school and course that fit your work." },
+      { "title": "Enroll online", "text": "Enrollment is open online; there is no application." },
+      { "title": "Learn at your pace", "text": "Work through the lessons online." },
+      { "title": "Apply it Monday", "text": "Put what you learned to use in your own work." }
+    ]
+  }
+}

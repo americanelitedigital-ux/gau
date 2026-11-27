@@ -1,0 +1,82 @@
+# GAU Decisions and Approvals
+
+Prepared for Dr. Davidson · 27 November 2026
+
+## Summary
+
+The website is ready for your review, and nine decisions stand between it and launch. Each is listed below with
+the options and a recommendation; the final choice is yours. The approval tracker that follows lists every open
+item, its status and who must act.
+
+## Decisions needed from you
+
+| # | Decision | Options | Recommendation |
+| --- | --- | --- | --- |
+| 1 | Website platform | Approve the new Next.js site, or keep WordPress | Approve. It runs on the existing Hostinger plan at no extra cost |
+| 2 | School classifications and names | Classify each of the seven schools; confirm two names (below) | Keep the names used on the live sites unless you are renaming the schools |
+| 3 | Institutions to feature | List an outside institution only with a signed agreement | List none until an agreement exists |
+| 4 | Launch courses | All 139, or a short first group | Launch with a short group whose checkout has been tested |
+| 5 | Logo and photography | Supply GAU's own files, or allow licensed stock photographs | GAU's own first; stock only with a recorded licence, never showing another university |
+| 6 | Website content | Approve or supply mission, school descriptions, founder biography, faculty and contact details | Supply the text; each item shows as "Content pending" today |
+| 7 | Legal review | Appoint a reviewer for disclosures, naming, titles and policies | Appoint before launch; no paid service is engaged without your approval |
+| 8 | Payment verification | Authorize a test purchase and refund on Thinkific, and a Kajabi offer export | Authorize both; they are the last technical checks before launch |
+| 9 | Timeline | Set dates for approvals, staging review and launch | Set dates once decisions 1 to 8 are made |
+
+### The two school names
+
+The live websites and the latest brief spell two schools differently. The website uses the live-site names until
+you decide. If you choose the brief's spelling, the names must also be changed on Kajabi and Thinkific so the
+schools match everywhere.
+
+| School | Name on the live websites | Name in the brief |
+| --- | --- | --- |
+| AEIT | American **Elite** Innovation and Technology Education Institute | American **Lead** Innovation and Technology Education Institute |
+| GUHS | Global University of **Health** Sciences | Global University of **Psychiatric** Sciences |
+
+## Approval tracker
+
+| Item | Current status | Required action |
+| --- | --- | --- |
+| Next.js platform | Awaiting approval | Dr. Davidson |
+| Two school names | Awaiting decision | Dr. Davidson |
+| School classifications | Awaiting confirmation | Dr. Davidson |
+| Institutional partnerships | Awaiting agreements | Authorized parties |
+| Launch course selection | Awaiting decision | Dr. Davidson |
+| Kajabi checkout links | Awaiting offer export | Kajabi administrator |
+| Thinkific payments | Awaiting verification | Thinkific administrator |
+| Legal disclosures (8 notices) | Awaiting review | Legal reviewer |
+| University naming | Awaiting legal review | Legal reviewer |
+| Official logo | Awaiting asset | GAU |
+| Official photographs | Awaiting assets | GAU |
+| Launch timeline | Awaiting decision | Dr. Davidson |
+| Legal reviewer appointment | Awaiting decision | Dr. Davidson |
+| Brand name ("Global Allied Universities Online") | Awaiting legal review | Dr. Davidson and legal reviewer |
+| Operator line ("Operated by EntireoPathic University") | Awaiting legal review | Legal reviewer |
+| Founder and faculty titles and credentials | Awaiting verification | Dr. Davidson |
+| Mission and school descriptions | Awaiting content | Dr. Davidson |
+| Founder biography and portrait | Awaiting content | Dr. Davidson |
+| Contact details | Awaiting confirmation | Dr. Davidson |
+| Enrollment steps wording | Awaiting review | Legal reviewer |
+| Health-topic courses | Awaiting review | Clinical reviewer (not yet appointed) |
+| Refund and exchange terms for Kajabi courses | Awaiting verification | Kajabi administrator |
+| Privacy, terms, refund and accessibility policies | Awaiting content | Legal reviewer |
+| Permission to use licensed stock photographs | Awaiting decision | Dr. Davidson |
+| Live classes, single sign-in and student dashboard | Awaiting decision (plan and budget) | Dr. Davidson |
+| Staging review on a password-protected address | Awaiting access | Hostinger account holder |
+
+## Items blocking publication
+
+The website's public build refuses to run while any of these 15 items is open:
+
+1. Eight disclosure notices: not accredited; footer notice; certificate of completion; no academic credit;
+   skills only; results vary; health topics; exchange only.
+2. Four pieces of site-wide wording: brand name, operator line, founder titles, enrollment steps.
+3. Two school names: AEIT and GUHS.
+4. Launch courses: none approved yet.
+
+## How to give an approval
+
+1. Reply in writing for each item, naming what you approve.
+2. The developer marks the item approved in the website's content files, recording who approved it and when.
+3. The website's own check then shows what is still open. When nothing is, the site can be uploaded to a
+   password-protected staging address for your final review, and only then to the main domain.

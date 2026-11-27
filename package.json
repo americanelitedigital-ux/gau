@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "node scripts/build.mjs",
+    "build:production": "node scripts/build.mjs --production",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check-content.mjs",
+    "check:production": "node scripts/check-content.mjs --production",
+    "lint": "eslint",
+    "qa": "node scripts/qa.mjs",
+    "reports": "node scripts/make-reports.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -18,8 +23,12 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "docx": "^9.16.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "marked": "^18.3.0",
+    "playwright-core": "^1.65.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

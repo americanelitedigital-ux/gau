@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { ExternalLink } from "@/components/icons";
+import { Monogram } from "@/components/monogram";
+import { PageHero } from "@/components/page-hero";
+import { site } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Student sign-in",
+  description: "Find the right sign-in page for the platform where you enrolled.",
+};
+
+export default function SignInPage() {
+  const options = [
+    {
+      slug: "aeu",
+      heading: "I enrolled in an American Elite University course",
+      body: "These courses are on Kajabi. Sign in from the American Elite University site.",
+      href: site.platforms.kajabi.siteUrl,
+      cta: "Go to the American Elite University site",
+      platform: "Kajabi",
+    },
+    {
+      slug: null,
+      heading: "I enrolled in a course from another school",
+      body: "These courses, including the weekend intensives, are on Thinkific.",
+      href: site.platforms.thinkific.signInUrl,
+      cta: "Sign in on Thinkific",
+      platform: "Thinkific",
+    },
+  ];
+  return (
+    <>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { label: "Student sign-in" }]}
+        eyebrow="Student sign-in"
+        title={
+          <>
+            Welcome <em className="text-gradient-gold pr-1">back</em>
+          </>
+        }
+        lead="Courses are on two platforms, and each has its own account. Your sign-in for one does not work on the other."
+      />
+      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <ul className="grid gap-5 md:grid-cols-2">
+          {options.map((o) => (
+            <li key={o.platform} className="flex flex-col rounded-3xl border border-line bg-white p-8 shadow-sm">
+              <div className="flex items-center gap-3">
+                <Monogram slug={o.slug} />
+                <span className="rounded-full bg-paper-deep px-3 py-1 text-sm font-medium text-ink-muted">{o.platform}</span>
+              </div>
+              <h2 className="mt-6 text-3xl text-ink">{o.heading}</h2>
+              <p className="mt-3 text-ink-muted">{o.body}</p>
+              <a
+                href={o.href}
+                rel="noopener"
+                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 font-semibold text-white no-underline transition hover:bg-navy-700"
+              >
+                {o.cta}
+                <ExternalLink className="size-4" />
+                <span className="sr-only">(opens the {o.platform} website)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-center text-ink-muted">
+          Not sure where you enrolled? Look for the welcome email from your course. It comes from the platform you used.
+        </p>
+      </div>
+    </>
+  );
+}

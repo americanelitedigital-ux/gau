@@ -1,0 +1,122 @@
+# GAU Website Project: Progress Report
+
+Prepared for Dr. Davidson · 27 November 2026
+
+## Summary
+
+The new GAU website is built, tested and saved, and it is ready for your review. It is not published, and it
+cannot be published until you and a legal reviewer approve 15 items. Nothing on the live websites, the payment
+systems or the hosting has been changed, and no money has been spent.
+
+## 1. Work completed
+
+| Area | What was done | Status |
+| --- | --- | --- |
+| Assessment | Public websites reviewed; products, disclosures and risks recorded | Completed |
+| Website | 161-page site built and redesigned (139 course pages, 7 school profiles and the main pages) | Completed |
+| Course data | All 139 live listings recorded in one course list; 105 Thinkific links checked | Completed |
+| Safeguards | Unapproved content is marked and cannot be published | Completed |
+| Testing | Links, layouts, accessibility and features tested in Microsoft Edge | Completed |
+| Documentation | Architecture, design, assets, testing, deployment and this report | Completed |
+| Version control | Work saved as a local Git checkpoint (not uploaded anywhere) | Completed |
+
+## 2. What the original assessment found
+
+- **GAU is already selling.** 139 priced courses are listed: 34 on Kajabi (mostly $1,999) and 105 on Thinkific
+  (mostly $99, plus three $2,000 weekend intensives).
+- **The main domain is empty.** globalallieduniversities.com shows only a default WordPress page.
+- **Payments are unverified.** Thinkific's payment connection was reported incomplete; no checkout has been tested.
+- **The word "university" is the main legal risk.** Course titles say "Online University Course" while the same
+  sites say the schools are "not legitimate degree-granting universities".
+- **No outside partner is evidenced.** Every school on the live sites is described as a namesake.
+
+## 3. Why Next.js was proposed
+
+The WordPress install held no content, so replacing it loses nothing. Next.js was proposed for four reasons:
+
+- **One course list builds every course page**, so titles and prices stay consistent across 139 pages.
+- **Disclosures are built into every course and school page**, so none can be left off by mistake.
+- **Nothing goes live without approval:** the public build refuses to run while any item is unapproved.
+- **It runs as plain files on the existing Hostinger plan**, with no server, database or new subscription.
+
+Kajabi and Thinkific stay in place for checkout and course delivery.
+
+## 4. What the new website contains
+
+| Section | Contents |
+| --- | --- |
+| Home | Search, picture mosaic, "Start here" pathways, all seven schools, audience tracks, featured courses |
+| Courses | Searchable catalog with school and price filters; 139 individual course pages |
+| Programs | 30 core topics, each with its audience versions, plus weekend intensives and flagship programs |
+| Schools | Profiles of the flagship and six schools: overview, programs, faculty, admissions, contact, resources |
+| Admissions | How enrollment works, a price summary, what students receive, the exchange policy |
+| Online learning | How courses are delivered today; live classes and student accounts shown as not yet available |
+| About | GAU at a glance, legal status, mission, founder and faculty (pending your text) |
+| Institutions | GAU's schools; outside institutions only when a signed agreement is on file |
+| Sign-in, Contact, Disclosures | Routes each student to the right platform; contact details pending; all notices in one place |
+
+## 5. How the redesign improves the presentation
+
+The design combines the strongest traits of four institutions without copying any of them:
+
+- **UCLA:** a two-row menu and a picture mosaic with gold caption bars.
+- **UC San Diego:** large "Start here" panels for each way into the site.
+- **UC San Diego Extended Studies:** search at the top of the home page, with courses and programs as the main
+  entry points.
+- **University of Oxford:** heritage serif headings, deep navy, a crest and library imagery.
+
+GAU keeps its own colours from the brief: navy, antique gold, burgundy, emerald and academic white. Each school
+has its own colour and badge. Until official photographs are supplied, 17 image places show original
+illustrations, so no other institution's buildings or people appear as if they were GAU's.
+
+## 6. Testing completed
+
+All tests were rerun on 27 November 2026 against the current build.
+
+| Test | Result |
+| --- | --- |
+| Internal links | 8,973 checked, 0 broken |
+| Pages at phone, tablet and desktop widths | 17 key pages: all load, no errors, no sideways scrolling |
+| Accessibility (WCAG 2.2 AA rules) | 0 issues |
+| Features (search, filters, menus, enroll links, search-engine blocking) | 10 of 10 pass |
+| Code checks | 0 errors |
+| Public build safeguard | Correctly refuses to run (15 items open) |
+
+Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the real host.
+
+## 7. What remains incomplete
+
+| Item | Status | Depends on |
+| --- | --- | --- |
+| Thinkific payment test | Blocked | Thinkific account owner |
+| Kajabi checkout links matched to courses | Awaiting external information | Kajabi administrator's offer export |
+| Disclosure wording and "university" naming | Blocked | Legal reviewer (not yet appointed) |
+| Two school names | Awaiting Dr. Davidson's decision | Dr. Davidson |
+| Mission, school descriptions, founder biography, faculty, contact details | Awaiting Dr. Davidson's approval | Dr. Davidson |
+| Official logo and photographs | Awaiting external information | GAU |
+| Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
+| Contact form | Not implemented | Consent wording and Brevo set-up approval |
+| Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
+
+## 8. Approvals required
+
+Fifteen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
+founder titles, enrollment steps), 2 school names, and the choice of launch courses. The site enforces this list;
+the public version cannot be built while any item is open.
+
+## 9. Information and access needed
+
+| From | What |
+| --- | --- |
+| Dr. Davidson | Decisions in the companion document; approved text for mission, schools, biography, faculty and contact |
+| Thinkific account owner | One test purchase and refund |
+| Kajabi administrator | Export of the offer list (Sales, then Offers) |
+| Legal reviewer | Review of disclosures, naming, titles and policies |
+| GAU | Official logo files and photographs, with permission to publish |
+| Hostinger account holder | Confirmation of the plan and access for a password-protected staging address |
+
+## 10. Decisions for Dr. Davidson
+
+Nine decisions are set out in **GAU Decisions and Approvals**, with options and a recommendation for each:
+platform, school classifications and names, institutions to feature, launch courses, logo and photography,
+website content, legal review, payment verification, and timeline.

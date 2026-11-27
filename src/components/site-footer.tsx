@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { site } from "@/lib/content";
+import { isStaging } from "@/lib/site-mode";
+import { DisclosureText } from "./disclosure";
+import { Crest } from "./icons";
+import { Claim } from "./review";
+
+const COLUMNS = [
+  {
+    heading: "Learn",
+    links: [
+      { href: "/courses/", label: "Course catalog" },
+      { href: "/programs/", label: "Programs" },
+      { href: "/schools/", label: "Our schools" },
+      { href: "/admissions/", label: "Admissions" },
+      { href: "/online-learning/", label: "Online learning" },
+    ],
+  },
+  {
+    heading: "About",
+    links: [
+      { href: "/about/", label: "About GAU" },
+      { href: "/institutions/", label: "Institutions" },
+      { href: "/contact/", label: "Contact" },
+      { href: "/sign-in/", label: "Student sign-in" },
+    ],
+  },
+  {
+    heading: "Policies",
+    links: [{ href: "/legal/disclosures/", label: "Disclosures" }],
+  },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className={`on-dark relative mt-auto overflow-hidden bg-navy-950 text-white/75 ${isStaging ? "pb-16" : ""}`}>
+      <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
+          <div className="sm:col-span-3 lg:col-span-1">
+            <div className="flex items-center gap-3">
+              <Crest />
+              <p className="font-display text-2xl text-white">
+                <Claim status={site.brand.status as "pending"} reviewRef={site.brand.reviewRef}>
+                  {site.brand.name}
+                </Claim>
+              </p>
+            </div>
+            <p className="mt-3 text-sm">
+              <Claim status={site.operator.status as "pending"} reviewRef={site.operator.reviewRef}>
+                {site.operator.text}
+              </Claim>
+            </p>
+            <DisclosureText id="footer" className="mt-5 max-w-md text-sm leading-relaxed text-white/60" />
+          </div>
+          {COLUMNS.map((col) => (
+            <nav key={col.heading} aria-label={col.heading}>
+              <h2 className="font-sans text-xs font-semibold tracking-[0.18em] text-gold uppercase">{col.heading}</h2>
+              <ul className="mt-4 space-y-1">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="inline-flex min-h-10 items-center text-white/75 no-underline transition-colors hover:text-white">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
+          <p>Accessible design: WCAG 2.2 AA target</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

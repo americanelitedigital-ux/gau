@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  GAU design tokens. Palette from the brief: navy, antique gold, burgundy, emerald, academic white.
+  Contrast checked against WCAG 2.2 AA (4.5:1 for body text):
+    ink #0c1a33 on paper #faf8f3 ............ ~16:1
+    ink-muted #4b5468 on paper .............. ~7:1
+    gold-ink #7a5c1e on paper ............... ~5.8:1  (gold for text on light backgrounds)
+    gold #c9a45c on navy-950 #070f1e ........ ~8:1    (gold for text on dark backgrounds)
+    burgundy #7b1e2b on white ............... ~9.5:1
+    emerald #0f5c45 on white ................ ~7.4:1
+  Bright gold is never used for text on light backgrounds.
+*/
+@theme {
+  --color-navy-950: #070f1e;
+  --color-navy-900: #0c1a33;
+  --color-navy-800: #142647;
+  --color-navy-700: #1f3561;
+  --color-gold: #c9a45c;
+  --color-gold-soft: #e5d3a8;
+  --color-gold-ink: #7a5c1e;
+  --color-burgundy: #7b1e2b;
+  --color-burgundy-tint: #f8ecee;
+  --color-emerald: #0f5c45;
+  --color-emerald-tint: #e6f2ec;
+  --color-paper: #faf8f3;
+  --color-paper-deep: #f2eee5;
+  --color-ink: #0c1a33;
+  --color-ink-muted: #4b5468;
+  --color-line: #e5dfd2;
+  --color-review: #fff4cc;
+  --color-review-line: #b8860b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--r, 0deg));
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 9.5rem; /* keeps focused elements clear of the sticky header and section menus (WCAG 2.4.11) */
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "cv11";
+  }
+  /* Display headings: serif, as the brief specifies */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy-950);
+  }
+  /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 3px solid var(--color-navy-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold-soft);
+  }
+}
+
+/* ---------- Decorative backgrounds ---------- */
+@utility bg-mesh {
+  background:
+    radial-gradient(55% 60% at 12% 0%, rgb(201 164 92 / 0.22), transparent 65%),
+    radial-gradient(45% 55% at 95% 10%, rgb(15 92 69 / 0.38), transparent 65%),
+    radial-gradient(60% 70% at 75% 110%, rgb(123 30 43 / 0.45), transparent 60%),
+    var(--color-navy-950);
+}
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 80%);
+}
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(rgb(12 26 51 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(12 26 51 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+@utility text-gradient-gold {
+  background: linear-gradient(100deg, #f1e2bd 0%, #c9a45c 45%, #e5d3a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Scroll reveal (no JavaScript; browsers without support simply show the content) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      /* fully visible as soon as the element has fully entered the screen, so nothing can stay faded */
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Review markers (staging only) ---------- */
+/* Words awaiting approval get a dotted amber underline. "Hide review marks" in the staging bar removes them. */
+.claim-pending {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #e3a90b;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+.pending-box {
+  border: 1.5px dashed rgb(184 134 11 / 0.55);
+  background: repeating-linear-gradient(-45deg, rgb(255 244 204 / 0.55) 0 10px, rgb(255 244 204 / 0.25) 10px 20px);
+}
+html.hide-review .claim-pending {
+  text-decoration: none;
+}
+html.hide-review .review-only {
+  display: none !important;
+}
+html.hide-review .pending-box {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-deep);
 }
