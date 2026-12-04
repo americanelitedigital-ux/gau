@@ -1,7 +1,29 @@
 # Deployment and launch readiness
 
-**Current state:** local staging only. Nothing has been uploaded, and no live site, payment system or DNS
-record has been changed. Deployment needs Dr. Davidson's written approval.
+**Current state:** the **staging** build is online as a review preview at https://gau-chi.vercel.app/
+(Vercel). It is not the launch: the GAU domain, the live WordPress, Kajabi and Thinkific sites, the payment
+systems and DNS are unchanged. A production deployment needs Dr. Davidson's written approval.
+
+## Online preview (Vercel)
+
+Checked 5 Dec 2026:
+
+| Check | Result |
+| --- | --- |
+| Build served | Staging (staging bar on every page, Review status page at `/review/`), including the 4 Dec seals, portrait and unlabelled photos |
+| Search engines | `noindex, nofollow` meta tag on pages; `robots.txt` disallows all |
+| Unknown address | Returns the site's 404 page with status 404 |
+| HTTPS | Yes, with HSTS (Vercel default) |
+| `.htaccess` rules | **Not applied.** Vercel ignores Apache files, so the `X-Robots-Tag: noindex` header and the three security headers are missing on the preview. A `vercel.json` with the same headers would restore them; not added yet |
+| Access | Open to anyone with the link. Password protection on Vercel needs a paid option |
+
+Notes:
+- Vercel's free (Hobby) plan is limited to non-commercial use. The Vercel plan in use is unconfirmed; launch is
+  planned on the existing Hostinger plan.
+- If the Vercel project is linked to the GitHub repository, every push to `main` redeploys the preview.
+  Whether it is linked has not been checked from here.
+- A production build must never be deployed to the preview address: the production gate refuses unapproved
+  content, and the staging restrictions stay in place until Dr. Davidson approves launch.
 
 ## Hosting requirements
 
@@ -29,7 +51,7 @@ upload can also be put back by re-uploading the earlier `out/` folder.
 
 | What | How | When |
 | --- | --- | --- |
-| Website code and content | Git repository (this folder), plus a private remote such as GitHub, once one is approved | Every change |
+| Website code and content | Git repository (this folder), pushed to GitHub at americanelitedigital-ux/gau (currently public) | Every change |
 | Built site | Zip of `out/` named with the date | Every release |
 | WordPress before cutover | Hostinger full backup and download | Once, before cutover |
 | Course and sales data | Kajabi and Thinkific report exports | Monthly |
@@ -49,7 +71,8 @@ Status key: **Completed** · **Ready for approval** · **Awaiting external acces
 | Backup strategy | Git checkpoint taken; release zip and pre-cutover WordPress backup steps written | Ready for approval |
 | Environment variables | One: `NEXT_PUBLIC_SITE_MODE` (set by `scripts/build.mjs`). No API keys or secrets exist in the project | Completed |
 | Security checks | No server code, database or login; `.htaccess` sets no folder listings and three security headers; outside links go only to Kajabi and Thinkific | Completed |
-| SEO and indexing | Staging: `noindex` on all 161 pages, `robots.txt` disallows all, `X-Robots-Tag` header. Production: indexing allowed, sitemap of 157 URLs | Completed (staging); not authorized for publication |
+| SEO and indexing | Staging: `noindex` on all 161 pages, `robots.txt` disallows all, `X-Robots-Tag` header on Apache (not on the Vercel preview, see above). Production: indexing allowed, sitemap of 157 URLs | Completed (staging); not authorized for publication |
+| Online preview | Staging build on Vercel at gau-chi.vercel.app; open to anyone with the link | Completed (staging); access decision pending |
 | Course links | Thinkific: 105 listing links answer. Kajabi: buttons go to the store until offers are matched | Awaiting external access |
 | Forms | Two search forms only. Contact or enquiry form not built (needs consent wording and Brevo approval) | Not implemented |
 | Student login | Sign-in page routes students to Kajabi or Thinkific. No GAU account, SSO or dashboard | Not implemented |
@@ -74,5 +97,5 @@ Status key: **Completed** · **Ready for approval** · **Awaiting external acces
 | 11 | Privacy, terms, refund and accessibility policies written and approved | Legal reviewer | Blocked |
 | 12 | `npm run check:production` passes | Developer | Blocked by items 1 to 11 |
 | 13 | `npm run qa` passes on the production build | Developer | Ready (passes on staging) |
-| 14 | Staging subdomain review signed off | Dr. Davidson | Not started |
+| 14 | Preview review signed off (gau-chi.vercel.app now; a protected Hostinger address for the final check) | Dr. Davidson | Preview online; review not started |
 | 15 | WordPress backup taken, then cutover | Developer | Not started |

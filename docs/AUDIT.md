@@ -5,6 +5,8 @@
 > **Update, 28 Nov 2026:** the 16 illustrated image places now hold licensed photographs, and the production
 > gate counts 16 blocking items (photo approval added). **Update, 4 Dec 2026:** GAU and school seals added (17th
 > blocking item), founder portrait added, labels removed from photos. Current test results are in TESTING.md.
+> **Update, 5 Dec 2026:** the staging build is online at https://gau-chi.vercel.app/. The page tags and
+> `robots.txt` protect it; the `.htaccess` headers do not apply there (see DEPLOYMENT.md).
 
 ## Result
 

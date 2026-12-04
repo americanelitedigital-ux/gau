@@ -1,12 +1,19 @@
 # GAU Website Project: Progress Report
 
-Prepared for Dr. Davidson · 28 November 2026, updated 4 December 2026
+Prepared for Dr. Davidson · 28 November 2026, updated 5 December 2026
 
 ## Summary
 
-The new GAU website is built, tested and saved, and it is ready for your review. It is not published, and it
-cannot be published until you and a legal reviewer approve 17 items. Nothing on the live websites, the payment
-systems or the hosting has been changed, and no money has been spent.
+The new GAU website is built, tested and saved, and it is ready for your review. A preview is online at
+**https://gau-chi.vercel.app/**, so you can open it in any browser.
+
+The preview is not the launch. Every page shows a "Staging preview · not for publication" bar, search engines
+are told not to list it, and it is not on the GAU domain. Anyone with the link can open it, so please share it
+only with people involved in the review. Its **Review status** page (https://gau-chi.vercel.app/review/) lists
+every item still awaiting approval.
+
+The official website cannot be published until you and a legal reviewer approve 17 items. Nothing on the live
+GAU websites, the payment systems or the Hostinger hosting has been changed.
 
 ## 1. Work completed
 
@@ -19,8 +26,9 @@ systems or the hosting has been changed, and no money has been spent.
 | Logos | The GAU seal and all seven school seals, from GAU's own Thinkific and Kajabi sites | Completed (awaiting your approval) |
 | Safeguards | Unapproved content is marked and cannot be published | Completed |
 | Testing | Links, layouts, accessibility and features tested in Microsoft Edge | Completed |
+| Online preview | Staging version online at https://gau-chi.vercel.app/ (Vercel), hidden from search engines | Completed (open to anyone with the link) |
 | Documentation | Architecture, design, assets, testing, deployment and this report | Completed |
-| Version control | Work saved as a local Git checkpoint (not uploaded anywhere) | Completed |
+| Version control | Work saved in the GitHub repository americanelitedigital-ux/gau (currently public; it can be made private) | Completed |
 
 ## 2. What the original assessment found
 
@@ -98,8 +106,14 @@ All tests were rerun on 4 December 2026 against the current build.
 | Features (search, filters, menus, enroll links, search-engine blocking) | 10 of 10 pass |
 | Code checks | 0 errors |
 | Public build safeguard | Correctly refuses to run (17 items open) |
+| Online preview (checked 5 December 2026) | Shows the current version with the staging bar; every page tells search engines not to list it; the robots file blocks all search engines; unknown addresses show the "page not found" page |
 
-Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the real host.
+On the preview, three security settings and an extra "do not list" signal are not yet active. All four are
+written in a settings file that only Hostinger's server reads. A small Vercel settings file can add the same
+protections to the preview.
+
+Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the host
+chosen for launch.
 
 ## 7. What remains incomplete
 
@@ -115,6 +129,8 @@ Not yet tested: a real purchase on either platform, a screen-reader walkthrough,
 | Vector (SVG) logo files and the original IUPMBS seal file | Awaiting external information | GAU |
 | Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
 | Contact form | Not implemented | Consent wording and Brevo set-up approval |
+| Preview access: open link or password protection | Awaiting Dr. Davidson's decision | Dr. Davidson; Vercel account holder |
+| Search-engine and security settings on the preview | Not implemented (ready to add) | Developer |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
 
 ## 8. Approvals required
@@ -132,10 +148,11 @@ founder titles, enrollment steps), 2 school names, the choice of launch courses,
 | Kajabi administrator | Export of the offer list (Sales, then Offers) |
 | Legal reviewer | Review of disclosures, naming, titles and policies |
 | GAU | Vector logo files and the original IUPMBS seal; any own photographs to replace stock ones |
-| Hostinger account holder | Confirmation of the plan and access for a password-protected staging address |
+| Hostinger account holder | Confirmation of the plan; upload access for launch; optionally, a password-protected review address |
+| Vercel account holder | Confirmation of the plan, and preview protection if you choose it. Vercel's free plan is for non-commercial use, so the preview is temporary; launch is planned on the existing Hostinger plan |
 
 ## 10. Decisions for Dr. Davidson
 
-Nine decisions are set out in **GAU Decisions and Approvals**, with options and a recommendation for each:
-platform, school classifications and names, institutions to feature, launch courses, logo and photography,
-website content, legal review, payment verification, and timeline.
+Thirteen decisions are set out in **GAU Decisions and Approvals**, with options and a recommendation for each:
+platform, new look, two school names, school classifications, launch courses, logos and photography, legal
+reviewer, payment checks, contact form, preview access, timeline, institutions to feature, and website content.

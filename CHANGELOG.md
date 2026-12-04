@@ -1,5 +1,13 @@
 # Changelog
 
+## 5 Dec 2026: online preview and updated reports
+
+- The staging build is online at https://gau-chi.vercel.app/ (Vercel). Checked: staging bar, `noindex` page
+  tags, `robots.txt` disallowing all, working 404 page. The `.htaccess` headers do not apply on Vercel.
+- Progress report and Decisions document updated for Dr. Davidson: preview link, GitHub repository, 13
+  decisions (adds new look, contact form and preview access), Vercel plan and access in the tracker.
+- DEPLOYMENT, TESTING, AUDIT and README updated to match.
+
 ## 4 Dec 2026: clean photos and founder portrait
 
 - No text on photos: the "Illustrative photo · photographer / Pexels" credit and the staging "Photo pending

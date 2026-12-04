@@ -3,8 +3,9 @@
 The proposed central website for Global Allied Universities Online. Visitors find a course here, then
 enroll and pay on Kajabi or Thinkific, which stay in place.
 
-**Status: local staging only. Not approved for publication.** The move from WordPress to this build is
-pending Dr. Davidson's approval.
+**Status: staging. Not approved for publication.** The staging build is online as a review preview at
+https://gau-chi.vercel.app/ (hidden from search engines; see docs/DEPLOYMENT.md). The move from WordPress to
+this build is pending Dr. Davidson's approval.
 
 ## What is in it
 

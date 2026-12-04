@@ -24,6 +24,14 @@ npx eslint src scripts
    review-marks switch, enroll links (Thinkific to the listing, Kajabi to the store), `noindex` on
    staging, mobile menu.
 
+## Online preview check (5 Dec 2026, https://gau-chi.vercel.app/)
+
+- Home, `/review/`, logos and the founder portrait answer 200; an unknown address answers 404 with the site's
+  404 page.
+- Pages carry `noindex, nofollow`; `robots.txt` disallows all; the staging bar shows.
+- The `.htaccess` headers (`X-Robots-Tag` and three security headers) are absent, because Vercel does not read
+  Apache files. See docs/DEPLOYMENT.md.
+
 ## Latest results (4 Dec 2026, staging build with GAU and school seals)
 
 - 161 HTML pages, 9,295 internal links, **0 broken**.
