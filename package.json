@@ -11,6 +11,7 @@
     "check:production": "node scripts/check-content.mjs --production",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
+    "speed": "node scripts/speed.mjs",
     "reports": "node scripts/make-reports.mjs",
     "photos": "node scripts/photos.mjs",
     "logos": "node scripts/logos.mjs"

@@ -3,7 +3,8 @@
 //  1. Link check: every internal link and in-page anchor in every page resolves.
 //  2. Browser checks (Microsoft Edge, headless) on key pages at phone, tablet and desktop widths:
 //     page loads, no browser errors, no sideways scrolling, accessibility scan (axe-core, WCAG 2.2 A/AA).
-//  3. Feature checks: search, school filter, hero search, Schools menu, mobile menu, review-marks switch.
+//  3. Feature checks: search, school filter, hero search, Schools menu, mobile menu, review-marks switch,
+//     browser-tab icons.
 //
 // Results: qa-report/REPORT.md and screenshots in qa-report/screens/. Nothing leaves this computer.
 
@@ -251,6 +252,18 @@ await check("Kajabi course button goes to the store, not a guessed checkout", as
 await check("Staging pages tell search engines not to index", async () => {
   const robots = await desk.locator('meta[name="robots"]').getAttribute("content");
   if (!/noindex/.test(robots ?? "")) throw new Error(robots);
+});
+await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
+  const icons = await desk.evaluate(() =>
+    [...document.querySelectorAll("link[rel='icon'], link[rel='apple-touch-icon']")].map((l) => `${l.rel} ${l.getAttribute("href")}`),
+  );
+  for (const want of [/^icon \/favicon\.ico/, /^icon \/icon\.png/, /^apple-touch-icon \/apple-icon\.png/]) {
+    const found = icons.find((i) => want.test(i));
+    if (!found) throw new Error(`missing ${want} (found: ${icons.join(", ") || "none"})`);
+    const r = await desk.request.get(BASE + found.split(" ")[1]);
+    if (!r.ok() || !/^image\//.test(r.headers()["content-type"] ?? "")) throw new Error(`${found}: ${r.status()} ${r.headers()["content-type"]}`);
+  }
+  return `${icons.length} icons`;
 });
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await check("Mobile menu opens and closes", async () => {

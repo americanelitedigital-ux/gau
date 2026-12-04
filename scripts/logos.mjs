@@ -51,6 +51,56 @@ for (const logo of logos) {
 }
 console.log(`\n${logos.length} logos, ${Math.round(total / 1024)} KB in total`);
 
+// ---------- Browser icons from the GAU seal ----------
+// The GAU seal source is GAU's own browser-tab icon on Thinkific (512px, transparent). From it:
+//   src/app/favicon.ico     16, 32 and 48px, for the browser tab
+//   src/app/icon.png        192px, for browsers that prefer a PNG icon
+//   src/app/apple-icon.png  180px on white, for phone home screens (iOS shows transparency as black)
+// Next.js adds the <link> tags for these automatically.
+const gauLogo = logos.find((l) => l.id === "gau");
+if (gauLogo) {
+  const seal = await sharp(path.join(cache, "gau.img")).ensureAlpha().trim({ threshold: 24 }).png().toBuffer();
+  // Seal centred on a square; with a background colour, flattened onto it with `pad` px of margin
+  const square = async (size, background = null, pad = 0) => {
+    const inner = await sharp(seal)
+      .resize(size - pad * 2, size - pad * 2, { fit: "contain", background: transparent })
+      .png()
+      .toBuffer();
+    if (!background) return inner;
+    return sharp(inner)
+      .flatten({ background })
+      .extend({ top: pad, bottom: pad, left: pad, right: pad, background })
+      .png()
+      .toBuffer();
+  };
+
+  // An .ico file is a small directory followed by the images; modern browsers accept PNG images inside it
+  const sizes = [16, 32, 48];
+  const pngs = await Promise.all(sizes.map((s) => square(s)));
+  const head = Buffer.alloc(6 + 16 * sizes.length);
+  head.writeUInt16LE(0, 0); // reserved
+  head.writeUInt16LE(1, 2); // type: icon
+  head.writeUInt16LE(sizes.length, 4);
+  let offset = head.length;
+  sizes.forEach((s, i) => {
+    const e = 6 + 16 * i;
+    head.writeUInt8(s, e); // width
+    head.writeUInt8(s, e + 1); // height
+    head.writeUInt16LE(1, e + 4); // colour planes
+    head.writeUInt16LE(32, e + 6); // bits per pixel
+    head.writeUInt32LE(pngs[i].length, e + 8);
+    head.writeUInt32LE(offset, e + 12);
+    offset += pngs[i].length;
+  });
+  const app = path.join(root, "src", "app");
+  writeFileSync(path.join(app, "favicon.ico"), Buffer.concat([head, ...pngs]));
+  // 256-colour PNG: a quarter of the size, no visible difference at icon sizes
+  const small = (buf) => sharp(buf).png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 }).toBuffer();
+  writeFileSync(path.join(app, "icon.png"), await small(await square(192)));
+  writeFileSync(path.join(app, "apple-icon.png"), await small(await square(180, { r: 255, g: 255, b: 255, alpha: 1 }, 10)));
+  console.log("Browser icons: src/app/favicon.ico (16, 32, 48px), icon.png (192px), apple-icon.png (180px)");
+}
+
 // ---------- docs/LOGO-SOURCES.md ----------
 const esc = (s) => String(s ?? "").replace(/\|/g, "\\|");
 const lines = [

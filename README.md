@@ -4,7 +4,8 @@ The proposed central website for Global Allied Universities Online. Visitors fin
 enroll and pay on Kajabi or Thinkific, which stay in place.
 
 **Status: staging. Not approved for publication.** The staging build is online as a review preview at
-https://gau-chi.vercel.app/ (hidden from search engines; see docs/DEPLOYMENT.md). The move from WordPress to
+https://gau-chi.vercel.app/ (hidden from search engines; `vercel.json` adds the no-index and security headers
+there; see docs/DEPLOYMENT.md). The move from WordPress to
 this build is pending Dr. Davidson's approval.
 
 ## What is in it
@@ -35,7 +36,8 @@ npm run qa           # links, layout, accessibility and feature checks (uses ins
 npm run check        # summary of what is still unapproved
 npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
 npm run photos       # download, crop and optimise the photos listed in content/media.json
-npm run logos        # download and prepare GAU's seals listed in content/logos.json
+npm run logos        # download and prepare GAU's seals listed in content/logos.json, and the browser icons
+npm run speed        # Lighthouse page speed of the online preview (or: npm run speed -- <address>)
 ```
 
 ## How content is approved

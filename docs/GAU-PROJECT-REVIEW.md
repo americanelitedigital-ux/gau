@@ -89,28 +89,34 @@ photo" label or credit on them (the licence does not require credit). Please not
 brief, which asked that stock photos never look like GAU's own campus or people; it needs your approval, or the
 labels can be restored. Your portrait, as published on GAU's Thinkific site, is now on the About page.
 
-**Logos.** The GAU seal now appears in the header and footer, and each school's seal replaces its letter badge.
+**Logos.** The GAU seal now appears in the header and footer and as the browser-tab icon, and each school's
+seal replaces its letter badge.
 All eight were taken from GAU's own Thinkific and Kajabi sites without changing them. The AEIT and GUHS seals
 carry the live-site names you are still to confirm. Vector (SVG) versions would keep them sharp at every size.
 
 ## 6. Testing completed
 
-All tests were rerun on 4 December 2026 against the current build.
+All tests were rerun on 5 December 2026 against the current build.
 
 | Test | Result |
 | --- | --- |
-| Internal links | 9,295 checked, 0 broken |
+| Internal links | 9,617 checked, 0 broken |
 | Pages at phone, tablet and desktop widths | 22 key pages: all load, no errors, no sideways scrolling |
-| Photographs and logos | All load, all photographs have descriptions for screen readers, no illustration left; the Schools menu shows all seven seals |
+| Photographs and logos | All load, all photographs have descriptions for screen readers, no illustration left; the Schools menu shows all seven seals; the GAU seal shows as the browser-tab icon |
 | Accessibility (WCAG 2.2 AA rules) | 0 issues |
-| Features (search, filters, menus, enroll links, search-engine blocking) | 10 of 10 pass |
+| Features (search, filters, menus, enroll links, search-engine blocking, browser icons) | 11 of 11 pass |
 | Code checks | 0 errors |
 | Public build safeguard | Correctly refuses to run (17 items open) |
-| Online preview (checked 5 December 2026) | Shows the current version with the staging bar; every page tells search engines not to list it; the robots file blocks all search engines; unknown addresses show the "page not found" page |
+| Online preview | Shows the current version with the staging bar; every page tells search engines not to list it; the robots file blocks all search engines; unknown addresses show the "page not found" page |
+| Page speed (Google Lighthouse, on the preview) | Phone scores 77 to 93, desktop 83 to 100. Main content appears within 2.2 seconds on a slow phone connection, and nothing jumps while pages load |
 
-On the preview, three security settings and an extra "do not list" signal are not yet active. All four are
-written in a settings file that only Hostinger's server reads. A small Vercel settings file can add the same
-protections to the preview.
+**Page speed in more detail.** Pages appear quickly. On phones they then stay busy for up to about one second
+while scripts and animations start; Google's target is a fifth of a second. Toning down the decorative
+animations on phones would fix this. It changes how the site moves on phones, so it has not been done yet.
+
+**Preview protections.** On 5 December the preview was found to lack three security settings and an extra "do
+not list" signal, because they were written in a settings file that only Hostinger's server reads. A Vercel
+settings file with the same four protections has been added.
 
 Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the host
 chosen for launch.
@@ -130,7 +136,7 @@ chosen for launch.
 | Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
 | Contact form | Not implemented | Consent wording and Brevo set-up approval |
 | Preview access: open link or password protection | Awaiting Dr. Davidson's decision | Dr. Davidson; Vercel account holder |
-| Search-engine and security settings on the preview | Not implemented (ready to add) | Developer |
+| Faster loading on phones (lighter animations) | Not implemented | Go-ahead to change how the site moves on phones |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
 
 ## 8. Approvals required

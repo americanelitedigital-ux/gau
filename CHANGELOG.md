@@ -1,5 +1,18 @@
 # Changelog
 
+## 5 Dec 2026: preview headers, browser icon, page speed
+
+- `vercel.json`: the online preview now gets the same headers as Hostinger's `.htaccess` (`X-Robots-Tag:
+  noindex, nofollow`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`). Always no-index; remove
+  that line only if the approved site ever launches on Vercel.
+- Browser icon: the GAU seal replaces the default Next.js icon. `npm run logos` now also writes
+  `src/app/favicon.ico` (16, 32, 48px), `icon.png` (192px) and `apple-icon.png` (180px on white).
+- `npm run qa`: new feature check that the three icons are linked and load (11 checks).
+- New `npm run speed`: Lighthouse performance test in Edge for five key pages, phone and desktop. First run on
+  the preview: phone 77 to 93, desktop 83 to 100; good loading and no layout shift; blocking time on phones
+  (271 to 1,064 ms) is the weak point (details in docs/TESTING.md).
+- Progress report: test results, page speed and the preview protections updated; Word and PDF rebuilt.
+
 ## 5 Dec 2026: online preview and updated reports
 
 - The staging build is online at https://gau-chi.vercel.app/ (Vercel). Checked: staging bar, `noindex` page

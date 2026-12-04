@@ -38,7 +38,12 @@ Since 4 Dec 2026 the site uses GAU's own seals, downloaded read-only from GAU's 
 `npm run logos` downloads them, trims the background, cuts each to a circle and saves a 192px transparent WebP
 (15 to 22 KB each) in `public/images/logos/`. All 8 are `supplied`, not `approved`; a production build refuses
 them until Dr. Davidson approves. The AEIT and GUHS seals carry the live-site names that are still to be
-confirmed. The browser tab icon is unchanged for now.
+confirmed.
+
+**Browser icons (5 Dec 2026):** the same script makes the site's icons from the GAU seal, whose source is the
+512px tab icon GAU already uses on Thinkific: `src/app/favicon.ico` (16, 32 and 48px, replacing the default
+Next.js icon), `src/app/icon.png` (192px) and `src/app/apple-icon.png` (180px on white, for phone home
+screens). Next.js adds the `<link>` tags. They follow the GAU seal's approval.
 
 ## Still needed from GAU
 

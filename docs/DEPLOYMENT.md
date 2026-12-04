@@ -14,7 +14,7 @@ Checked 5 Dec 2026:
 | Search engines | `noindex, nofollow` meta tag on pages; `robots.txt` disallows all |
 | Unknown address | Returns the site's 404 page with status 404 |
 | HTTPS | Yes, with HSTS (Vercel default) |
-| `.htaccess` rules | **Not applied.** Vercel ignores Apache files, so the `X-Robots-Tag: noindex` header and the three security headers are missing on the preview. A `vercel.json` with the same headers would restore them; not added yet |
+| `.htaccess` rules | Vercel ignores Apache files, so on 5 Dec the `X-Robots-Tag: noindex` header and the three security headers were missing. **Fixed 5 Dec:** `vercel.json` now sends the same four headers on every address (always including no-index) |
 | Access | Open to anyone with the link. Password protection on Vercel needs a paid option |
 
 Notes:
@@ -24,6 +24,9 @@ Notes:
   Whether it is linked has not been checked from here.
 - A production build must never be deployed to the preview address: the production gate refuses unapproved
   content, and the staging restrictions stay in place until Dr. Davidson approves launch.
+- `vercel.json` always sends `X-Robots-Tag: noindex`. If the approved site is ever launched on Vercel instead
+  of Hostinger, that line must be removed at launch, or search engines will not list the site.
+- `scripts/build.mjs` writes the same headers into `.htaccess` for Hostinger; keep the two in step.
 
 ## Hosting requirements
 
@@ -71,7 +74,7 @@ Status key: **Completed** · **Ready for approval** · **Awaiting external acces
 | Backup strategy | Git checkpoint taken; release zip and pre-cutover WordPress backup steps written | Ready for approval |
 | Environment variables | One: `NEXT_PUBLIC_SITE_MODE` (set by `scripts/build.mjs`). No API keys or secrets exist in the project | Completed |
 | Security checks | No server code, database or login; `.htaccess` sets no folder listings and three security headers; outside links go only to Kajabi and Thinkific | Completed |
-| SEO and indexing | Staging: `noindex` on all 161 pages, `robots.txt` disallows all, `X-Robots-Tag` header on Apache (not on the Vercel preview, see above). Production: indexing allowed, sitemap of 157 URLs | Completed (staging); not authorized for publication |
+| SEO and indexing | Staging: `noindex` on all 161 pages, `robots.txt` disallows all, `X-Robots-Tag` header (`.htaccess` on Apache, `vercel.json` on the Vercel preview). Production: indexing allowed, sitemap of 157 URLs | Completed (staging); not authorized for publication |
 | Online preview | Staging build on Vercel at gau-chi.vercel.app; open to anyone with the link | Completed (staging); access decision pending |
 | Course links | Thinkific: 105 listing links answer. Kajabi: buttons go to the store until offers are matched | Awaiting external access |
 | Forms | Two search forms only. Contact or enquiry form not built (needs consent wording and Brevo approval) | Not implemented |

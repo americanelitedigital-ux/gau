@@ -58,6 +58,8 @@ flatten(path.join(root, "out"));
 
 // Apache settings for Hostinger: 404 page, no folder listings, basic security headers.
 // Staging also sends a no-index header, in case the files are ever uploaded to a public address.
+// Vercel ignores this file: vercel.json sends the same headers (always with no-index) on the online preview.
+// Keep the two in step.
 const htaccess = [
   "ErrorDocument 404 /404.html",
   "Options -Indexes",

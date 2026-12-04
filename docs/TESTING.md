@@ -24,13 +24,43 @@ npx eslint src scripts
    review-marks switch, enroll links (Thinkific to the listing, Kajabi to the store), `noindex` on
    staging, mobile menu.
 
+## Latest results (5 Dec 2026, with the GAU seal as browser icon)
+
+- `npm run qa`: 161 HTML pages, 9,617 internal links (now including the two new icon links), **0 broken**;
+  22 pages × 3 widths with no errors or sideways scrolling; **0 accessibility issues**; feature checks
+  **11 of 11** (new: the browser-tab and home-screen icons load).
+
 ## Online preview check (5 Dec 2026, https://gau-chi.vercel.app/)
 
 - Home, `/review/`, logos and the founder portrait answer 200; an unknown address answers 404 with the site's
   404 page.
 - Pages carry `noindex, nofollow`; `robots.txt` disallows all; the staging bar shows.
-- The `.htaccess` headers (`X-Robots-Tag` and three security headers) are absent, because Vercel does not read
-  Apache files. See docs/DEPLOYMENT.md.
+- The `.htaccess` headers (`X-Robots-Tag` and three security headers) were absent, because Vercel does not read
+  Apache files. `vercel.json` (added 5 Dec) sends them from the next preview deployment. See docs/DEPLOYMENT.md.
+
+## Page speed (5 Dec 2026, online preview)
+
+`npm run speed`: Lighthouse 13, performance only, in Microsoft Edge, one run per page. "Phone" is Lighthouse's
+mobile setting (simulated slow 4G and a slower processor). Lab figures: they vary by a few points between runs
+and are not field data from real visitors.
+
+| Page | Phone score | Desktop score | Main content shown (LCP), phone | Blocking time (TBT), phone | Layout shift (CLS) |
+| --- | --- | --- | --- | --- | --- |
+| Home | 84 | 83 | 2.2 s | 523 ms | 0 |
+| Catalog | 91 | 100 | 1.8 s | 378 ms | 0 |
+| Course page | 77 | 99 | 1.3 s | 1,064 ms | 0 |
+| School page (AEU) | 79 | 100 | 1.5 s | 883 ms | 0 |
+| About | 93 | 87 | 2.1 s | 271 ms | 0 |
+
+- **Good:** main content appears within 2.2 s on a slow phone (target 2.5 s); nothing shifts while loading;
+  pages weigh 291 to 515 KB on phones.
+- **Needs work:** blocking time on phones is 271 to 1,064 ms (target 200 ms). Lighthouse attributes it to
+  starting Next.js and React (about 150 KB of script) and to style, layout and painting work for the
+  continuous animations (drifting glows, the moving topic strip, rotating borders, the shifting gradient). On
+  desktop the home and About pages score lower than the others for the same reason.
+- **Possible fixes (not made yet):** pause decorative animations on phones and when off screen; load the
+  interactive effects after the page settles. This changes how the site moves on phones, so it waits for a
+  go-ahead.
 
 ## Latest results (4 Dec 2026, staging build with GAU and school seals)
 
@@ -55,4 +85,5 @@ Earlier results (28 Nov 2026), unchanged on 4 Dec unless noted above:
 
 - Real purchases on Kajabi or Thinkific: needs the account owner.
 - Screen-reader walkthrough with NVDA or VoiceOver: recommended before launch.
-- Page-speed measurement on the real host: run after upload to the staging subdomain.
+- Page speed on the launch host: measured on the Vercel preview (above); rerun `npm run speed -- <address>`
+  on Hostinger before launch.
