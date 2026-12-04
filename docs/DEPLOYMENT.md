@@ -14,14 +14,15 @@ Checked 5 Dec 2026:
 | Search engines | `noindex, nofollow` meta tag on pages; `robots.txt` disallows all |
 | Unknown address | Returns the site's 404 page with status 404 |
 | HTTPS | Yes, with HSTS (Vercel default) |
-| `.htaccess` rules | Vercel ignores Apache files, so on 5 Dec the `X-Robots-Tag: noindex` header and the three security headers were missing. **Fixed 5 Dec:** `vercel.json` now sends the same four headers on every address (always including no-index) |
+| `.htaccess` rules | Vercel ignores Apache files, so on 5 Dec the `X-Robots-Tag: noindex` header and the three security headers were missing. **Fixed 5 Dec:** `vercel.json` now sends the same four headers on every address (always including no-index); confirmed live on the preview |
 | Access | Open to anyone with the link. Password protection on Vercel needs a paid option |
 
 Notes:
 - Vercel's free (Hobby) plan is limited to non-commercial use. The Vercel plan in use is unconfirmed; launch is
   planned on the existing Hostinger plan.
-- If the Vercel project is linked to the GitHub repository, every push to `main` redeploys the preview.
-  Whether it is linked has not been checked from here.
+- The Vercel project is linked to the GitHub repository: every push to `main` redeploys the preview within
+  about a minute (confirmed 5 Dec with commit 2be8fb4). So anything pushed to `main` is visible to anyone
+  with the link; push only staging builds there.
 - A production build must never be deployed to the preview address: the production gate refuses unapproved
   content, and the staging restrictions stay in place until Dr. Davidson approves launch.
 - `vercel.json` always sends `X-Robots-Tag: noindex`. If the approved site is ever launched on Vercel instead

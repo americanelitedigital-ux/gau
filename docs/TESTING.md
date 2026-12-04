@@ -36,7 +36,8 @@ npx eslint src scripts
   404 page.
 - Pages carry `noindex, nofollow`; `robots.txt` disallows all; the staging bar shows.
 - The `.htaccess` headers (`X-Robots-Tag` and three security headers) were absent, because Vercel does not read
-  Apache files. `vercel.json` (added 5 Dec) sends them from the next preview deployment. See docs/DEPLOYMENT.md.
+  Apache files. `vercel.json` (added 5 Dec) now sends all four; confirmed live on the preview, together with
+  the new browser icons. See docs/DEPLOYMENT.md.
 
 ## Page speed (5 Dec 2026, online preview)
 
