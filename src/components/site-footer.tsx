@@ -33,8 +33,8 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className={`on-dark relative mt-auto overflow-hidden bg-navy-950 text-white/75 ${isStaging ? "pb-16" : ""}`}>
-      <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" />
+    <footer className={`on-dark relative mt-auto overflow-hidden bg-[#0e0e14] text-white/75 ${isStaging ? "pb-16" : ""}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-brand/15 blur-[110px]" />
       <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="sm:col-span-3 lg:col-span-1">
@@ -55,11 +55,11 @@ export function SiteFooter() {
           </div>
           {COLUMNS.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
-              <h2 className="font-sans text-xs font-semibold tracking-[0.18em] text-gold uppercase">{col.heading}</h2>
+              <h2 className="font-sans text-xs font-bold tracking-[0.18em] text-brand-soft uppercase">{col.heading}</h2>
               <ul className="mt-4 space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-10 items-center text-white/75 no-underline transition-colors hover:text-white">
+                    <Link href={l.href} className="inline-flex min-h-10 items-center text-white/75 no-underline transition-colors hover:text-brand-soft">
                       {l.label}
                     </Link>
                   </li>

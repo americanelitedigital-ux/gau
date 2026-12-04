@@ -31,7 +31,9 @@ export function CourseCard({ course, headingLevel = 3 }: { course: CourseSummary
   return (
     <article
       style={accentVars(course.schoolSlug)}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgb(12_26_51/0.04)] transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:shadow-[0_18px_40px_-18px_rgb(12_26_51/0.35)] focus-within:-translate-y-1"
+      data-spotlight=""
+      data-tilt=""
+      className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgb(12_26_51/0.04)] transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:shadow-[0_18px_40px_-18px_rgb(12_26_51/0.35)] focus-within:-translate-y-1 [&>*]:relative"
     >
       <div aria-hidden="true" className="h-1 w-full bg-[var(--accent)]" />
       <div className="flex flex-1 flex-col p-5">

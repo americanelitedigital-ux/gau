@@ -25,13 +25,13 @@ export default function InstitutionsPage() {
         eyebrow="Institutions"
         title={
           <>
-            Schools and <em className="text-gradient-gold pr-1">institutions</em>
+            Schools and <em>institutions</em>
           </>
         }
         lead="GAU's own schools, and outside institutions only where a relationship is documented and approved."
         aside={
-          <div className="hidden w-80 overflow-hidden rounded-3xl ring-1 ring-white/15 lg:block">
-            <ImageSlot id="institutions-hero" className="aspect-[4/3]" />
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="institutions-hero" className="aspect-[4/3]" sizes="320px" priority />
           </div>
         }
       />
@@ -40,7 +40,7 @@ export default function InstitutionsPage() {
         {/* GAU schools */}
         <section aria-labelledby="gau-schools">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 id="gau-schools" className="text-5xl text-ink">
+            <h2 id="gau-schools" className="text-4xl text-ink">
               GAU <em>schools</em>
             </h2>
             <ReviewTag label="Classification pending (Q2)" reviewRef="S2 register" />
@@ -62,7 +62,7 @@ export default function InstitutionsPage() {
 
         {/* Outside institutions */}
         <section aria-labelledby="partners" className="mt-20">
-          <h2 id="partners" className="text-5xl text-ink">
+          <h2 id="partners" className="text-4xl text-ink">
             Partner <em>institutions</em>
           </h2>
           {confirmed.length ? (
@@ -86,7 +86,7 @@ export default function InstitutionsPage() {
 
         {/* Staging only: names under consideration, never shown publicly */}
         {isStaging && notConfirmed.length ? (
-          <section aria-labelledby="not-confirmed" className="review-only pending-box mt-16 rounded-3xl p-6 sm:p-8">
+          <section aria-labelledby="not-confirmed" className="review-only pending-box mt-16 rounded-2xl p-6 sm:p-8">
             <h2 id="not-confirmed" className="font-sans text-xl font-semibold tracking-normal text-ink">
               Not confirmed: staging only, never published
             </h2>

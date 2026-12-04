@@ -19,11 +19,11 @@ export default function SchoolsPage() {
         eyebrow="Our schools"
         title={
           <>
-            Schools for <em className="text-gradient-gold pr-1">different audiences</em>
+            Schools for <em>different audiences</em>
           </>
         }
         lead="Each school offers courses for a different audience. Many core topics are offered in a version for each."
-        aside={<ReviewTag label="Pending classification by Prof. Davidson" reviewRef="Q2; S2 register" tone="dark" />}
+        aside={<ReviewTag label="Pending classification by Prof. Davidson" reviewRef="Q2; S2 register" />}
       />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <DisclosurePanel ids={["namesake"]} />

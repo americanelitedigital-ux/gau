@@ -3,7 +3,7 @@
 // "Choose your track": the same core topics, written for four audiences. Keyboard: arrow keys move between tabs.
 
 import Link from "next/link";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { formatPrice } from "@/lib/format";
 import { ArrowRight, ArrowUpRight } from "./icons";
 
@@ -47,7 +47,7 @@ export function TrackTabs({ tracks }: { tracks: Track[] }) {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={(e) => onKey(e, i)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-medium text-white/75 transition hover:text-white aria-selected:border-white aria-selected:bg-white aria-selected:text-navy-950"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-medium text-white/75 transition hover:text-white aria-selected:border-white aria-selected:bg-white aria-selected:text-indigo-950"
           >
             <span aria-hidden="true" className="size-2 rounded-full" style={{ background: tr.accent }} />
             {tr.label}
@@ -59,25 +59,27 @@ export function TrackTabs({ tracks }: { tracks: Track[] }) {
         <p className="text-white/70">
           From <span className="font-semibold text-white">{t.schoolName}</span> · {t.count} courses
         </p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {t.courses.map((c) => (
-            <li key={c.slug}>
+        {/* Keyed on the tab, so switching tabs fades the new courses in one after another */}
+        <ul key={t.schoolSlug} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {t.courses.map((c, i) => (
+            <li key={c.slug} className="animate-rise" style={{ "--d": `${i * 60}ms` } as CSSProperties}>
               <Link
                 href={`/courses/${c.slug}/`}
-                className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-white no-underline transition hover:border-white/25 hover:bg-white/[0.08]"
+                data-spotlight="light"
+                className="group relative isolate flex h-full items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-white no-underline transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] [&>*]:relative"
               >
                 <span>
                   <span className="block font-medium leading-snug">{c.title}</span>
                   <span className="mt-2 block text-sm text-white/60">{formatPrice(c.priceUsd)}</span>
                 </span>
-                <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-white/50 transition group-hover:text-gold" />
+                <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-white/50 transition group-hover:text-brand" />
               </Link>
             </li>
           ))}
         </ul>
         <Link
           href={`/courses/?school=${t.schoolSlug}`}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-gold no-underline hover:text-gold-soft"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand no-underline hover:text-brand-soft"
         >
           See all {t.count} {t.label.toLowerCase()} courses
           <ArrowRight className="size-4" />

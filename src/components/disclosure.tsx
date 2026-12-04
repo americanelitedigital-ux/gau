@@ -32,13 +32,13 @@ export function DisclosurePanel({
       className={
         dark
           ? "on-dark rounded-2xl border border-white/12 bg-white/[0.04] p-5 text-white/80 backdrop-blur-md sm:p-6"
-          : "rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6"
+          : "shadow-card rounded-2xl border border-line bg-white p-5 sm:p-6"
       }
     >
       <div className="flex gap-4">
         <span
           className={`grid size-10 shrink-0 place-items-center rounded-full ${
-            dark ? "bg-gold/15 text-gold" : "bg-burgundy-tint text-burgundy"
+            dark ? "bg-brand/15 text-brand-soft" : "bg-brand-tint text-brand-ink"
           }`}
         >
           <ShieldInfo className="size-5" />

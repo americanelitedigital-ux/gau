@@ -85,7 +85,8 @@ const browser = await chromium.launch({ channel: "msedge", headless: true });
 
 const PAGES = [
   "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
-  "/courses/weekend-ai-workflow-implementation-specialist/", "/programs/", "/schools/", "/schools/aeit/", "/schools/psm/",
+  "/courses/weekend-ai-workflow-implementation-specialist/", "/programs/", "/schools/",
+  "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/", "/schools/iupmbs/",
   "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/", "/legal/disclosures/", "/review/",
 ];
 const WIDTHS = [
@@ -98,6 +99,7 @@ log("\n## 2. Page checks (phone 390px, tablet 820px, desktop 1440px)");
 log("\n| Page | Loads | Browser errors | Sideways scroll | Accessibility issues (desktop) |");
 log("|---|---|---|---|---|");
 const axeDetails = [];
+const imageRows = [];
 for (const url of PAGES) {
   let loads = true;
   const errors = [];
@@ -114,8 +116,37 @@ for (const url of PAGES) {
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     if (sw > w) overflow.push(`${name} ${sw}px`);
     if (name !== "tablet") {
-      const file = (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replaceAll("/", "_")) + `-${name}.png`;
-      await page.screenshot({ path: path.join(reportDir, "screens", file), fullPage: name === "desktop" });
+      // Images: scroll through the page so lazy images load, then check each one
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 700) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
+      const img = await page.evaluate(() => {
+        const imgs = [...document.querySelectorAll("main img")];
+        return {
+          count: imgs.length,
+          broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
+          noAlt: imgs.filter((i) => !i.getAttribute("alt")).length,
+          illustrations: document.querySelectorAll("main [data-art]").length,
+          chosenFiles: imgs.map((i) => new URL(i.currentSrc).pathname),
+        };
+      });
+      // Size of the files the browser actually chose for this screen width
+      img.kb = Math.round(
+        img.chosenFiles.reduce((a, p) => a + (existsSync(path.join(out, p)) ? statSync(path.join(out, p)).size : 0), 0) / 1024,
+      );
+      img.chosen = img.chosenFiles.filter((p) => /-900\.webp$/.test(p)).length;
+      // Screenshot after the scroll-through, so lazy-loaded photos appear in it
+      const shot = (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replaceAll("/", "_")) + `-${name}.png`;
+      await page.screenshot({ path: path.join(reportDir, "screens", shot), fullPage: name === "desktop" });
+      if (img.broken.length || img.noAlt || img.illustrations) failures++;
+      imageRows.push(
+        `| ${url} | ${name} | ${img.count} | ${img.broken.length ? img.broken.join(", ") : 0} | ${img.noAlt} | ${img.illustrations} | ${img.kb} | ${img.chosen} |`,
+      );
     }
     if (name === "desktop") {
       await page.addScriptTag({ content: axeSource });
@@ -134,6 +165,12 @@ if (axeDetails.length) {
   log("\nAccessibility issues found:");
   axeDetails.forEach((d) => log(`- ${d}`));
 }
+
+log("\n### Images (phone and desktop)");
+log("\nEvery photo must load and have alt text, and no illustration may remain. \"Small files\" = images the browser chose at 900px.");
+log("\n| Page | Width | Photos | Broken | Missing alt | Illustrations left | Image KB loaded | Small files |");
+log("|---|---|---|---|---|---|---|---|");
+imageRows.forEach((r) => log(r));
 
 // ---------- 3. Feature checks ----------
 log("\n## 3. Feature checks");

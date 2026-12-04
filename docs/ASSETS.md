@@ -1,35 +1,55 @@
 # Visual asset inventory
 
-**Available today:** none supplied by GAU. No official logo files, photographs or brand guidelines were
-found in the project or provided.
+Updated 28 Nov 2026.
 
-**In use instead:**
+## In place
 
-- A placeholder shield mark (`Crest` in `src/components/icons.tsx`) where the logo goes.
-- Six original illustrations drawn in code (`src/components/art.tsx`): library reading room, academic
-  building (generic, not a real campus), online lesson, globe with connections, lecture room, study desk.
-  They show no real institution, person or place.
+**16 licensed stock photographs** from Pexels, one per image slot, no photo used twice. Each is credited on
+the page as "Illustrative photo · photographer / Pexels". Sources, photographers, licence and locations are in
+[IMAGE-SOURCES.md](IMAGE-SOURCES.md).
 
-**Slots waiting for photographs:** 17, listed with shot briefs in `content/media.json` and on the
-staging `/review/` page. Four are marked required:
-
-| Slot | Where | Brief |
+| Folder (`public/images/`) | Photos | Used on |
 | --- | --- | --- |
-| `logo` | Header, footer, browser tab | Vector logo (SVG) and square icon |
-| `home-hero` | Home page | Academic heritage with online learning; GAU's own or licensed; no identifiable buildings of another institution |
-| `about-hero` | About page | GAU's own people or work, or clearly generic licensed imagery |
-| `founder-portrait` | About page | Portrait supplied by GAU with permission to publish |
+| `libraries/` | 2 | Home main image; AAPSM profile |
+| `campus/` | 3 | About ("GAU at a glance"); Admissions; Home closing banner |
+| `students/` | 2 | Home online-learning card; IUPMBS profile |
+| `faculty/` | 1 | Home programs card |
+| `online-learning/` | 1 | Online learning page |
+| `programs/` | 6 | Programs page; AEU, IULHD, AEIT, AACELA and GUHS profiles |
+| `institutions/` | 1 | Institutions page |
 
-The other 13 cover home feature cards, admissions, online learning, programs, institutions, and one per
-school profile.
+Each photo is saved as WebP at two widths (1,600px and 900px); browsers pick the smaller file on phones. Total
+for all 32 files: about 2.6 MB. Individual pages load 23 to 313 KB of images.
 
-## Rules for adding photos
+**Status:** all 16 are `supplied`, not `approved`. They show on staging; a production build refuses them until
+Dr. Davidson approves.
 
-1. Use GAU's own photographs first. Licensed stock is acceptable only with a recorded licence, and
-   only after Dr. Davidson approves using stock.
-2. Never use photographs of another university's buildings, libraries or people in a way that suggests
-   they are GAU's.
-3. Put the file in `public/images/` (JPG or WebP, at least 2000px wide for heroes), then in
-   `media.json` set `file`, `alt` (what the image shows), `credit`, `license`, and change `status` to
-   `approved` after sign-off.
-4. A production build refuses an approved slot without a file, licence or alt text.
+## Still needed from GAU
+
+| Slot | Where | Why no stock substitute |
+| --- | --- | --- |
+| `logo` | Header, footer, browser tab | An official mark must come from GAU. A placeholder shield is used until then |
+| `founder-portrait` | About page | A stock photo must never stand in for a real person. The slot shows "Photo to come" |
+
+## Accuracy rules
+
+1. Stock photos are illustrative. They must not be described as GAU's campus, buildings, people or partners.
+2. No photo of a famous or identifiable institution. Candidates showing UCLA, Yale, Oxford, Manchester and
+   similar named buildings were rejected; the banner photo was re-cropped to remove carved lettering naming a
+   building.
+3. Prefer GAU's own photographs when they exist: set the slot's `file` to the new image, record the source as
+   GAU, and approve it.
+
+## Changing a photo
+
+1. Pick a free-licence photo and confirm on its page that it is free with no editorial-only restriction.
+2. In `content/media.json`, set the slot's `file`, `alt` (what the image shows) and `source` (provider, id,
+   page URL, photographer, location, licence, retrieval date). `cropPosition` can keep lettering or logos out
+   of frame.
+3. Run `npm run photos`. It downloads, crops, writes both WebP sizes and regenerates IMAGE-SOURCES.md.
+4. After Dr. Davidson approves, change `status` to `approved`.
+
+## Original illustrations
+
+The six drawn illustrations (`src/components/art.tsx`) remain in the code as a fallback for any future slot
+without a photo, but no page uses them now. The quality check (`npm run qa`) fails if one appears.

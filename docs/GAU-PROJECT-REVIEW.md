@@ -1,11 +1,11 @@
 # GAU Website Project: Progress Report
 
-Prepared for Dr. Davidson · 27 November 2026
+Prepared for Dr. Davidson · 28 November 2026
 
 ## Summary
 
 The new GAU website is built, tested and saved, and it is ready for your review. It is not published, and it
-cannot be published until you and a legal reviewer approve 15 items. Nothing on the live websites, the payment
+cannot be published until you and a legal reviewer approve 16 items. Nothing on the live websites, the payment
 systems or the hosting has been changed, and no money has been spent.
 
 ## 1. Work completed
@@ -15,6 +15,7 @@ systems or the hosting has been changed, and no money has been spent.
 | Assessment | Public websites reviewed; products, disclosures and risks recorded | Completed |
 | Website | 161-page site built and redesigned (139 course pages, 7 school profiles and the main pages) | Completed |
 | Course data | All 139 live listings recorded in one course list; 105 Thinkific links checked | Completed |
+| Photography | 16 licensed photographs in place of the illustrations, each credited and recorded | Completed (awaiting your approval) |
 | Safeguards | Unapproved content is marked and cannot be published | Completed |
 | Testing | Links, layouts, accessibility and features tested in Microsoft Edge | Completed |
 | Documentation | Architecture, design, assets, testing, deployment and this report | Completed |
@@ -57,30 +58,40 @@ Kajabi and Thinkific stay in place for checkout and course delivery.
 
 ## 5. How the redesign improves the presentation
 
-The design combines the strongest traits of four institutions without copying any of them:
+The layout combines the strongest traits of four institutions without copying any of them:
 
-- **UCLA:** a two-row menu and a picture mosaic with gold caption bars.
+- **UCLA:** a two-row menu and a picture mosaic with caption bars.
 - **UC San Diego:** large "Start here" panels for each way into the site.
 - **UC San Diego Extended Studies:** search at the top of the home page, with courses and programs as the main
   entry points.
-- **University of Oxford:** heritage serif headings, deep navy, a crest and library imagery.
+- **University of Oxford:** a crest and library imagery.
 
-GAU keeps its own colours from the brief: navy, antique gold, burgundy, emerald and academic white. Each school
-has its own colour and badge. Until official photographs are supplied, 17 image places show original
-illustrations, so no other institution's buildings or people appear as if they were GAU's.
+**Colour scheme (changed 2 December 2026, needs your approval).** The site now uses a clean, light style: white
+pages, heavy black headings with key words in orange, orange buttons, one deep indigo section and soft card
+shadows. This replaces the navy, antique gold, burgundy and emerald palette and the serif headings named in the
+original brief. All colours still meet the WCAG 2.2 AA accessibility standard. Each school keeps its own colour
+and badge.
+
+**Photography.** Sixteen licensed photographs now replace the drawn illustrations: historic libraries,
+academic buildings, a lecture hall, online lessons, workshops and executive presentations. Each is free for
+commercial use under the Pexels License, recorded with its photographer and source, and credited on the page
+as "Illustrative photo", so no building or person appears as if it were GAU's own. Photos of famous, named
+universities were deliberately avoided. Two images still need GAU's own files: the official logo and your
+portrait, for which no stock substitute is appropriate.
 
 ## 6. Testing completed
 
-All tests were rerun on 27 November 2026 against the current build.
+All tests were rerun on 28 November 2026 against the current build.
 
 | Test | Result |
 | --- | --- |
 | Internal links | 8,973 checked, 0 broken |
-| Pages at phone, tablet and desktop widths | 17 key pages: all load, no errors, no sideways scrolling |
+| Pages at phone, tablet and desktop widths | 22 key pages: all load, no errors, no sideways scrolling |
+| Photographs | All 16 load, all have descriptions for screen readers, no illustration left; 23 to 313 KB of images per page |
 | Accessibility (WCAG 2.2 AA rules) | 0 issues |
 | Features (search, filters, menus, enroll links, search-engine blocking) | 10 of 10 pass |
 | Code checks | 0 errors |
-| Public build safeguard | Correctly refuses to run (15 items open) |
+| Public build safeguard | Correctly refuses to run (16 items open) |
 
 Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the real host.
 
@@ -93,16 +104,17 @@ Not yet tested: a real purchase on either platform, a screen-reader walkthrough,
 | Disclosure wording and "university" naming | Blocked | Legal reviewer (not yet appointed) |
 | Two school names | Awaiting Dr. Davidson's decision | Dr. Davidson |
 | Mission, school descriptions, founder biography, faculty, contact details | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Official logo and photographs | Awaiting external information | GAU |
+| Approval of the 16 stock photographs | Awaiting Dr. Davidson's approval | Dr. Davidson |
+| Official logo and founder portrait | Awaiting external information | GAU |
 | Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
 | Contact form | Not implemented | Consent wording and Brevo set-up approval |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
 
 ## 8. Approvals required
 
-Fifteen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
-founder titles, enrollment steps), 2 school names, and the choice of launch courses. The site enforces this list;
-the public version cannot be built while any item is open.
+Sixteen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
+founder titles, enrollment steps), 2 school names, the choice of launch courses, and approval of the 16 stock
+photographs. The site enforces this list; the public version cannot be built while any item is open.
 
 ## 9. Information and access needed
 
@@ -112,7 +124,7 @@ the public version cannot be built while any item is open.
 | Thinkific account owner | One test purchase and refund |
 | Kajabi administrator | Export of the offer list (Sales, then Offers) |
 | Legal reviewer | Review of disclosures, naming, titles and policies |
-| GAU | Official logo files and photographs, with permission to publish |
+| GAU | Official logo files and a founder portrait, with permission to publish; any own photographs to replace stock ones |
 | Hostinger account holder | Confirmation of the plan and access for a password-protected staging address |
 
 ## 10. Decisions for Dr. Davidson

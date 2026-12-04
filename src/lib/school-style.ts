@@ -1,21 +1,22 @@
-// Visual identity per school: an accent colour (all within the brief's navy, gold, burgundy and emerald
-// families) and a monogram. Presentation only; school names and facts live in content/schools.json.
+// Visual identity per school: an accent colour and a monogram. Accents are drawn from the site palette
+// (orange, indigo, and the reference site's pink/violet/blue gradient), each checked for at least 3:1 on white
+// for the large numbers they colour. Presentation only; school names and facts live in content/schools.json.
 
 import type { CSSProperties } from "react";
 
-export type SchoolStyle ={ accent: string; tint: string; code: string };
+export type SchoolStyle = { accent: string; tint: string; code: string };
 
 const STYLES: Record<string, SchoolStyle> = {
-  aeu: { accent: "#b08d57", tint: "#f6eedd", code: "AEU" },
-  aacela: { accent: "#7b1e2b", tint: "#f8ecee", code: "AA" },
-  aeit: { accent: "#1f3d7a", tint: "#e8eef8", code: "AEIT" },
-  iulhd: { accent: "#0f5c45", tint: "#e6f2ec", code: "IU" },
-  guhs: { accent: "#2f7a6a", tint: "#e5f2ef", code: "GU" },
-  psm: { accent: "#8c4a5a", tint: "#f5eaed", code: "PSM" },
-  iupmbs: { accent: "#6b5b3e", tint: "#f2ede4", code: "IUP" },
+  aeu: { accent: "#b86a10", tint: "#fdf3e6", code: "AEU" },
+  aacela: { accent: "#962fbf", tint: "#f6edfb", code: "AA" },
+  aeit: { accent: "#1a7fb4", tint: "#e8f4fb", code: "AEIT" },
+  iulhd: { accent: "#4f5bd5", tint: "#eef0fc", code: "IU" },
+  guhs: { accent: "#0f766e", tint: "#e6f4f2", code: "GU" },
+  psm: { accent: "#d62976", tint: "#fdeaf3", code: "PSM" },
+  iupmbs: { accent: "#2d2487", tint: "#ecebf8", code: "IUP" },
 };
 
-const FALLBACK: SchoolStyle = { accent: "#4b5468", tint: "#eef0f4", code: "GAU" };
+const FALLBACK: SchoolStyle = { accent: "#5f6673", tint: "#f1f2f4", code: "GAU" };
 
 export function schoolStyle(slug: string | null | undefined): SchoolStyle {
   return (slug && STYLES[slug]) || FALLBACK;

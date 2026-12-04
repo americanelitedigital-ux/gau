@@ -15,7 +15,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Get in <em className="text-gradient-gold pr-1">touch</em>
+            Get in <em>touch</em>
           </>
         }
       />

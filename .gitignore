@@ -42,3 +42,6 @@ next-env.d.ts
 
 # quality report output
 /qa-report/
+
+# photo download cache (npm run photos)
+/.photo-cache/

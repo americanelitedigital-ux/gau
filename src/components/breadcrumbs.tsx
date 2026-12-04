@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Breadcrumbs({
   items,
-  tone = "dark",
+  tone = "light",
 }: {
   items: { href?: string; label: string }[];
   tone?: "light" | "dark";

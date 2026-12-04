@@ -55,18 +55,24 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
 
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(href);
   const navLink =
-    "inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium text-white/75 no-underline transition-colors hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white";
+    "nav-underline inline-flex min-h-10 items-center px-3 text-[15px] font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
 
   return (
-    <header className="on-dark sticky top-0 z-40 bg-navy-950 text-white">
+    <header className="header-elevate sticky top-0 z-40 bg-white/95 text-ink backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      {/* Reading-progress bar (scroll-driven CSS; hidden where unsupported or with reduced motion) */}
+      <div
+        aria-hidden="true"
+        className="scroll-progress pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-[3px] bg-gradient-to-r from-brand via-pink to-violet"
+        style={{ transform: "scaleX(0)" }}
+      />
       {/* Utility row */}
-      <div className="hidden border-b border-white/10 xl:block">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-white/60">
+      <div className="hidden border-b border-line bg-paper-deep xl:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-ink-muted">
           <p>Online professional education</p>
           <ul className="flex items-center gap-5">
             {UTILITY.map((u) => (
               <li key={u.href}>
-                <Link href={u.href} className="text-white/70 no-underline hover:text-white hover:underline">
+                <Link href={u.href} className="text-ink-muted no-underline hover:text-brand-ink hover:underline">
                   {u.label}
                 </Link>
               </li>
@@ -76,22 +82,22 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       </div>
 
       {/* Main row */}
-      <div className="border-b border-white/10">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="border-b border-line">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md no-underline">
             <Crest className="shrink-0" />
-            <span className="font-display text-xl leading-none tracking-tight text-white sm:text-[1.4rem]">{brandName}</span>
+            <span className="font-display text-xl leading-none text-ink sm:text-[1.35rem]">{brandName}</span>
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.04] p-1">
+            <ul className="flex items-center gap-1">
               <li className="relative" ref={schoolsRef}>
                 <button
                   type="button"
                   aria-expanded={schoolsOpen}
                   aria-controls={schoolsId}
                   onClick={() => setSchoolsOpen((v) => !v)}
-                  className={`${navLink} gap-1 ${pathname.startsWith("/schools") ? "bg-white/10 text-white" : ""}`}
+                  className={`${navLink} gap-1 ${pathname.startsWith("/schools") ? "font-semibold text-brand-ink" : ""}`}
                 >
                   Schools
                   <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" className={`transition ${schoolsOpen ? "rotate-180" : ""}`}>
@@ -101,7 +107,7 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
                 <div
                   id={schoolsId}
                   hidden={!schoolsOpen}
-                  className="absolute top-full left-0 mt-3 w-[42rem] rounded-3xl border border-line bg-white p-4 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]"
+                  className="absolute top-full left-0 mt-3 w-[42rem] rounded-2xl border border-line bg-white p-4 text-ink shadow-[0_30px_80px_-24px_rgb(17_24_39/0.35)]"
                 >
                   <ul className="grid grid-cols-2 gap-1">
                     {schools.map((s) => (
@@ -142,7 +148,7 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
 
           <Link
             href="/courses/"
-            className="hidden min-h-10 items-center gap-2 rounded-full bg-gold px-4 text-sm font-semibold text-navy-950 no-underline transition hover:bg-gold-soft xl:inline-flex"
+            className="hidden min-h-11 items-center gap-2 btn-shine rounded-lg bg-brand-ink px-5 text-sm font-semibold text-white no-underline shadow-[0_8px_18px_-8px_rgb(168_95_12/0.7)] transition hover:bg-brand-press xl:inline-flex"
           >
             <SearchIcon className="size-4" />
             Find a course
@@ -150,7 +156,7 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
 
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-ink xl:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((v) => !v)}
@@ -162,7 +168,7 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       </div>
 
       {/* Mobile and tablet menu */}
-      <nav id={menuId} aria-label="Main" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-white/10 xl:hidden">
+      <nav id={menuId} aria-label="Main" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-white xl:hidden">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
           <ul>
             {NAV.map((item) => (
@@ -171,21 +177,21 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
                   href={item.href}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-xl px-3 text-lg text-white/90 no-underline hover:bg-white/5 aria-[current=page]:text-gold"
+                  className="flex min-h-12 items-center rounded-lg px-3 text-lg font-medium text-ink no-underline hover:bg-paper-deep aria-[current=page]:text-brand-ink"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-4 px-3 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Schools</p>
+          <p className="mt-4 px-3 text-xs font-bold tracking-[0.16em] text-brand-ink uppercase">Schools</p>
           <ul className="mt-1">
             {schools.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/schools/${s.slug}/`}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-white/85 no-underline hover:bg-white/5"
+                  className="flex min-h-12 items-center gap-3 rounded-lg px-3 text-ink no-underline hover:bg-paper-deep"
                 >
                   <Monogram slug={s.slug} size="sm" />
                   <span className="text-sm leading-snug">{s.name}</span>
@@ -193,13 +199,13 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
               </li>
             ))}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+          <ul className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
             {UTILITY.map((u) => (
               <li key={u.href}>
                 <Link
                   href={u.href}
                   onClick={() => setOpen(false)}
-                  className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-4 text-sm text-white/85 no-underline"
+                  className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-ink no-underline hover:border-brand-ink"
                 >
                   {u.label}
                 </Link>

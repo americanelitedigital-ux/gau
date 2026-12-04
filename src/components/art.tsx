@@ -25,7 +25,7 @@ function rng(seed: number) {
 
 function Frame({ id, children, className, top = NAVY, bottom = NAVY_DEEP }: { id: string; children: ReactNode; className?: string; top?: string; bottom?: string }) {
   return (
-    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className={className}>
+    <svg data-art={id} viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className={className}>
       <defs>
         <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={top} />

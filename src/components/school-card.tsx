@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { School } from "@/lib/content";
 import { accentVars } from "@/lib/school-style";
+import { CountUp } from "./count-up";
 import { ArrowUpRight } from "./icons";
 import { Monogram } from "./monogram";
 
@@ -8,7 +9,9 @@ export function SchoolCard({ school, count, featured = false }: { school: School
   return (
     <article
       style={accentVars(school.slug)}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(12_26_51/0.4)] focus-within:-translate-y-1 sm:p-7 ${
+      data-spotlight=""
+      data-tilt=""
+      className={`group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(12_26_51/0.4)] focus-within:-translate-y-1 sm:p-7 ${
         featured ? "lg:p-9" : ""
       }`}
     >
@@ -21,15 +24,17 @@ export function SchoolCard({ school, count, featured = false }: { school: School
         <Monogram slug={school.slug} size={featured ? "lg" : "md"} />
         <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{school.role}</span>
       </div>
-      <h3 className={`relative mt-6 font-display font-normal tracking-tight text-ink ${featured ? "text-4xl sm:text-5xl" : "text-[1.7rem] leading-tight"}`}>
-        <Link href={`/schools/${school.slug}/`} className="no-underline after:absolute after:inset-0 after:rounded-3xl">
+      <h3 className={`relative mt-6 font-display text-ink ${featured ? "text-3xl sm:text-4xl" : "text-xl leading-snug"}`}>
+        <Link href={`/schools/${school.slug}/`} className="no-underline after:absolute after:inset-0 after:rounded-2xl">
           {school.name}
         </Link>
       </h3>
       {school.audience ? <p className="relative mt-3 text-ink-muted">For {school.audience.toLowerCase()}</p> : null}
       <div className="relative mt-auto flex items-end justify-between pt-8">
         <p>
-          <span className={`block font-display leading-none text-[var(--accent)] ${featured ? "text-6xl" : "text-5xl"}`}>{count}</span>
+          <span className={`block font-display leading-none text-[var(--accent)] ${featured ? "text-6xl" : "text-5xl"}`}>
+            <CountUp value={count} duration={1100} />
+          </span>
           <span className="mt-1 block text-sm text-ink-muted">{count === 1 ? "course" : "courses"}</span>
         </p>
         <span

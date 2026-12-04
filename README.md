@@ -12,7 +12,8 @@ pending Dr. Davidson's approval.
   learning, about, institutions directory, student sign-in, contact, disclosures, and a staging-only
   **Review status** page (`/review/`)
 - Course data as listed on the live sites (checked 26 and 27 Nov 2026): 34 Kajabi and 105 Thinkific listings
-- Original illustrations in every image slot until approved photographs are supplied
+- 16 licensed stock photographs (Pexels), credited as illustrative, recorded in docs/IMAGE-SOURCES.md and
+  awaiting Dr. Davidson's approval; the logo and founder portrait still need GAU's own files
 
 Nothing is invented. Unwritten or unapproved text shows as a "Content pending" box naming the task that
 tracks it.
@@ -29,6 +30,7 @@ npm run preview      # serve the built "out" folder at http://localhost:4173
 npm run qa           # links, layout, accessibility and feature checks (uses installed Microsoft Edge)
 npm run check        # summary of what is still unapproved
 npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
+npm run photos       # download, crop and optimise the photos listed in content/media.json
 ```
 
 ## How content is approved
@@ -67,6 +69,8 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system design, course integration, student and live learning plans, AI
 - [docs/DESIGN.md](docs/DESIGN.md): four-reference analysis and design system
 - [docs/ASSETS.md](docs/ASSETS.md): visual asset inventory and photo rules
+- [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md): every photo's source, photographer, licence and location
+- `docs/screenshots/`: before-and-after comparisons of the photo replacement
 - [docs/TESTING.md](docs/TESTING.md): how to test, latest results
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): hosting, deployment, backups, launch checklist
 - [CHANGELOG.md](CHANGELOG.md)

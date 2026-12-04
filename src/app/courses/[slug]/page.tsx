@@ -66,30 +66,30 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   return (
     <div style={accentVars(course.schoolSlug)}>
       {/* Hero band */}
-      <section className="on-dark bg-mesh relative overflow-hidden text-white">
-        <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-20 size-[30rem] rounded-full bg-[var(--accent)] opacity-30 blur-[110px]" />
+      <section className="bg-hero-light relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-20 size-[30rem] rounded-full bg-[var(--accent)] opacity-10 blur-[110px]" />
         <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 lg:pb-28">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/courses/", label: "Courses" }, { label: course.title }]} />
           <div className="mt-10 max-w-3xl lg:max-w-[calc(100%-26rem)]">
             {school ? (
-              <Link href={`/schools/${school.slug}/`} className="group inline-flex items-center gap-3 text-white/80 no-underline hover:text-white">
+              <Link href={`/schools/${school.slug}/`} className="group inline-flex items-center gap-3 text-ink-muted no-underline hover:text-ink">
                 <Monogram slug={school.slug} size="sm" />
-                <span className="text-sm font-medium group-hover:underline">{school.name}</span>
+                <span className="text-sm font-semibold group-hover:underline">{school.name}</span>
               </Link>
             ) : (
-              <p className="text-sm font-medium tracking-[0.16em] text-gold uppercase">
+              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
                 {course.typeLabel === "Certification" ? "Weekend intensive" : "Course"}
               </p>
             )}
-            <h1 className="mt-6 text-[2.6rem] text-white sm:text-6xl">{course.title}</h1>
+            <h1 className="animate-rise mt-6 text-[2.4rem] text-ink sm:text-5xl lg:text-[3.4rem]">{course.title}</h1>
             {course.audience && course.audience !== "General" ? (
-              <p className="mt-5 text-lg text-white/75">A version of this course for {course.audience.toLowerCase()}.</p>
+              <p className="mt-5 text-lg text-ink-muted">A version of this course for {course.audience.toLowerCase()}.</p>
             ) : null}
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <ul className="animate-rise mt-8 flex flex-wrap gap-2 [--d:150ms]">
               {facts.map((f) => (
-                <li key={f.label} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/85">
-                  <span className="text-gold [&_svg]:size-4">{f.icon}</span>
+                <li key={f.label} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-ink">
+                  <span className="text-brand-ink [&_svg]:size-4">{f.icon}</span>
                   {f.chip}
                 </li>
               ))}
@@ -101,15 +101,15 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-24 sm:px-6 lg:grid-cols-[1fr_24rem]">
         {/* Enrollment card: overlaps the hero on wide screens */}
         <aside aria-label="Enrollment" className="-mt-8 lg:sticky lg:top-24 lg:order-2 lg:-mt-64 lg:self-start xl:top-32">
-          <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_30px_70px_-30px_rgb(12_26_51/0.45)]">
-            <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-[var(--accent)] to-gold" />
+          <div className="glow-border relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_70px_-30px_rgb(17_24_39/0.35)]">
+            <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-brand to-brand-soft" />
             <div className="p-7">
               <p className="text-sm text-ink-muted">Price</p>
               <p className="mt-1 font-display text-6xl leading-none text-ink">{formatPrice(course.priceUsd)}</p>
               <a
                 href={course.listingUrl}
                 rel="noopener"
-                className="mt-7 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-5 text-center font-semibold text-white no-underline transition hover:bg-navy-700"
+                className="mt-7 flex min-h-13 w-full items-center justify-center gap-2 btn-shine rounded-lg bg-brand-ink px-5 text-center font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(168_95_12/0.8)] transition hover:bg-brand-press"
               >
                 {enrollLabel}
                 <ExternalLink className="size-4 shrink-0" />
@@ -165,8 +165,8 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       {versions.length ? (
         <section aria-labelledby="versions-heading" className="border-t border-line bg-paper-deep">
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-            <p className="text-sm font-medium tracking-[0.16em] text-gold-ink uppercase">Same topic, other audiences</p>
-            <h2 id="versions-heading" className="mt-3 text-5xl text-ink">
+            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">Same topic, other audiences</p>
+            <h2 id="versions-heading" className="mt-3 text-4xl text-ink">
               Other versions of <em>this course</em>
             </h2>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -2,6 +2,9 @@
 
 27 Nov 2026 · every check below was rerun on this date against the current code and a fresh staging build.
 
+> **Update, 28 Nov 2026:** the 16 illustrated image places now hold licensed photographs, and the production
+> gate counts 16 blocking items (photo approval added). Current test results are in TESTING.md.
+
 ## Result
 
 The project matches its documentation. Every automated check passes, and the public build is still

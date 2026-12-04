@@ -33,13 +33,13 @@ export default function AdmissionsPage() {
         eyebrow="Admissions and enrollment"
         title={
           <>
-            Enrollment is open. <em className="text-gradient-gold pr-1">No application.</em>
+            Enrollment is open. <em>No application.</em>
           </>
         }
         lead="Choose a course, enroll online, and learn at your own pace."
         aside={
-          <div className="hidden w-80 overflow-hidden rounded-3xl ring-1 ring-white/15 lg:block">
-            <ImageSlot id="admissions-hero" className="aspect-[4/3]" />
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="admissions-hero" className="aspect-[4/3]" sizes="320px" priority />
           </div>
         }
       />
@@ -55,7 +55,7 @@ export default function AdmissionsPage() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2">
             {steps.steps.map((s, i) => (
               <li key={s.title} className="flex gap-5 rounded-2xl border border-line bg-white p-6">
-                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-navy-900 font-display text-lg text-gold">
+                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-ink font-display text-lg text-white">
                   {i + 1}
                 </span>
                 <div>
@@ -70,7 +70,7 @@ export default function AdmissionsPage() {
           </ol>
         </section>
 
-        <section aria-labelledby="where" className="mt-16 grid gap-8 rounded-3xl bg-paper-deep p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <section aria-labelledby="where" className="mt-16 grid gap-8 rounded-2xl bg-paper-deep p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <h2 id="where" className="text-4xl text-ink">
               Where you enroll
@@ -82,7 +82,7 @@ export default function AdmissionsPage() {
           </div>
           <Link
             href="/sign-in/"
-            className="inline-flex min-h-12 items-center gap-2 justify-self-start rounded-full bg-navy-900 px-6 font-semibold text-white no-underline hover:bg-navy-700"
+            className="inline-flex min-h-12 items-center gap-2 justify-self-start rounded-lg bg-ink px-6 font-semibold text-white no-underline hover:bg-black"
           >
             Find your sign-in page <ArrowRight className="size-4" />
           </Link>

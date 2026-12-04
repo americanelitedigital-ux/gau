@@ -1,6 +1,6 @@
 # GAU Decisions and Approvals
 
-Prepared for Dr. Davidson · 27 November 2026
+Prepared for Dr. Davidson · 28 November 2026
 
 ## Summary
 
@@ -16,7 +16,7 @@ item, its status and who must act.
 | 2 | School classifications and names | Classify each of the seven schools; confirm two names (below) | Keep the names used on the live sites unless you are renaming the schools |
 | 3 | Institutions to feature | List an outside institution only with a signed agreement | List none until an agreement exists |
 | 4 | Launch courses | All 139, or a short first group | Launch with a short group whose checkout has been tested |
-| 5 | Logo and photography | Supply GAU's own files, or allow licensed stock photographs | GAU's own first; stock only with a recorded licence, never showing another university |
+| 5 | Logo and photography | Approve the 16 licensed stock photographs now on staging, replace any with GAU's own, and supply the logo and your portrait | Approve the stock photos for launch, labelled "Illustrative photo"; replace them with GAU's own over time |
 | 6 | Website content | Approve or supply mission, school descriptions, founder biography, faculty and contact details | Supply the text; each item shows as "Content pending" today |
 | 7 | Legal review | Appoint a reviewer for disclosures, naming, titles and policies | Appoint before launch; no paid service is engaged without your approval |
 | 8 | Payment verification | Authorize a test purchase and refund on Thinkific, and a Kajabi offer export | Authorize both; they are the last technical checks before launch |
@@ -46,33 +46,36 @@ schools match everywhere.
 | Thinkific payments | Awaiting verification | Thinkific administrator |
 | Legal disclosures (8 notices) | Awaiting review | Legal reviewer |
 | University naming | Awaiting legal review | Legal reviewer |
+| Colour scheme (light style with orange and indigo, replacing navy and gold) | Awaiting approval | Dr. Davidson |
 | Official logo | Awaiting asset | GAU |
-| Official photographs | Awaiting assets | GAU |
+| Stock photographs in place on staging (16) | Awaiting approval | Dr. Davidson |
+| Founder portrait | Awaiting asset | GAU |
+| GAU's own photographs (optional replacements) | Awaiting assets | GAU |
 | Launch timeline | Awaiting decision | Dr. Davidson |
 | Legal reviewer appointment | Awaiting decision | Dr. Davidson |
 | Brand name ("Global Allied Universities Online") | Awaiting legal review | Dr. Davidson and legal reviewer |
 | Operator line ("Operated by EntireoPathic University") | Awaiting legal review | Legal reviewer |
 | Founder and faculty titles and credentials | Awaiting verification | Dr. Davidson |
 | Mission and school descriptions | Awaiting content | Dr. Davidson |
-| Founder biography and portrait | Awaiting content | Dr. Davidson |
+| Founder biography | Awaiting content | Dr. Davidson |
 | Contact details | Awaiting confirmation | Dr. Davidson |
 | Enrollment steps wording | Awaiting review | Legal reviewer |
 | Health-topic courses | Awaiting review | Clinical reviewer (not yet appointed) |
 | Refund and exchange terms for Kajabi courses | Awaiting verification | Kajabi administrator |
 | Privacy, terms, refund and accessibility policies | Awaiting content | Legal reviewer |
-| Permission to use licensed stock photographs | Awaiting decision | Dr. Davidson |
 | Live classes, single sign-in and student dashboard | Awaiting decision (plan and budget) | Dr. Davidson |
 | Staging review on a password-protected address | Awaiting access | Hostinger account holder |
 
 ## Items blocking publication
 
-The website's public build refuses to run while any of these 15 items is open:
+The website's public build refuses to run while any of these 16 items is open:
 
 1. Eight disclosure notices: not accredited; footer notice; certificate of completion; no academic credit;
    skills only; results vary; health topics; exchange only.
 2. Four pieces of site-wide wording: brand name, operator line, founder titles, enrollment steps.
 3. Two school names: AEIT and GUHS.
 4. Launch courses: none approved yet.
+5. The 16 stock photographs: in place on staging, not yet approved.
 
 ## How to give an approval
 

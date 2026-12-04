@@ -1,8 +1,11 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { CourseCard, toSummary } from "@/components/course-card";
 import { DisclosurePanel } from "@/components/disclosure";
-import { ArrowRight, ArrowUpRight, SearchIcon } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, AwardIcon, BookIcon, MonitorIcon, SearchIcon } from "@/components/icons";
+import { CountUp } from "@/components/count-up";
 import { ImageSlot } from "@/components/image-slot";
+import { Marquee } from "@/components/marquee";
 import { Claim, ReviewTag } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
 import { TrackTabs, type Track } from "@/components/track-tabs";
@@ -52,46 +55,78 @@ export default function HomePage() {
     ];
   });
 
-  const stats = [
-    { value: String(courses.length), label: "online courses" },
-    { value: String(allSchools.length), label: "named schools" },
-    { value: String(getTopicFamilies().filter((f) => f.versions.length > 1).length), label: "core topics in several versions" },
+  const families = getTopicFamilies().filter((f) => f.versions.length > 1);
+  const stats: { value: string; count?: number; label: string }[] = [
+    { value: String(courses.length), count: courses.length, label: "online courses" },
+    { value: String(allSchools.length), count: allSchools.length, label: "named schools" },
+    { value: String(families.length), count: families.length, label: "core topics in several versions" },
     { value: `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}`, label: "price range" },
   ];
 
+  // Moving strip: the core topics, each marked with a school colour
+  const accents = TRACKS.map((t) => schoolStyle(t.slug).accent);
+  const marqueeItems = families.slice(0, 16).map((f, i) => ({ label: f.topic, color: accents[i % accents.length] }));
+
+  // "Start here" cards in the reference site's service-card style; the first one is highlighted
   const pathways = [
-    { href: "/courses/", title: "All courses", text: `Search and filter all ${courses.length} courses by school and price.`, cta: "Browse the catalog", tone: "bg-navy-900" },
-    { href: "/programs/", title: "Programs by topic", text: "See each core topic and the audience versions it comes in.", cta: "Explore programs", tone: "bg-[#173563]" },
-    { href: "/courses/?q=weekend", title: "Weekend intensives", text: `${intensives} longer programs, each with a certificate of completion.`, cta: "See the intensives", tone: "bg-[#5a1724]" },
-    { href: "/sign-in/", title: "Already enrolled", text: "Find the sign-in page for the platform where you enrolled.", cta: "Student sign-in", tone: "bg-[#0b4a38]" },
+    { href: "/courses/", title: "All courses", text: `Search and filter all ${courses.length} courses by school and price.`, cta: "Browse the catalog", icon: <SearchIcon /> },
+    { href: "/programs/", title: "Programs by topic", text: "See each core topic and the audience versions it comes in.", cta: "Explore programs", icon: <BookIcon /> },
+    { href: "/courses/?q=weekend", title: "Weekend intensives", text: `${intensives} longer programs, each with a certificate of completion.`, cta: "See the intensives", icon: <AwardIcon /> },
+    { href: "/sign-in/", title: "Already enrolled", text: "Find the sign-in page for the platform where you enrolled.", cta: "Student sign-in", icon: <MonitorIcon /> },
   ];
 
   return (
     <>
       {/* ---------------- Hero: text and search, with an image mosaic ---------------- */}
-      <section className="on-dark bg-mesh relative overflow-hidden text-white">
-        <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
+      <section className="bg-hero-light relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />
+        {/* Soft drifting colour glows behind the hero */}
+        <div aria-hidden="true" className="animate-drift pointer-events-none absolute -top-40 right-[10%] size-[32rem] rounded-full bg-brand/15 blur-[120px]" />
+        <div aria-hidden="true" className="animate-drift pointer-events-none absolute -bottom-48 left-[-6rem] size-[30rem] rounded-full bg-violet/15 blur-[120px] [--d:-6s]" />
+        <div aria-hidden="true" className="animate-drift pointer-events-none absolute top-1/3 left-1/2 size-[18rem] rounded-full bg-pink/10 blur-[100px] [--d:-11s]" />
         <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-12 sm:px-6 lg:pt-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
             <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/85 backdrop-blur">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
+              <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-sm font-semibold text-brand-ink">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
                 <Claim status={site.brand.status as "pending"} reviewRef={site.brand.reviewRef}>
                   {site.brand.name}
                 </Claim>
               </p>
-              <h1 className="mt-7 text-[2.9rem] text-white min-[400px]:text-[3.4rem] sm:text-7xl lg:text-[5.2rem]">
+              <h1 className="animate-rise mt-6 text-[2.6rem] text-ink [--d:100ms] min-[400px]:text-5xl sm:text-6xl lg:text-[3.75rem]">
                 <Claim status="pending" reviewRef="Tagline from the live site; S7 review">
-                  Practical education for profits, <em className="text-gradient-gold pr-1">not prestige.</em>
+                  Practical education for profits,{" "}
+                  <em className="relative inline-block">
+                    not prestige.
+                    {/* Hand-drawn underline that draws itself after the headline appears */}
+                    <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full overflow-visible">
+                      <defs>
+                        <linearGradient id="underline-g" x1="0" x2="1">
+                          <stop offset="0" stopColor="#dc8215" />
+                          <stop offset="0.6" stopColor="#ff5c9d" />
+                          <stop offset="1" stopColor="#b57bff" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        className="draw-stroke"
+                        d="M3 10 C 70 3, 140 2, 200 6 S 280 12, 297 5"
+                        fill="none"
+                        stroke="url(#underline-g)"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        pathLength={100}
+                      />
+                    </svg>
+                  </em>
                 </Claim>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+              <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-ink-muted [--d:200ms]">
                 {courses.length} online courses across {schoolsWithCourses} schools, for leaders, administrators, health
                 services and tech-enabled teams. Find your course here, then enroll on Kajabi or Thinkific.
               </p>
 
-              <form action="/courses/" method="get" role="search" aria-label="Search courses" className="mt-9 max-w-xl">
-                <div className="flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.6)] ring-1 ring-white/20">
+              <form action="/courses/" method="get" role="search" aria-label="Search courses" className="animate-rise mt-9 max-w-xl [--d:300ms]">
+                <div className="shadow-card flex items-center gap-2 rounded-xl border border-line bg-white p-1.5 pl-4 transition focus-within:border-brand-ink">
                   <SearchIcon className="size-5 shrink-0 text-ink-muted" />
                   <label htmlFor="hero-q" className="sr-only">
                     Search courses
@@ -103,18 +138,21 @@ export default function HomePage() {
                     placeholder="What do you want to learn?"
                     className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted/80 focus:outline-none"
                   />
-                  <button type="submit" className="min-h-12 shrink-0 rounded-full bg-navy-900 px-5 font-semibold text-white transition hover:bg-navy-700 sm:px-6">
+                  <button
+                    type="submit"
+                    className="min-h-12 shrink-0 btn-shine rounded-lg bg-brand-ink px-5 font-semibold text-white shadow-[0_8px_18px_-8px_rgb(168_95_12/0.7)] transition hover:bg-brand-press sm:px-6"
+                  >
                     Search
                   </button>
                 </div>
               </form>
-              <p className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 text-sm text-white/60">
+              <p className="animate-rise mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 text-sm text-ink-muted [--d:400ms]">
                 <span className="mr-1">Try:</span>
                 {SUGGESTIONS.map((s) => (
                   <Link
                     key={s}
                     href={`/courses/?q=${encodeURIComponent(s.toLowerCase())}`}
-                    className="inline-flex min-h-8 items-center rounded-full border border-white/15 px-3 text-white/80 no-underline transition hover:border-white/40 hover:text-white"
+                    className="inline-flex min-h-8 items-center rounded-full border border-line bg-white px-3 text-ink-muted no-underline transition hover:border-brand-ink hover:text-brand-ink"
                   >
                     {s}
                   </Link>
@@ -123,63 +161,110 @@ export default function HomePage() {
             </div>
 
             {/* Image mosaic (illustrations until approved photographs exist) */}
-            <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
-              <MosaicCard slot="home-hero" href="/courses/" caption={`Browse all ${courses.length} courses`} className="col-span-2 aspect-[16/10]" />
-              <MosaicCard slot="home-online" href="/online-learning/" caption="How online learning works" className="aspect-[4/3]" small />
-              <MosaicCard slot="home-programs" href="/programs/" caption="Programs by topic" className="aspect-[4/3]" small />
+            <div className="parallax-up grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+              {/* Photos fade in one after another; the main photo slowly zooms and tilts toward the pointer;
+                  the two small cards float gently */}
+              <div className="animate-zoom-in col-span-2 [--d:150ms]">
+                <MosaicCard
+                  slot="home-hero"
+                  href="/courses/"
+                  caption={`Browse all ${courses.length} courses`}
+                  className="aspect-[16/10]"
+                  priority
+                  tilt
+                  kenburns
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                />
+              </div>
+              <div className="animate-zoom-in [--d:320ms]">
+                <MosaicCard slot="home-online" href="/online-learning/" caption="How online learning works" className="animate-float aspect-[4/3]" small sizes="(min-width: 1024px) 280px, 50vw" />
+              </div>
+              <div className="animate-zoom-in [--d:460ms]">
+                <MosaicCard
+                  slot="home-programs"
+                  href="/programs/"
+                  caption="Programs by topic"
+                  className="animate-float aspect-[4/3]"
+                  style={{ animationDelay: "-3.5s" }}
+                  small
+                  sizes="(min-width: 1024px) 280px, 50vw"
+                />
+              </div>
             </div>
           </div>
 
           {/* Stats */}
-          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-white/10 pt-10 md:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-line pt-10 md:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-white/10 md:pl-8" : ""}`}>
+              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-line md:pl-8" : ""}`}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block font-display text-4xl text-white sm:text-5xl">{s.value}</span>
-                  <span className="mt-1 block text-sm text-white/60">{s.label}</span>
+                  <span className={`block font-display text-4xl sm:text-5xl ${i === 0 ? "text-brand-deep" : "text-ink"}`}>
+                    {s.count !== undefined ? <CountUp value={s.count} /> : s.value}
+                  </span>
+                  <span className="mt-1 block text-sm text-ink-muted">{s.label}</span>
                 </dd>
               </div>
             ))}
           </dl>
 
           <div className="mt-12">
-            <DisclosurePanel ids={["namesake", "no-credit"]} heading="What GAU is, and is not" tone="dark" />
+            <DisclosurePanel ids={["namesake", "no-credit"]} heading="What GAU is, and is not" />
           </div>
         </div>
       </section>
 
+      {/* ---------------- Moving strip of core topics ---------------- */}
+      <Marquee items={marqueeItems} />
+
       {/* ---------------- Start here: pathways ---------------- */}
       <section aria-labelledby="start-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
         <div className="reveal max-w-2xl">
-          <p className="text-sm font-medium tracking-[0.16em] text-gold-ink uppercase">Start here</p>
-          <h2 id="start-heading" className="mt-3 text-5xl text-ink sm:text-6xl">
+          <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">Start here</p>
+          <h2 id="start-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
             Find your <em>way in</em>
           </h2>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {pathways.map((p, i) => (
-            <li key={p.href} className="reveal">
-              <Link
-                href={p.href}
-                className={`on-dark group relative flex h-full min-h-64 flex-col overflow-hidden rounded-3xl ${p.tone} p-7 text-white no-underline transition hover:-translate-y-1`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full opacity-40 blur-[2px] transition-transform duration-500 group-hover:scale-110"
-                  style={{
-                    background: `radial-gradient(circle at 30% 30%, ${["#c9a45c", "#5f8fd6", "#c86a7a", "#3fa37f"][i]} 0 2px, transparent 2.5px) 0 0/9px 9px`,
-                  }}
-                />
-                <h3 className="relative font-display text-4xl font-normal tracking-tight text-white">{p.title}</h3>
-                <p className="relative mt-3 text-white/75">{p.text}</p>
-                <span className="relative mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-gold-soft">
-                  {p.cta}
-                  <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {pathways.map((p, i) => {
+            const highlight = i === 0;
+            return (
+              <li key={p.href} className="reveal">
+                <Link
+                  href={p.href}
+                  data-spotlight={highlight ? "light" : ""}
+                  data-tilt=""
+                  className={`group relative isolate flex h-full flex-col items-center rounded-2xl border p-7 text-center no-underline duration-300 hover:-translate-y-1 [&>*]:relative ${
+                    highlight
+                      ? "glow-border border-brand-ink bg-brand-ink text-white shadow-[0_24px_44px_-20px_rgb(168_95_12/0.8)]"
+                      : "shadow-card border-line bg-white text-ink hover:border-brand/60"
+                  }`}
+                >
+                  {/* Hexagon icon badge, as on the reference site's service cards */}
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-16 place-items-center transition duration-300 [clip-path:polygon(25%_6%,75%_6%,100%_50%,75%_94%,25%_94%,0_50%)] group-hover:scale-110 [&_svg]:size-6 ${
+                      highlight ? "bg-white text-brand-ink" : "bg-brand-tint text-brand-ink"
+                    }`}
+                  >
+                    {p.icon}
+                  </span>
+                  <h3 className={`mt-5 text-lg font-bold ${highlight ? "text-white" : "text-ink"}`}>{p.title}</h3>
+                  <p className={`mt-2 text-sm leading-relaxed ${highlight ? "text-white" : "text-ink-muted"}`}>{p.text}</p>
+                  <span className="mt-auto pt-6">
+                    <span
+                      className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition ${
+                        highlight ? "bg-white text-brand-ink" : "bg-brand-ink text-white group-hover:bg-brand-press"
+                      }`}
+                    >
+                      {p.cta}
+                      <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -187,8 +272,8 @@ export default function HomePage() {
       <section aria-labelledby="schools-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-[0.16em] text-gold-ink uppercase">Our schools</p>
-            <h2 id="schools-heading" className="mt-3 text-5xl text-ink sm:text-6xl">
+            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">Our schools</p>
+            <h2 id="schools-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
               {numberWord(allSchools.length)} schools, <em>one catalog</em>
             </h2>
             <p className="mt-4 text-lg text-ink-muted">
@@ -214,15 +299,20 @@ export default function HomePage() {
 
       {/* ---------------- Tracks ---------------- */}
       {tracks.length ? (
-        <section aria-labelledby="tracks-heading" className="on-dark relative overflow-hidden bg-navy-950 text-white">
+        <section aria-labelledby="tracks-heading" className="on-dark bg-mesh relative overflow-hidden text-white">
           <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-0 size-[36rem] rounded-full bg-emerald/30 blur-[120px]" />
+          {/* Slowly drifting glows */}
+          <div aria-hidden="true" className="animate-drift pointer-events-none absolute -top-24 -left-24 size-[28rem] rounded-full bg-brand/25 blur-[110px]" />
+          <div aria-hidden="true" className="animate-drift pointer-events-none absolute -right-24 -bottom-32 size-[30rem] rounded-full bg-pink/20 blur-[120px] [--d:-8s]" />
           <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
             <div className="reveal grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr]">
               <div className="min-w-0">
-                <p className="text-sm font-medium tracking-[0.16em] text-gold uppercase">Choose your track</p>
-                <h2 id="tracks-heading" className="mt-3 text-5xl text-white sm:text-6xl">
-                  One topic, <em className="text-gradient-gold pr-1">written for you</em>
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-soft uppercase">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-400" />
+                  Choose your track
+                </p>
+                <h2 id="tracks-heading" className="mt-3 text-4xl text-white sm:text-5xl">
+                  One topic, <em className="text-gradient-brand pr-1">written for you</em>
                 </h2>
                 <p className="mt-5 text-lg text-white/70">
                   Many core topics come in versions for different audiences. Pick yours to see the courses written for
@@ -240,8 +330,8 @@ export default function HomePage() {
         <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-sm font-medium tracking-[0.16em] text-gold-ink uppercase">Featured</p>
-              <h2 id="featured-heading" className="mt-3 text-5xl text-ink sm:text-6xl">
+              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">Featured</p>
+              <h2 id="featured-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
                 Featured <em>courses</em>
               </h2>
             </div>
@@ -262,20 +352,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-sm font-medium tracking-[0.16em] text-gold-ink uppercase">How it works</p>
-              <h2 id="steps-heading" className="mt-3 text-5xl text-ink sm:text-6xl">
+              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">How it works</p>
+              <h2 id="steps-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
                 From the weekend to <em>Monday morning</em>
               </h2>
             </div>
             {steps.status !== "approved" ? <ReviewTag label="Wording from the live site, pending review" reviewRef="S7" /> : null}
           </div>
           <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-            <div aria-hidden="true" className="absolute top-6 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-gold/0 via-gold to-gold/0 md:block" />
+            <div aria-hidden="true" className="draw-line absolute top-6 right-[12%] left-[12%] hidden h-0.5 bg-gradient-to-r from-brand/0 via-brand to-brand/0 md:block" />
             {steps.steps.map((step, i) => (
               <li key={step.title} className="reveal relative md:text-center">
                 <span
                   aria-hidden="true"
-                  className="relative grid size-12 place-items-center rounded-full bg-navy-900 font-display text-xl text-gold ring-8 ring-paper-deep md:mx-auto"
+                  className="relative grid size-12 place-items-center rounded-full bg-brand-ink font-display text-xl text-white shadow-[0_8px_18px_-8px_rgb(168_95_12/0.7)] ring-8 ring-paper-deep md:mx-auto"
                 >
                   {i + 1}
                 </span>
@@ -292,24 +382,24 @@ export default function HomePage() {
 
       {/* ---------------- Closing call to action ---------------- */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
-        <div className="on-dark reveal relative overflow-hidden rounded-[2rem] text-white">
-          <ImageSlot id="institutions-hero" className="absolute inset-0" labelPosition="bottom-left" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/30" />
+        <div className="on-dark reveal relative overflow-hidden rounded-3xl text-white">
+          <ImageSlot id="home-cta" className="absolute inset-0" sizes="(min-width: 1280px) 1216px, 100vw" position="center 40%" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-indigo-950/95 via-indigo-950/80 to-indigo-950/30" />
           <div className="relative px-6 py-16 sm:px-12 lg:py-20">
-            <h2 className="max-w-2xl text-5xl text-white sm:text-6xl">
-              Find the course <em className="text-gradient-gold pr-1">for your work</em>
+            <h2 className="max-w-2xl text-4xl text-white sm:text-5xl">
+              Find the course <em className="text-gradient-brand pr-1">for your work</em>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-white/75">Browse all {courses.length} courses by school, topic and price.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/courses/"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-navy-950 no-underline transition hover:bg-gold-soft"
+                className="inline-flex min-h-12 items-center gap-2 btn-shine rounded-lg bg-brand-ink px-7 font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(168_95_12/0.9)] transition hover:bg-brand-press"
               >
                 Browse the catalog <ArrowRight className="size-4" />
               </Link>
               <Link
                 href="/admissions/"
-                className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 font-semibold text-white no-underline transition hover:bg-white/10"
+                className="inline-flex min-h-12 items-center rounded-lg border border-white/30 px-7 font-semibold text-white no-underline transition hover:bg-white/10"
               >
                 How enrollment works
               </Link>
@@ -322,20 +412,57 @@ export default function HomePage() {
 }
 
 /** A picture with a caption card and gold accent bar, linking to a section of the site. */
-function MosaicCard({ slot, href, caption, className, small = false }: { slot: string; href: string; caption: string; className?: string; small?: boolean }) {
+function MosaicCard({
+  slot,
+  href,
+  caption,
+  className,
+  small = false,
+  priority = false,
+  sizes,
+  style,
+  tilt = false,
+  kenburns = false,
+}: {
+  slot: string;
+  href: string;
+  caption: string;
+  className?: string;
+  small?: boolean;
+  priority?: boolean;
+  sizes?: string;
+  style?: CSSProperties;
+  /** Gentle 3D tilt toward the pointer (not combined with the float animation, which also moves the card) */
+  tilt?: boolean;
+  /** Very slow zoom on the photo */
+  kenburns?: boolean;
+}) {
   return (
-    <Link href={href} className={`group relative block overflow-hidden rounded-3xl no-underline ring-1 ring-white/10 ${className}`}>
-      <ImageSlot id={slot} className="absolute inset-0 transition duration-700 group-hover:scale-[1.03]" />
+    <Link
+      href={href}
+      style={style}
+      data-tilt={tilt ? "" : undefined}
+      className={`shadow-card group relative block overflow-hidden rounded-2xl no-underline ring-1 ring-black/5 ${className}`}
+    >
+      <ImageSlot
+        id={slot}
+        priority={priority}
+        sizes={sizes}
+        creditCorner="top-right"
+        labelCorner="top-left"
+        showPendingLabel={!small}
+        className={`absolute inset-0 transition duration-700 group-hover:scale-[1.03] ${kenburns ? "kenburns" : ""}`}
+      />
       <span
-        className={`absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-2xl bg-white/95 text-ink shadow-lg backdrop-blur ${
+        className={`absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-xl bg-white/95 text-ink shadow-lg backdrop-blur ${
           small ? "px-4 py-3 text-sm" : "px-5 py-4"
         }`}
       >
         <span className="relative font-semibold">
-          <span aria-hidden="true" className="absolute -top-2 left-0 h-1 w-10 rounded-full bg-gold" />
+          <span aria-hidden="true" className="absolute -top-2 left-0 h-1 w-10 rounded-full bg-brand" />
           {caption}
         </span>
-        <ArrowUpRight className="size-4 shrink-0 text-gold-ink transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="size-4 shrink-0 text-brand-ink transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </Link>
   );

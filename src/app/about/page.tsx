@@ -43,9 +43,9 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6">
         {/* At a glance + image */}
         <section aria-labelledby="glance" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <ImageSlot id="about-hero" className="aspect-[16/11] rounded-3xl" />
+          <ImageSlot id="about-hero" className="aspect-[16/11] rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)]" priority />
           <div className="min-w-0">
-            <h2 id="glance" className="text-5xl text-ink">
+            <h2 id="glance" className="text-4xl text-ink">
               GAU at a <em>glance</em>
             </h2>
             <dl className="mt-8 grid grid-cols-2 gap-3">
@@ -60,7 +60,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="status">
-          <h2 id="status" className="text-5xl text-ink">
+          <h2 id="status" className="text-4xl text-ink">
             What GAU is, and <em>is not</em>
           </h2>
           <div className="mt-8">
@@ -69,18 +69,18 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="mission" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="mission" className="text-5xl text-ink">
+          <h2 id="mission" className="text-4xl text-ink">
             Mission
           </h2>
           <Pending what="mission statement and Lion Pride Leadership philosophy" reviewRef="S5 sitemap; Q1" />
         </section>
 
         <section aria-labelledby="founder" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="founder" className="text-5xl text-ink">
+          <h2 id="founder" className="text-4xl text-ink">
             Founder
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-[12rem_1fr]">
-            <ImageSlot id="founder-portrait" className="aspect-[4/5] rounded-3xl" />
+            <ImageSlot id="founder-portrait" className="aspect-[4/5] rounded-2xl" sizes="192px" />
             <Pending what={`biography of ${site.founder.name}`} reviewRef={site.founder.reviewRef}>
               Titles and credentials appear only after they are verified.
             </Pending>
@@ -88,7 +88,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="faculty" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="faculty" className="text-5xl text-ink">
+          <h2 id="faculty" className="text-4xl text-ink">
             Faculty
           </h2>
           <Pending what="faculty list" reviewRef="R-10 credential verification" />
@@ -96,7 +96,7 @@ export default function AboutPage() {
 
         <section aria-labelledby="schools-h">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="schools-h" className="text-5xl text-ink">
+            <h2 id="schools-h" className="text-4xl text-ink">
               Our <em>schools</em>
             </h2>
             <Link href="/institutions/" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">

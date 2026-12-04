@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "./breadcrumbs";
 
-/** The dark header band used at the top of inner pages. */
+/** The light header band at the top of inner pages: heavy black title, orange eyebrow, grey lead. */
 export function PageHero({
   crumbs,
   eyebrow,
@@ -18,17 +18,21 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="on-dark bg-mesh relative overflow-hidden text-white">
-      <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
+    <section className="bg-hero-light relative overflow-hidden border-b border-line">
+      <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-14 sm:px-6 sm:pb-16">
         <Breadcrumbs items={crumbs} />
         <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
-            {eyebrow ? <div className="text-sm font-medium tracking-[0.16em] text-gold uppercase">{eyebrow}</div> : null}
-            <h1 className="mt-3 text-5xl text-white sm:text-6xl">{title}</h1>
-            {lead ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{lead}</p> : null}
+            {eyebrow ? (
+              <div className="animate-rise inline-flex items-center gap-2 rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+                {eyebrow}
+              </div>
+            ) : null}
+            <h1 className="animate-rise mt-4 text-4xl text-ink [--d:90ms] sm:text-5xl lg:text-6xl">{title}</h1>
+            {lead ? <p className="animate-rise mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted [--d:180ms]">{lead}</p> : null}
           </div>
-          {aside}
+          {aside ? <div className="animate-zoom-in [--d:200ms]">{aside}</div> : null}
         </div>
         {children}
       </div>

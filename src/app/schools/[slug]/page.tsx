@@ -65,40 +65,46 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
   return (
     <div style={accentVars(school.slug)}>
       {/* Hero */}
-      <section className="on-dark bg-mesh relative overflow-hidden text-white">
-        <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-0 size-[34rem] rounded-full bg-[var(--accent)] opacity-35 blur-[120px]" />
+      <section className="bg-hero-light relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-0 size-[34rem] rounded-full bg-[var(--accent)] opacity-10 blur-[120px]" />
         <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-14 sm:px-6">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/schools/", label: "Schools" }, { label: school.name }]} />
           <div className="mt-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div className="min-w-0">
               <div className="flex items-center gap-4">
                 <Monogram slug={school.slug} size="lg" />
-                <span className="rounded-full border border-white/20 px-3 py-1 text-sm text-white/80">{school.role}</span>
+                <span className="rounded-full bg-brand-tint px-3 py-1 text-sm font-semibold text-brand-ink">{school.role}</span>
               </div>
-              <h1 className="mt-8 text-5xl text-white sm:text-6xl lg:text-7xl">
+              <h1 className="animate-rise mt-8 text-4xl text-ink sm:text-5xl lg:text-[3.4rem]">
                 <Claim status={school.status} reviewRef="Q2 classification; S2 register">
                   {school.name}
                 </Claim>
               </h1>
-              {school.audience ? <p className="mt-5 text-xl text-white/75">Courses for {school.audience.toLowerCase()}.</p> : null}
+              {school.audience ? <p className="mt-5 text-xl text-ink-muted">Courses for {school.audience.toLowerCase()}.</p> : null}
               {isStaging && school.nameStatus === "conflict" ? (
-                <p className="review-only mt-5 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-4 py-2 text-sm text-amber-100">
+                <p className="review-only mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-review-line/40 bg-review px-4 py-2 text-sm text-ink">
                   Name to confirm: a GAU brief spells this “{school.nameInBrief}”. The live sites use the name above.
                 </p>
               ) : null}
             </div>
-            <ImageSlot id={`school-${school.slug}`} accent={accent} className="aspect-[16/10] rounded-3xl ring-1 ring-white/15" />
+            <ImageSlot
+              id={`school-${school.slug}`}
+              accent={accent}
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="shadow-card animate-zoom-in aspect-[16/10] rounded-2xl ring-1 ring-black/5 [--d:150ms]"
+            />
           </div>
         </div>
       </section>
 
       {/* Section menu */}
-      <nav aria-label="On this page" className="sticky top-16 z-30 border-b border-line bg-paper/95 backdrop-blur xl:top-[6.25rem]">
+      <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur xl:top-[6.8rem]">
         <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 sm:px-6">
           {SECTIONS.map(([id, label]) => (
             <li key={id}>
-              <a href={`#${id}`} className="inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-ink-muted no-underline hover:bg-paper-deep hover:text-ink">
+              <a href={`#${id}`} className="inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-ink-muted no-underline hover:bg-brand-tint hover:text-brand-ink">
                 {label}
               </a>
             </li>
@@ -110,7 +116,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
         {/* Overview */}
         <section id="overview" aria-labelledby="overview-h" className="grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div className="min-w-0">
-            <h2 id="overview-h" className="text-5xl text-ink">
+            <h2 id="overview-h" className="text-4xl text-ink">
               Overview
             </h2>
             <div className="mt-6 space-y-5">
@@ -133,7 +139,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
         {/* Programs */}
         <section id="programs" aria-labelledby="programs-h">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="programs-h" className="text-5xl text-ink">
+            <h2 id="programs-h" className="text-4xl text-ink">
               Programs and <em>courses</em>
             </h2>
             {courses.length ? (
@@ -151,7 +157,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
               ))}
             </ul>
           ) : (
-            <div className="mt-8 rounded-3xl border border-dashed border-line bg-white p-10 text-center">
+            <div className="mt-8 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
               <p className="font-display text-3xl text-ink">No courses listed yet</p>
               <p className="mt-2 text-ink-muted">No course in the current catalog is assigned to this school.</p>
             </div>
@@ -160,7 +166,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
 
         {/* Faculty */}
         <section id="faculty" aria-labelledby="faculty-h" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="faculty-h" className="text-5xl text-ink">
+          <h2 id="faculty-h" className="text-4xl text-ink">
             Faculty
           </h2>
           <div className="space-y-4">
@@ -179,10 +185,10 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
 
         {/* Admissions */}
         <section id="admissions" aria-labelledby="admissions-h" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="admissions-h" className="text-5xl text-ink">
+          <h2 id="admissions-h" className="text-4xl text-ink">
             Admissions
           </h2>
-          <div className="rounded-3xl bg-paper-deep p-6 sm:p-8">
+          <div className="rounded-2xl bg-paper-deep p-6 sm:p-8">
             <p className="text-lg text-ink">Enrollment is open online. There is no application.</p>
             <p className="mt-2 text-ink-muted">
               {courses.length
@@ -197,7 +203,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
 
         {/* Contact */}
         <section id="contact" aria-labelledby="contact-h" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="contact-h" className="text-5xl text-ink">
+          <h2 id="contact-h" className="text-4xl text-ink">
             Contact
           </h2>
           <Pending what="school contact details" reviewRef="S5 sitemap; to be confirmed by Dr. Davidson" />
@@ -205,7 +211,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
 
         {/* Resources */}
         <section id="resources" aria-labelledby="resources-h">
-          <h2 id="resources-h" className="text-5xl text-ink">
+          <h2 id="resources-h" className="text-4xl text-ink">
             Resources
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

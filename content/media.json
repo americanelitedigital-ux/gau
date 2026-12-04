@@ -1,22 +1,87 @@
 {
-  "_note": "Image register. Each slot is a place on the site that needs a photograph. Until an approved photo is supplied, the slot shows an original GAU illustration (no stock or third-party images). To fill a slot: put the file in public/images/, set 'file', 'credit', 'license', and change status to 'approved' once Dr. Davidson approves it. Never use photos of other institutions as if they show GAU.",
+  "_note": "Image register. Each slot is a place on the site for a photograph. 'supplied' = a licensed photo is in place on staging; 'approved' = Dr. Davidson has approved it for publication (a production build refuses supplied-but-unapproved photos). Stock photos are illustrative only: they must never be presented as GAU's own campus, people or facilities. Photos are downloaded and optimised by `npm run photos`, which also rewrites docs/IMAGE-SOURCES.md.",
   "slots": [
-    { "id": "logo", "title": "Official GAU logo", "brief": "Vector logo (SVG) plus a square icon version. Current site uses a placeholder shield.", "placements": ["Header", "Footer", "Browser tab icon"], "aspect": "logo", "art": null, "required": true, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "home-hero", "title": "Home: main image", "brief": "Wide image combining academic heritage and online learning, for example a library reading room or a lecture being recorded. Must be GAU's own or licensed, and must not show another institution's identifiable buildings.", "placements": ["Home page, opening section"], "aspect": "4/3", "art": "library", "required": true, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "home-online", "title": "Home: online learning", "brief": "A learner taking an online course on a laptop, or a recorded lesson.", "placements": ["Home page, feature card"], "aspect": "16/10", "art": "online", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "home-programs", "title": "Home: programs", "brief": "Instructor teaching or a small seminar discussion.", "placements": ["Home page, feature card"], "aspect": "16/10", "art": "lecture", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "about-hero", "title": "About: main image", "brief": "Image representing GAU as an organisation: founder at work, a teaching session, or GAU materials. Only real GAU people or places, or clearly generic licensed imagery.", "placements": ["About page"], "aspect": "16/9", "art": "campus", "required": true, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "founder-portrait", "title": "Founder portrait", "brief": "Professional portrait of the founder, supplied by GAU with permission to publish.", "placements": ["About page", "Home page"], "aspect": "4/5", "art": null, "required": true, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "admissions-hero", "title": "Admissions: main image", "brief": "Adult learner planning study, or enrolling online.", "placements": ["Admissions page"], "aspect": "16/9", "art": "study", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "online-learning-hero", "title": "Online learning: main image", "brief": "Video lesson or virtual classroom with an instructor on screen.", "placements": ["Online learning page"], "aspect": "16/9", "art": "online", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "programs-hero", "title": "Programs: main image", "brief": "Books, notes and a laptop on a study desk.", "placements": ["Programs page"], "aspect": "16/9", "art": "lecture", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "institutions-hero", "title": "Institutions: main image", "brief": "International collaboration: people from different countries working together, or a world map graphic. No partner logos until agreements are signed.", "placements": ["Institutions page"], "aspect": "16/9", "art": "globe", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-aeu", "title": "American Elite University: profile image", "brief": "Image for the flagship's profile page.", "placements": ["School profile: aeu"], "aspect": "16/10", "art": "campus", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-iulhd", "title": "IULHD: profile image", "brief": "Leadership and teamwork image.", "placements": ["School profile: iulhd"], "aspect": "16/10", "art": "globe", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-aeit", "title": "AEIT: profile image", "brief": "Technology-enabled team at work.", "placements": ["School profile: aeit"], "aspect": "16/10", "art": "online", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-aacela", "title": "AACELA: profile image", "brief": "Executive or administrative leadership setting.", "placements": ["School profile: aacela"], "aspect": "16/10", "art": "lecture", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-guhs", "title": "GUHS: profile image", "brief": "Health services management setting (not clinical treatment, pending clinical review).", "placements": ["School profile: guhs"], "aspect": "16/10", "art": "study", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-psm", "title": "AAPSM: profile image", "brief": "Reflective study or library setting.", "placements": ["School profile: psm"], "aspect": "16/10", "art": "library", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" },
-    { "id": "school-iupmbs", "title": "IUPMBS: profile image", "brief": "Reflective study or library setting.", "placements": ["School profile: iupmbs"], "aspect": "16/10", "art": "library", "required": false, "file": null, "alt": "", "credit": null, "license": null, "status": "needed" }
+    { "id": "logo", "title": "Official GAU logo", "brief": "Vector logo (SVG) plus a square icon version. Must come from GAU; no stock substitute.", "placements": ["Header", "Footer", "Browser tab icon"], "aspect": "logo", "art": null, "required": true, "file": null, "alt": "", "status": "needed", "source": null },
+    {
+      "id": "home-hero", "title": "Home: main image", "brief": "Academic heritage: a historic library or reading room.", "placements": ["Home page, opening section"], "aspect": "16/10", "art": "library", "required": true,
+      "file": "libraries/historic-library-reading-room.webp", "alt": "Historic library room with tall wooden bookshelves, framed paintings and a reading desk", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 38545699, "title": "Cozy Vintage Library with Wooden Bookshelves", "pageUrl": "https://www.pexels.com/photo/cozy-vintage-library-with-wooden-bookshelves-38545699/", "photographer": "Brett A", "photographerUrl": "https://www.pexels.com/@brett-a-2161021813/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "home-online", "title": "Home: online learning", "brief": "A learner taking an online course on a laptop.", "placements": ["Home page, feature card"], "aspect": "4/3", "art": "online", "required": false,
+      "file": "students/online-webinar-student.webp", "alt": "Student taking notes on a sofa while following an online session on a laptop", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 4492189, "title": "Focused woman using laptop while attending online webinar", "pageUrl": "https://www.pexels.com/photo/focused-woman-using-laptop-while-attending-online-webinar-4492189/", "photographer": "Artem Podrez", "photographerUrl": "https://www.pexels.com/@artempodrez/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "4/3" }
+    },
+    {
+      "id": "home-programs", "title": "Home: programs", "brief": "Instructor teaching or a seminar discussion.", "placements": ["Home page, feature card"], "aspect": "4/3", "art": "lecture", "required": false,
+      "file": "faculty/university-lecture-hall.webp", "alt": "Instructor addressing students in a wood-panelled lecture hall", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 8197534, "title": "Lecture at the University", "pageUrl": "https://www.pexels.com/photo/lecture-at-the-university-8197534/", "photographer": "Yan Krukau", "photographerUrl": "https://www.pexels.com/@yankrukov/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "4/3" }
+    },
+    {
+      "id": "home-cta", "title": "Home: closing banner", "brief": "Wide academic exterior for the banner behind the closing call to action.", "placements": ["Home page, closing banner"], "aspect": "21/9", "art": "campus", "required": false,
+      "file": "campus/ivy-covered-academic-facade.webp", "alt": "Brick academic building with ivy growing around its windows", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 33608861, "title": "Historic University Building with Ivy Facade", "pageUrl": "https://www.pexels.com/photo/historic-university-building-with-ivy-facade-33608861/", "photographer": "Dang Dao", "photographerUrl": "https://www.pexels.com/@hyggeligtstudiox/", "location": "Lund, Sweden (not a GAU building)", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "2/1", "cropPosition": "centre" }
+    },
+    {
+      "id": "about-hero", "title": "About: main image", "brief": "A prestigious academic building, used as illustration only.", "placements": ["About page, GAU at a glance"], "aspect": "16/11", "art": "campus", "required": true,
+      "file": "campus/columned-academic-building-lawn.webp", "alt": "Columned brick academic building behind a wide green lawn and trees", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 17792676, "title": "A large building with columns and a green lawn", "pageUrl": "https://www.pexels.com/photo/a-large-building-with-columns-and-a-green-lawn-17792676/", "photographer": "Kalei Winfield", "photographerUrl": "https://www.pexels.com/@kalei-winfield-501837032/", "location": "Burlington, Vermont, United States (not a GAU building)", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    { "id": "founder-portrait", "title": "Founder portrait", "brief": "Portrait supplied by GAU with permission to publish. A stock photo must never stand in for a real person.", "placements": ["About page"], "aspect": "4/5", "art": null, "required": true, "file": null, "alt": "", "status": "needed", "source": null },
+    {
+      "id": "admissions-hero", "title": "Admissions: main image", "brief": "Learners arriving or enrolling.", "placements": ["Admissions page"], "aspect": "4/3", "art": "study", "required": false,
+      "file": "campus/students-entering-columned-building.webp", "alt": "Two students with backpacks walking towards a columned building entrance", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 7252752, "title": "A Man and a Woman Walking Towards a Building Entrance", "pageUrl": "https://www.pexels.com/photo/a-man-and-a-woman-walking-towards-a-building-entrance-7252752/", "photographer": "MART PRODUCTION", "photographerUrl": "https://www.pexels.com/@mart-production/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "4/3" }
+    },
+    {
+      "id": "online-learning-hero", "title": "Online learning: main image", "brief": "A video lesson with an instructor on screen.", "placements": ["Online learning page"], "aspect": "16/10", "art": "online", "required": false,
+      "file": "online-learning/video-lesson-instructor-on-screen.webp", "alt": "Learner at a desk following a video lesson, with the instructor on her laptop screen", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 8055848, "title": "A Girl Attending an Online Class", "pageUrl": "https://www.pexels.com/photo/a-girl-attending-an-online-class-8055848/", "photographer": "Annushka Ahuja", "photographerUrl": "https://www.pexels.com/@annushka-ahuja/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "programs-hero", "title": "Programs: main image", "brief": "Books, notes and a laptop on a study desk.", "placements": ["Programs page"], "aspect": "4/3", "art": "lecture", "required": false,
+      "file": "programs/study-desk-book-notes-laptop.webp", "alt": "Open book with handwritten study notes and pens beside a laptop", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 33936499, "title": "Open book with study notes and laptop", "pageUrl": "https://www.pexels.com/photo/open-book-with-study-notes-and-laptop-33936499/", "photographer": "Nishino Minase", "photographerUrl": "https://www.pexels.com/@minasenishino/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "4/3" }
+    },
+    {
+      "id": "institutions-hero", "title": "Institutions: main image", "brief": "International collaboration. No partner logos or named institutions until agreements are signed.", "placements": ["Institutions page"], "aspect": "4/3", "art": "globe", "required": false,
+      "file": "institutions/international-team-discussion.webp", "alt": "Diverse group of professionals discussing documents around a meeting table", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 7869128, "title": "Group of People Having a Discussion", "pageUrl": "https://www.pexels.com/photo/group-of-people-having-a-discussion-7869128/", "photographer": "Pavel Danilyuk", "photographerUrl": "https://www.pexels.com/@pavel-danilyuk/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "4/3" }
+    },
+    {
+      "id": "school-aeu", "title": "American Elite University: profile image", "brief": "Professional and executive education.", "placements": ["School profile: aeu"], "aspect": "16/10", "art": "campus", "required": false,
+      "file": "programs/business-conference-presentation.webp", "alt": "Speaker presenting to an audience at a professional conference", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 7648050, "title": "A Woman Talking in front of an Audience at a Business Conference", "pageUrl": "https://www.pexels.com/photo/a-woman-talking-in-front-of-an-audience-at-a-business-conference-7648050/", "photographer": "RDNE Stock project", "photographerUrl": "https://www.pexels.com/@rdne/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-iulhd", "title": "IULHD: profile image", "brief": "Leadership and teamwork.", "placements": ["School profile: iulhd"], "aspect": "16/10", "art": "globe", "required": false,
+      "file": "programs/leadership-workshop-board.webp", "alt": "Facilitator at a board of sticky notes leading a group discussion", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 7710044, "title": "A Woman Near a Board with Post Its Discussing with a Group of People", "pageUrl": "https://www.pexels.com/photo/a-woman-near-a-board-with-post-its-discussing-with-a-group-of-people-7710044/", "photographer": "Alena Darmel", "photographerUrl": "https://www.pexels.com/@a-darmel/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-aeit", "title": "AEIT: profile image", "brief": "Technology-enabled team at work.", "placements": ["School profile: aeit"], "aspect": "16/10", "art": "online", "required": false,
+      "file": "programs/technology-team-office.webp", "alt": "Team working at computers in a modern technology office", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 6804068, "title": "Men Sitting at the Desks in an Office and Using Computers", "pageUrl": "https://www.pexels.com/photo/men-sitting-at-the-desks-in-an-office-and-using-computers-6804068/", "photographer": "cottonbro studio", "photographerUrl": "https://www.pexels.com/@cottonbro/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-aacela", "title": "AACELA: profile image", "brief": "Executive or administrative leadership setting.", "placements": ["School profile: aacela"], "aspect": "16/10", "art": "lecture", "required": false,
+      "file": "programs/executive-presentation-meeting.webp", "alt": "Presenter showing charts to colleagues in a meeting room", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 8424459, "title": "Woman in Black Suit Presenting Graphs in a Meeting", "pageUrl": "https://www.pexels.com/photo/woman-in-black-suit-presenting-graphs-in-a-meeting-8424459/", "photographer": "Pavel Danilyuk", "photographerUrl": "https://www.pexels.com/@pavel-danilyuk/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-guhs", "title": "GUHS: profile image", "brief": "Health services management setting (not clinical treatment, pending clinical review).", "placements": ["School profile: guhs"], "aspect": "16/10", "art": "study", "required": false,
+      "file": "programs/health-professionals-laptop.webp", "alt": "Two health professionals reviewing information on a laptop and tablet", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 5327654, "title": "Healthcare Professionals Working on their Gadgets while Sitting Next to Each Other", "pageUrl": "https://www.pexels.com/photo/healthcare-professionals-working-on-their-gadgets-while-sitting-next-to-each-other-5327654/", "photographer": "Thirdman", "photographerUrl": "https://www.pexels.com/@thirdman/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-psm", "title": "AAPSM: profile image", "brief": "Reflective study or library setting.", "placements": ["School profile: psm"], "aspect": "16/10", "art": "library", "required": false,
+      "file": "libraries/wooden-library-shelves.webp", "alt": "Warm wooden library shelves filled with books", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 28747091, "title": "Cozy Wooden Library with Bookshelves", "pageUrl": "https://www.pexels.com/photo/cozy-wooden-library-with-bookshelves-28747091/", "photographer": "Alexander Mass", "photographerUrl": "https://www.pexels.com/@rebornfilmes/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    },
+    {
+      "id": "school-iupmbs", "title": "IUPMBS: profile image", "brief": "Learners studying and discussing together.", "placements": ["School profile: iupmbs"], "aspect": "16/10", "art": "library", "required": false,
+      "file": "students/students-studying-together.webp", "alt": "Students studying together with books and notes in a bright study space", "status": "supplied",
+      "source": { "provider": "Pexels", "id": 7683734, "title": "College Students Studying Together", "pageUrl": "https://www.pexels.com/photo/college-students-studying-together-7683734/", "photographer": "RDNE Stock project", "photographerUrl": "https://www.pexels.com/@rdne/", "location": "Not stated", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
+    }
   ]
 }

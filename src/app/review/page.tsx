@@ -53,7 +53,7 @@ export default function ReviewPage() {
     },
   ];
 
-  const th = "px-4 py-3 text-left text-sm font-bold text-navy-900";
+  const th = "px-4 py-3 text-left text-sm font-bold text-ink";
   const td = "px-4 py-3 align-top text-sm";
 
   return (

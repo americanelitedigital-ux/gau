@@ -1,5 +1,57 @@
 # Changelog
 
+## 4 Dec 2026: interactive effects
+
+- Pointer spotlight and 3D tilt on course, school and "Start here" cards and the main hero photo
+  (`src/components/interactive-effects.tsx`; mouse or trackpad only, off for reduced motion).
+- Rotating gradient border on the highlighted card and the course price card; hand-drawn underline under the
+  headline; drifting hero glows; slow zoom and scroll parallax on the hero photos.
+- Sliding underline on menu links; fade-in of new cards when tabs or catalog filters change.
+- Back-to-top button with a scroll-progress ring (`src/components/back-to-top.tsx`); smooth in-page scrolling.
+- Verified in Microsoft Edge with motion on and with reduced motion; `npm run qa` passes.
+
+## 2 Dec 2026: animation
+
+- Entrance animations on the home hero and inner page headers; floating photo cards; staggered card reveals;
+  self-drawing "How it works" line; header shadow and reading-progress bar on scroll.
+- New moving strip of core topics (`src/components/marquee.tsx`) and count-up numbers
+  (`src/components/count-up.tsx`).
+- Button shine on orange buttons, drifting glows and a slowly shifting gradient on the indigo band.
+- Verified in Microsoft Edge: animations run and settle in their final state; with reduced motion everything is
+  still and complete. `npm run qa` passes (0 accessibility issues, no sideways scrolling).
+
+## 2 Dec 2026: new colour scheme and styling
+
+- Restyled after softhashsolutions.com at the developer's request: light pages, heavy black headings with
+  orange key words, orange buttons, one deep indigo band, soft card shadows, dark footer.
+- Fonts: system stack (Segoe UI on Windows) at weight 800 for headings; Instrument Serif and Geist removed, so
+  no web fonts are downloaded.
+- Colour tokens renamed (`navy-*` to `indigo-*`, `gold*` to `brand*`) and redefined. A deeper orange
+  (#a05a0b) carries white text and small text; the reference orange (#dc8215) stays decorative, because it is
+  too light for text under WCAG AA.
+- Header, page headers, home hero, course and school headers and the 404 page are now light. "Start here"
+  cards follow the reference's service-card style. School accent colours retuned to the new palette.
+- Fixed two contrast issues found by `npm run qa` (staging bar text, disclosure source notes).
+- Flagged for Dr. Davidson: this replaces the palette and serif headings named in his original brief.
+
+## 28 Nov 2026: real photography
+
+- All 16 illustrated image places replaced with licensed photographs from Pexels (verified free under the
+  Pexels License on each photo page). New slot `home-cta` so the home banner no longer reuses another
+  page's image. No photo is used twice.
+- Logo and founder portrait deliberately left without stock substitutes; the portrait slot now says "Photo to come".
+- Every photo is credited on the page as "Illustrative photo · photographer / Pexels". Photos of famous, named
+  universities were rejected; the banner photo was re-cropped to remove lettering naming a building.
+- Images saved as WebP in `public/images/{campus,libraries,students,faculty,online-learning,programs,institutions}/`
+  at 1,600px and 900px; `srcset`/`sizes` let browsers choose (23 to 313 KB per page).
+- New `npm run photos` (downloads, crops, optimises, writes docs/IMAGE-SOURCES.md). New dev tool: `sharp`.
+- `ImageSlot` rebuilt: responsive photo, credit, staging "Photo pending approval" label; a production build
+  refuses supplied-but-unapproved photos (16th blocking item).
+- `npm run qa` now checks every photo loads, has alt text, and that no illustration remains; covers all 7
+  school profiles (22 pages).
+- Before-and-after screenshots in docs/screenshots/.
+- Fixed text-encoding damage to five files caused by a PowerShell edit (curly quotes, dashes, middle dots).
+
 ## 27 Nov 2026: documentation and approval-readiness milestone
 
 - Full audit rerun against a fresh build: all checks pass, documentation matches code (docs/AUDIT.md).

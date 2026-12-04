@@ -3,7 +3,7 @@
 //
 // It reads the files in /content and reports what is still unapproved. It changes nothing.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -64,14 +64,21 @@ export function checkContent({ production = false, today = new Date() } = {}) {
       blockers.push(`Institution ${i.slug} is approved but has no confirmed, documented relationship`);
   }
 
-  // Images: missing photos are warnings (original illustrations stand in); a supplied file must exist and be licensed
+  // Images: every photo in use needs a file on disk, alt text and a recorded licence; supplied photos need approval
   const media = load("media.json");
   const warnings = [];
+  const supplied = [];
   for (const m of media.slots) {
-    if (m.status === "approved" && (!m.file || !m.license || !m.alt))
-      blockers.push(`Image ${m.id} is approved but is missing its file, licence or alt text`);
-    if (m.required && m.status !== "approved") warnings.push(`Image ${m.id} (${m.title}) still needed`);
+    const inUse = m.status === "supplied" || m.status === "approved";
+    if (inUse && (!m.file || !m.alt || !m.source?.license || !m.source?.pageUrl))
+      errors.push(`Image ${m.id} is in use but is missing its file, alt text, licence or source page`);
+    if (inUse && m.file && !existsSync(path.join(root, "public", "images", m.file)))
+      errors.push(`Image ${m.id}: file public/images/${m.file} not found (run npm run photos)`);
+    if (m.status === "supplied") supplied.push(m.id);
+    if (m.required && !inUse) warnings.push(`Image ${m.id} (${m.title}) still needed`);
   }
+  if (supplied.length)
+    blockers.push(`${supplied.length} licensed stock photos are in place but not yet approved by Dr. Davidson (${supplied.join(", ")})`);
 
   // --- Report ---
   const pendingCourses = courses.length - approvedCourses.length;
@@ -80,7 +87,9 @@ export function checkContent({ production = false, today = new Date() } = {}) {
   console.log(`Disclosures approved: ${disclosures.filter((d) => d.status === "approved").length} of ${disclosures.length}`);
   console.log(`Schools approved: ${schools.filter((s) => s.status === "approved").length} of ${schools.length}`);
 
-  console.log(`Images approved: ${media.slots.filter((m) => m.status === "approved").length} of ${media.slots.length}`);
+  console.log(
+    `Images: ${media.slots.length} slots, ${supplied.length} photos supplied, ${media.slots.filter((m) => m.status === "approved").length} approved, ${media.slots.filter((m) => m.status === "needed").length} still needed`,
+  );
   if (warnings.length) {
     console.log(`\nWarnings (${warnings.length}, not blocking):`);
     warnings.forEach((w) => console.log("  ! " + w));

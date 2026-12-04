@@ -81,9 +81,20 @@ export interface MediaSlot {
   required: boolean;
   file: string | null;
   alt: string;
-  credit: string | null;
-  license: string | null;
   status: "needed" | "supplied" | "approved";
+  source: {
+    provider: string;
+    id: number | string;
+    title: string;
+    pageUrl: string;
+    photographer: string;
+    photographerUrl: string;
+    location: string;
+    license: string;
+    licenseUrl: string;
+    retrievedOn: string;
+    crop?: string;
+  } | null;
 }
 
 export interface Institution {

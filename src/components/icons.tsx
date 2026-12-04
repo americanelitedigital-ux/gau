@@ -106,13 +106,13 @@ export function Crest({ className }: IconProps) {
     <svg width="30" height="34" viewBox="0 0 36 40" aria-hidden="true" focusable="false" className={className}>
       <defs>
         <linearGradient id="crest-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f1e2bd" />
-          <stop offset="1" stopColor="#b08d57" />
+          <stop offset="0" stopColor="#ffb347" />
+          <stop offset="1" stopColor="#dc8215" />
         </linearGradient>
       </defs>
       <path d="M18 2 33 7v11c0 9.5-6.4 16.6-15 20-8.6-3.4-15-10.5-15-20V7L18 2Z" fill="url(#crest-g)" />
-      <path d="M18 9.5 26 12v6.2c0 5.3-3.4 9.3-8 11.3-4.6-2-8-6-8-11.3V12l8-2.5Z" fill="#0c1a33" />
-      <path d="M13.5 19h9M18 14.5v9" stroke="#c9a45c" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M18 9.5 26 12v6.2c0 5.3-3.4 9.3-8 11.3-4.6-2-8-6-8-11.3V12l8-2.5Z" fill="#1d155b" />
+      <path d="M13.5 19h9M18 14.5v9" stroke="#ffb347" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }

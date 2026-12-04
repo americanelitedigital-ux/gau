@@ -36,13 +36,13 @@ export default function ProgramsPage() {
         eyebrow="Programs"
         title={
           <>
-            Learn by <em className="text-gradient-gold pr-1">topic</em>
+            Learn by <em>topic</em>
           </>
         }
         lead={`${families.length} core topics are offered in versions for different audiences. Pick a topic, then the version written for your work.`}
         aside={
-          <div className="hidden w-80 overflow-hidden rounded-3xl ring-1 ring-white/15 lg:block">
-            <ImageSlot id="programs-hero" className="aspect-[4/3]" />
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="programs-hero" className="aspect-[4/3]" sizes="320px" priority />
           </div>
         }
       />
@@ -64,7 +64,7 @@ export default function ProgramsPage() {
 
         {/* Core topics */}
         <section aria-labelledby="core-topics" className="mt-14">
-          <h2 id="core-topics" className="text-5xl text-ink">
+          <h2 id="core-topics" className="text-4xl text-ink">
             Core <em>topics</em>
           </h2>
           <p className="mt-3 max-w-2xl text-ink-muted">Each topic is one course, written separately for each audience below.</p>
@@ -95,7 +95,7 @@ export default function ProgramsPage() {
         {intensives.length ? (
           <section aria-labelledby="intensives" className="mt-20">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 id="intensives" className="text-5xl text-ink">
+              <h2 id="intensives" className="text-4xl text-ink">
                 Weekend <em>intensives</em>
               </h2>
               <ReviewTag label="“Two-Day” wording under review" reviewRef="S7 issue 8" />
@@ -117,7 +117,7 @@ export default function ProgramsPage() {
             <section key={s.slug} aria-labelledby="flagship" className="mt-20">
               <div className="flex flex-wrap items-center gap-4">
                 <Monogram slug={s.slug} />
-                <h2 id="flagship" className="text-5xl text-ink">
+                <h2 id="flagship" className="text-4xl text-ink">
                   {s.name}
                 </h2>
               </div>
@@ -138,7 +138,7 @@ export default function ProgramsPage() {
         {/* Other courses */}
         {other.length ? (
           <section aria-labelledby="more" className="mt-20">
-            <h2 id="more" className="text-5xl text-ink">
+            <h2 id="more" className="text-4xl text-ink">
               More <em>courses</em>
             </h2>
             <p className="mt-3 text-ink-muted">Courses not yet assigned to a school.</p>
@@ -174,7 +174,7 @@ function ProgramLink({ href, title, meta }: { href: string; title: string; meta:
         <span className="block font-semibold leading-snug text-ink">{title}</span>
         <span className="mt-1.5 block text-sm text-ink-muted">{meta}</span>
       </span>
-      <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-gold-ink transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-brand-ink transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }

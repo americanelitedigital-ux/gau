@@ -35,7 +35,7 @@ export default function SignInPage() {
         eyebrow="Student sign-in"
         title={
           <>
-            Welcome <em className="text-gradient-gold pr-1">back</em>
+            Welcome <em>back</em>
           </>
         }
         lead="Courses are on two platforms, and each has its own account. Your sign-in for one does not work on the other."
@@ -43,7 +43,7 @@ export default function SignInPage() {
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
         <ul className="grid gap-5 md:grid-cols-2">
           {options.map((o) => (
-            <li key={o.platform} className="flex flex-col rounded-3xl border border-line bg-white p-8 shadow-sm">
+            <li key={o.platform} className="flex flex-col rounded-2xl border border-line bg-white p-8 shadow-sm">
               <div className="flex items-center gap-3">
                 <Monogram slug={o.slug} />
                 <span className="rounded-full bg-paper-deep px-3 py-1 text-sm font-medium text-ink-muted">{o.platform}</span>
@@ -53,7 +53,7 @@ export default function SignInPage() {
               <a
                 href={o.href}
                 rel="noopener"
-                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 font-semibold text-white no-underline transition hover:bg-navy-700"
+                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 font-semibold text-white no-underline transition hover:bg-black"
               >
                 {o.cta}
                 <ExternalLink className="size-4" />

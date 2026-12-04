@@ -31,7 +31,7 @@ export default function OnlineLearningPage() {
         eyebrow="Online learning"
         title={
           <>
-            Learn online, <em className="text-gradient-gold pr-1">at your pace</em>
+            Learn online, <em>at your pace</em>
           </>
         }
         lead="How courses are delivered today, and what to expect when you enroll."
@@ -39,9 +39,9 @@ export default function OnlineLearningPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <ImageSlot id="online-learning-hero" className="aspect-[16/10] rounded-3xl" />
+          <ImageSlot id="online-learning-hero" className="aspect-[16/10] rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)]" priority />
           <div className="min-w-0">
-            <h2 className="text-5xl text-ink">
+            <h2 className="text-4xl text-ink">
               How courses <em>work today</em>
             </h2>
             <ul className="mt-8 space-y-5">
@@ -56,7 +56,7 @@ export default function OnlineLearningPage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/courses/" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy-900 px-6 font-semibold text-white no-underline hover:bg-navy-700">
+              <Link href="/courses/" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-ink px-6 font-semibold text-white no-underline hover:bg-black">
                 Browse courses <ArrowRight className="size-4" />
               </Link>
               <Link href="/sign-in/" className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-6 font-semibold text-ink no-underline hover:border-ink-muted/50">

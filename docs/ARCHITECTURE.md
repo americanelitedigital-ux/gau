@@ -28,7 +28,7 @@ plain files in `out/`, so it runs on ordinary hosting with no server, database o
 | `schools.json` | Flagship plus six schools, with profile fields, name check and classification |
 | `institutions.json` | Outside institutions and relationship types (confirmed, proposed, named in planning, authority) |
 | `disclosures.json` | Disclosure wording with proposed level (I, II, III) |
-| `media.json` | 17 image slots with shot briefs, licence and approval fields |
+| `media.json` | 18 image slots: file, alt text, source, photographer, licence, crop and approval status |
 | `site.json` | Brand, operator line, founder name, enrollment steps |
 
 Every page reads content through `src/lib/content.ts`, which applies the publication rules.
@@ -40,14 +40,16 @@ profiles, `/admissions/`, `/online-learning/`, `/about/`, `/institutions/`, `/si
 **Approval safeguards** (unchanged, extended):
 
 - Staging builds show review markers and a staging bar, and send `noindex`.
-- `npm run build:production` refuses to run while anything is unapproved: 15 items today.
+- `npm run build:production` refuses to run while anything is unapproved: 16 items today (including the
+  16 stock photos, counted as one item).
 - Pages enforce it a second time: a pending claim, placeholder or disclosure throws during a production build.
 - New in this phase: outside institutions appear publicly only with a confirmed relationship, a document on
   file and approval; school-name conflicts block production; approved images need a file, licence and alt text.
 
 **Key components:** `PageHero`, `CourseCard`, `SchoolCard`, `CatalogBrowser`, `TrackTabs`, `DisclosurePanel`,
-`Claim` / `Pending` / `ReviewTag`, `ImageSlot` (photo or original illustration), `art.tsx` (six original
-illustrations), `SiteHeader` (utility row, main menu, Schools menu).
+`Claim` / `Pending` / `ReviewTag`, `ImageSlot` (responsive WebP photo with an "Illustrative photo" credit,
+or a placeholder; refuses an unapproved photo on production), `art.tsx` (original illustrations, kept only as a
+fallback), `SiteHeader` (utility row, main menu, Schools menu). Photos are prepared by `scripts/photos.mjs`.
 
 ## 3. Course integration
 

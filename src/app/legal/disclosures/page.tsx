@@ -36,7 +36,7 @@ export default function DisclosuresPage() {
                 </div>
                 <p className="mt-2 text-ink-muted">{d.text}</p>
                 {isStaging ? (
-                  <p className="review-only mt-2 text-sm text-ink-muted/80">
+                  <p className="review-only mt-2 text-sm text-ink-muted">
                     Source: {d.source}. Review: {d.reviewRef}.
                   </p>
                 ) : null}

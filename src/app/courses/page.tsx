@@ -23,7 +23,7 @@ export default function CatalogPage() {
         eyebrow="Course catalog"
         title={
           <>
-            Every course, <em className="text-gradient-gold pr-1">one place</em>
+            Every course, <em>one place</em>
           </>
         }
         lead={`${courses.length} courses from ${schools.length} schools. Each course page links to its enrollment page on Kajabi or Thinkific.`}

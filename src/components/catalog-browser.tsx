@@ -4,7 +4,7 @@
 // Links like /courses/?q=handoffs or /courses/?school=guhs open the catalog already filtered.
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useId, useMemo, useState } from "react";
+import { Suspense, useId, useMemo, useState, type CSSProperties } from "react";
 import { formatPrice } from "@/lib/format";
 import { schoolStyle } from "@/lib/school-style";
 import { CourseCard, type CourseSummary } from "./course-card";
@@ -64,7 +64,7 @@ function Catalog({ courses, schools, initialQuery, initialSchool }: Props & { in
   const filtersActive = Boolean(q || school || price !== null || sort !== "catalog");
 
   const chip =
-    "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors aria-pressed:border-navy-900 aria-pressed:bg-navy-900 aria-pressed:text-white border-line bg-white text-ink hover:border-ink-muted/50";
+    "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors aria-pressed:border-brand-ink aria-pressed:bg-brand-ink aria-pressed:text-white border-line bg-white text-ink hover:border-brand-ink";
 
   return (
     <div>
@@ -84,7 +84,7 @@ function Catalog({ courses, schools, initialQuery, initialSchool }: Props & { in
               reset();
             }}
             placeholder={`Search ${courses.length} courses, for example “decision rights”`}
-            className="block min-h-14 w-full rounded-full border border-line bg-white pr-5 pl-13 text-base text-ink shadow-[0_8px_30px_-12px_rgb(12_26_51/0.25)] placeholder:text-ink-muted/80 focus:border-navy-700"
+            className="block min-h-14 w-full rounded-full border border-line bg-white pr-5 pl-13 text-base text-ink shadow-[0_8px_30px_-12px_rgb(12_26_51/0.25)] placeholder:text-ink-muted/80 focus:border-indigo-700"
             autoComplete="off"
           />
         </div>
@@ -174,14 +174,15 @@ function Catalog({ courses, schools, initialQuery, initialSchool }: Props & { in
       </div>
 
       {results.length === 0 ? (
-        <div className="mt-6 rounded-3xl border border-dashed border-line bg-white p-10 text-center">
+        <div className="mt-6 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
           <p className="font-display text-3xl text-ink">No courses match</p>
           <p className="mt-2 text-ink-muted">Try fewer words, or clear the filters.</p>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {results.slice(0, shown).map((c) => (
-            <li key={c.slug}>
+        // Keyed on the filters (not the search text, to stay calm while typing): new results fade in one by one
+        <ul key={`${school}|${price}|${sort}`} className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {results.slice(0, shown).map((c, i) => (
+            <li key={c.slug} className="animate-rise" style={{ "--d": `${Math.min(i % PAGE_SIZE, 11) * 35}ms` } as CSSProperties}>
               <CourseCard course={c} headingLevel={2} />
             </li>
           ))}
@@ -193,7 +194,7 @@ function Catalog({ courses, schools, initialQuery, initialSchool }: Props & { in
           <button
             type="button"
             onClick={() => setShown((n) => n + PAGE_SIZE)}
-            className="min-h-12 rounded-full bg-navy-900 px-7 font-semibold text-white transition hover:bg-navy-700"
+            className="min-h-12 rounded-lg bg-ink px-7 font-semibold text-white transition hover:bg-black"
           >
             Show more <span className="font-normal text-white/70">({results.length - shown} more)</span>
           </button>
