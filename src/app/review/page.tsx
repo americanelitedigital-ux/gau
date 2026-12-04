@@ -13,6 +13,7 @@ import {
   site,
   type FlagId,
 } from "@/lib/content";
+import { getAllLogos } from "@/lib/logos";
 import { isProduction } from "@/lib/site-mode";
 
 // Staging only: a reviewer's checklist of everything that blocks publication.
@@ -25,6 +26,7 @@ export default function ReviewPage() {
   const schools = getAllSchoolsForReview();
   const disclosures = getAllDisclosures();
   const media = getAllMediaSlots();
+  const logos = getAllLogos();
 
   const approved = courses.filter((c) => c.review.status === "approved").length;
   const checkoutTested = courses.filter((c) => c.review.checkoutVerifiedOn).length;
@@ -47,6 +49,7 @@ export default function ReviewPage() {
     { label: "Schools classified", value: `${schools.filter((s) => s.classification).length} of ${schools.length}` },
     { label: "School names to confirm", value: String(schools.filter((s) => s.nameStatus === "conflict").length) },
     { label: "Photos approved", value: `${media.filter((m) => m.status === "approved").length} of ${media.length}` },
+    { label: "Logos approved", value: `${logos.filter((l) => l.status === "approved").length} of ${logos.length}` },
     {
       label: "Kajabi checkout links matched",
       value: `${courses.filter((c) => c.platform === "kajabi" && !c.flags.includes("kajabi-offer-unmatched")).length} of ${courses.filter((c) => c.platform === "kajabi").length}`,
@@ -198,6 +201,44 @@ export default function ReviewPage() {
                   {m.status}
                   {m.required ? " (required)" : ""}
                 </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section id="logos" title="Logos">
+        <p className="mb-4 max-w-3xl text-ink-muted">
+          GAU&rsquo;s own seals, taken from GAU&rsquo;s live Thinkific and Kajabi sites. They replace the letter
+          badges and the placeholder shield. Each needs Dr. Davidson&rsquo;s approval before publication.
+        </p>
+        <table className="w-full">
+          <thead className="bg-paper-deep">
+            <tr>
+              <th className={th}>Logo</th>
+              <th className={th}>Name on the logo</th>
+              <th className={th}>Found on</th>
+              <th className={th}>Note</th>
+              <th className={th}>Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {logos.map((l) => (
+              <tr key={l.id}>
+                <td className={`${td} font-semibold`}>
+                  <span className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/${l.file}`} alt={l.alt} width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-full" />
+                    <span>
+                      {l.title}
+                      <span className="block font-normal text-ink-muted">{l.id}</span>
+                    </span>
+                  </span>
+                </td>
+                <td className={td}>{l.nameOnLogo}</td>
+                <td className={`${td} break-all`}>{l.original.foundOn}</td>
+                <td className={td}>{l.note ?? "None"}</td>
+                <td className={td}>{l.status}</td>
               </tr>
             ))}
           </tbody>

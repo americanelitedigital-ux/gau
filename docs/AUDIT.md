@@ -3,7 +3,8 @@
 27 Nov 2026 · every check below was rerun on this date against the current code and a fresh staging build.
 
 > **Update, 28 Nov 2026:** the 16 illustrated image places now hold licensed photographs, and the production
-> gate counts 16 blocking items (photo approval added). Current test results are in TESTING.md.
+> gate counts 16 blocking items (photo approval added). **Update, 4 Dec 2026:** GAU and school seals added (17th
+> blocking item), founder portrait added, labels removed from photos. Current test results are in TESTING.md.
 
 ## Result
 

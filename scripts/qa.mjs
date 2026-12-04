@@ -126,13 +126,17 @@ for (const url of PAGES) {
       });
       await page.waitForLoadState("networkidle");
       const img = await page.evaluate(() => {
-        const imgs = [...document.querySelectorAll("main img")];
+        // Photos need alt text; logos (data-logo) are decorative beside the name they belong to, so their alt is empty
+        const imgs = [...document.querySelectorAll("main img:not([data-logo])")];
+        // Seals in closed menus load only when opened (checked separately in the Schools menu feature check)
+        const logos = [...document.querySelectorAll("img[data-logo]")].filter((i) => i.checkVisibility());
         return {
           count: imgs.length,
-          broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
+          logos: logos.length,
+          broken: [...imgs, ...logos].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
           noAlt: imgs.filter((i) => !i.getAttribute("alt")).length,
           illustrations: document.querySelectorAll("main [data-art]").length,
-          chosenFiles: imgs.map((i) => new URL(i.currentSrc).pathname),
+          chosenFiles: [...imgs, ...logos].map((i) => new URL(i.currentSrc || i.src).pathname),
         };
       });
       // Size of the files the browser actually chose for this screen width
@@ -145,7 +149,7 @@ for (const url of PAGES) {
       await page.screenshot({ path: path.join(reportDir, "screens", shot), fullPage: name === "desktop" });
       if (img.broken.length || img.noAlt || img.illustrations) failures++;
       imageRows.push(
-        `| ${url} | ${name} | ${img.count} | ${img.broken.length ? img.broken.join(", ") : 0} | ${img.noAlt} | ${img.illustrations} | ${img.kb} | ${img.chosen} |`,
+        `| ${url} | ${name} | ${img.count} | ${img.logos} | ${img.broken.length ? img.broken.join(", ") : 0} | ${img.noAlt} | ${img.illustrations} | ${img.kb} | ${img.chosen} |`,
       );
     }
     if (name === "desktop") {
@@ -167,9 +171,9 @@ if (axeDetails.length) {
 }
 
 log("\n### Images (phone and desktop)");
-log("\nEvery photo must load and have alt text, and no illustration may remain. \"Small files\" = images the browser chose at 900px.");
-log("\n| Page | Width | Photos | Broken | Missing alt | Illustrations left | Image KB loaded | Small files |");
-log("|---|---|---|---|---|---|---|---|");
+log("\nEvery photo and logo must load, every photo must have alt text, and no illustration may remain. Logos are the GAU and school seals (decorative, beside their names). \"Small files\" = images the browser chose at 900px.");
+log("\n| Page | Width | Photos | Logos | Broken | Missing alt | Illustrations left | Image KB loaded | Small files |");
+log("|---|---|---|---|---|---|---|---|---|");
 imageRows.forEach((r) => log(r));
 
 // ---------- 3. Feature checks ----------
@@ -217,8 +221,17 @@ await check("Schools menu opens and lists every school", async () => {
   await desk.getByRole("button", { name: "Schools" }).click();
   const n = await desk.locator("header [id] a[href^='/schools/']:visible").count();
   if (n < 7) throw new Error(`${n} links`);
+  // Each school shows its seal (lazy-loaded when the menu opens); the header shows the GAU seal
+  await desk
+    .waitForFunction(() => [...document.querySelectorAll("header [id] a[href^='/schools/'] img[data-logo]")].every((i) => i.complete), null, { timeout: 5000 })
+    .catch(() => {});
+  const seals = await desk.evaluate(() =>
+    [...document.querySelectorAll("header [id] a[href^='/schools/'] img[data-logo]")].filter((i) => i.complete && i.naturalWidth > 0).length,
+  );
+  if (seals < 7) throw new Error(`${seals} of 7 school seals loaded`);
+  if (!(await desk.locator("header a[href='/'] img[data-logo]").count())) throw new Error("GAU seal missing in header");
   await desk.keyboard.press("Escape");
-  return `${n} school links`;
+  return `${n} school links, ${seals} seals`;
 });
 await check("Review-marks switch hides staging markers", async () => {
   await desk.getByRole("button", { name: /hide review marks/i }).click();

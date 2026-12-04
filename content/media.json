@@ -1,7 +1,6 @@
 {
   "_note": "Image register. Each slot is a place on the site for a photograph. 'supplied' = a licensed photo is in place on staging; 'approved' = Dr. Davidson has approved it for publication (a production build refuses supplied-but-unapproved photos). Stock photos are illustrative only: they must never be presented as GAU's own campus, people or facilities. Photos are downloaded and optimised by `npm run photos`, which also rewrites docs/IMAGE-SOURCES.md.",
   "slots": [
-    { "id": "logo", "title": "Official GAU logo", "brief": "Vector logo (SVG) plus a square icon version. Must come from GAU; no stock substitute.", "placements": ["Header", "Footer", "Browser tab icon"], "aspect": "logo", "art": null, "required": true, "file": null, "alt": "", "status": "needed", "source": null },
     {
       "id": "home-hero", "title": "Home: main image", "brief": "Academic heritage: a historic library or reading room.", "placements": ["Home page, opening section"], "aspect": "16/10", "art": "library", "required": true,
       "file": "libraries/historic-library-reading-room.webp", "alt": "Historic library room with tall wooden bookshelves, framed paintings and a reading desk", "status": "supplied",
@@ -27,7 +26,11 @@
       "file": "campus/columned-academic-building-lawn.webp", "alt": "Columned brick academic building behind a wide green lawn and trees", "status": "supplied",
       "source": { "provider": "Pexels", "id": 17792676, "title": "A large building with columns and a green lawn", "pageUrl": "https://www.pexels.com/photo/a-large-building-with-columns-and-a-green-lawn-17792676/", "photographer": "Kalei Winfield", "photographerUrl": "https://www.pexels.com/@kalei-winfield-501837032/", "location": "Burlington, Vermont, United States (not a GAU building)", "license": "Pexels License", "licenseUrl": "https://www.pexels.com/license/", "retrievedOn": "2026-11-27", "crop": "3/2" }
     },
-    { "id": "founder-portrait", "title": "Founder portrait", "brief": "Portrait supplied by GAU with permission to publish. A stock photo must never stand in for a real person.", "placements": ["About page"], "aspect": "4/5", "art": null, "required": true, "file": null, "alt": "", "status": "needed", "source": null },
+    {
+      "id": "founder-portrait", "title": "Founder portrait", "brief": "Portrait supplied by GAU with permission to publish. A stock photo must never stand in for a real person.", "placements": ["About page"], "aspect": "4/5", "art": null, "required": true,
+      "file": "founder/founder-portrait.webp", "alt": "Portrait of Daniel Davidson", "status": "supplied",
+      "source": { "provider": "GAU", "id": "thinkific-founder-portrait", "title": "Founder portrait (as shown on GAU's Thinkific home page)", "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/SJUbRNU8TMmfHJcpLYcS_founder-portrait-navy-4x5-headshot.jpg", "pageUrl": "https://professor-daniel-s-site.thinkific.com/", "photographer": "Not stated", "photographerUrl": null, "location": "Not applicable", "license": "GAU's own image, published on GAU's Thinkific site; permission to use it on this site to be confirmed by Dr. Davidson", "licenseUrl": null, "retrievedOn": "2026-12-04", "crop": "4/5" }
+    },
     {
       "id": "admissions-hero", "title": "Admissions: main image", "brief": "Learners arriving or enrolling.", "placements": ["Admissions page"], "aspect": "4/3", "art": "study", "required": false,
       "file": "campus/students-entering-columned-building.webp", "alt": "Two students with backpacks walking towards a columned building entrance", "status": "supplied",

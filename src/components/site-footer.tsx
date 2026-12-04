@@ -3,6 +3,7 @@ import { site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
 import { DisclosureText } from "./disclosure";
 import { Crest } from "./icons";
+import { BrandMark } from "./monogram";
 import { Claim } from "./review";
 
 const COLUMNS = [
@@ -39,7 +40,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="sm:col-span-3 lg:col-span-1">
             <div className="flex items-center gap-3">
-              <Crest />
+              <BrandMark size={56} fallback={<Crest />} />
               <p className="font-display text-2xl text-white">
                 <Claim status={site.brand.status as "pending"} reviewRef={site.brand.reviewRef}>
                   {site.brand.name}

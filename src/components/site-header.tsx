@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, Crest, MenuIcon, SearchIcon } from "./icons";
-import { Monogram } from "./monogram";
+import { BrandMark, Monogram } from "./monogram";
 
 type SchoolLink = { slug: string; name: string; role: string };
 
@@ -85,7 +85,7 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       <div className="border-b border-line">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md no-underline">
-            <Crest className="shrink-0" />
+            <BrandMark size={44} fallback={<Crest className="shrink-0" />} />
             <span className="font-display text-xl leading-none text-ink sm:text-[1.35rem]">{brandName}</span>
           </Link>
 

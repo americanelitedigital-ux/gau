@@ -448,9 +448,6 @@ function MosaicCard({
         id={slot}
         priority={priority}
         sizes={sizes}
-        creditCorner="top-right"
-        labelCorner="top-left"
-        showPendingLabel={!small}
         className={`absolute inset-0 transition duration-700 group-hover:scale-[1.03] ${kenburns ? "kenburns" : ""}`}
       />
       <span

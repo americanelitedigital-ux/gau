@@ -1,5 +1,29 @@
 # Changelog
 
+## 4 Dec 2026: clean photos and founder portrait
+
+- No text on photos: the "Illustrative photo · photographer / Pexels" credit and the staging "Photo pending
+  approval" tag are removed from every photo, at the developer's request. None of the photo files themselves
+  had a watermark or text. Credits stay in docs/IMAGE-SOURCES.md; approval status stays on the Review page and
+  in the production check. Flagged for Dr. Davidson, because his brief asked that stock photos never look like
+  GAU's own.
+- Founder portrait: GAU's own portrait, downloaded read-only from GAU's Thinkific home page, now fills the
+  About page slot (`supplied`; approval also confirms permission). Alt text names him without unverified titles.
+- `npm run photos` now handles GAU's own images, never enlarges a smaller original, and lists GAU's images
+  apart from the stock photos in IMAGE-SOURCES.md.
+
+## 4 Dec 2026: GAU and school seals
+
+- The GAU seal and all seven school seals, downloaded read-only from GAU's own Thinkific and Kajabi sites
+  (nothing on those sites changed). The GAU seal replaces the placeholder shield in the header and footer; the
+  school seals replace the letter badges everywhere a school is shown.
+- New register `content/logos.json`, new `npm run logos` (download, trim, circle cut, 192px WebP) and
+  docs/LOGO-SOURCES.md. The `logo` slot moved out of `content/media.json`.
+- All 8 logos are `supplied`, not `approved`: the production check now lists them (17th blocking item) and a
+  production build refuses them. The AEIT and GUHS seals carry the live-site names still to be confirmed.
+- Review page: new Logos section. `npm run qa` now checks every seal loads and that the Schools menu shows all
+  seven.
+
 ## 4 Dec 2026: interactive effects
 
 - Pointer spotlight and 3D tilt on course, school and "Start here" cards and the main hero photo

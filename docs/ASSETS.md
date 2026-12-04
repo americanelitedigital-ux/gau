@@ -4,8 +4,10 @@ Updated 28 Nov 2026.
 
 ## In place
 
-**16 licensed stock photographs** from Pexels, one per image slot, no photo used twice. Each is credited on
-the page as "Illustrative photo · photographer / Pexels". Sources, photographers, licence and locations are in
+**16 licensed stock photographs** from Pexels, one per image slot, no photo used twice. Since 4 Dec 2026 they
+are shown clean, with no label or credit drawn on the photo (the developer's decision, awaiting Dr. Davidson's
+approval because his brief asked that stock photos never look like GAU's own; the Pexels License does not
+require credit). The **founder portrait** is GAU's own, as published on GAU's Thinkific home page. Sources, photographers, licence and locations are in
 [IMAGE-SOURCES.md](IMAGE-SOURCES.md).
 
 | Folder (`public/images/`) | Photos | Used on |
@@ -24,16 +26,32 @@ for all 32 files: about 2.6 MB. Individual pages load 23 to 313 KB of images.
 **Status:** all 16 are `supplied`, not `approved`. They show on staging; a production build refuses them until
 Dr. Davidson approves.
 
+## Logos (GAU's own seals)
+
+Since 4 Dec 2026 the site uses GAU's own seals, downloaded read-only from GAU's live Thinkific and Kajabi sites
+(register: `content/logos.json`; sources: [LOGO-SOURCES.md](LOGO-SOURCES.md)):
+
+- **GAU seal:** header and footer, replacing the placeholder shield.
+- **Seven school seals:** every school badge (Schools menu, school cards, school pages, course pages, About,
+  Programs, Institutions, Sign-in), replacing the letter badges. A school without a seal falls back to letters.
+
+`npm run logos` downloads them, trims the background, cuts each to a circle and saves a 192px transparent WebP
+(15 to 22 KB each) in `public/images/logos/`. All 8 are `supplied`, not `approved`; a production build refuses
+them until Dr. Davidson approves. The AEIT and GUHS seals carry the live-site names that are still to be
+confirmed. The browser tab icon is unchanged for now.
+
 ## Still needed from GAU
 
-| Slot | Where | Why no stock substitute |
+| Item | Where | Why |
 | --- | --- | --- |
-| `logo` | Header, footer, browser tab | An official mark must come from GAU. A placeholder shield is used until then |
-| `founder-portrait` | About page | A stock photo must never stand in for a real person. The slot shows "Photo to come" |
+| Vector (SVG) logo files | Header, footer, badges, browser tab | The seals on the live sites are raster images; vectors stay sharp at every size |
+| Original IUPMBS seal file | School badge | The Kajabi page shows it from a Google Drive link |
+| Permission for the founder portrait | About page | It is taken from GAU's Thinkific site; Dr. Davidson's approval confirms it may be used here |
 
 ## Accuracy rules
 
-1. Stock photos are illustrative. They must not be described as GAU's campus, buildings, people or partners.
+1. Stock photos are illustrative. They must not be described as GAU's campus, buildings, people or partners,
+   in captions, alt text or nearby wording (they no longer carry an on-photo label, so the wording matters more).
 2. No photo of a famous or identifiable institution. Candidates showing UCLA, Yale, Oxford, Manchester and
    similar named buildings were rejected; the banner photo was re-cropped to remove carved lettering naming a
    building.

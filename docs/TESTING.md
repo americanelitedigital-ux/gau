@@ -16,15 +16,21 @@ npx eslint src scripts
    (1440px) widths. Each must load with no browser errors and no sideways scrolling, and pass an axe
    accessibility scan against WCAG 2.0, 2.1 and 2.2 A and AA rules. Scans run with reduced motion, so
    sections are measured in their final, fully shown state.
-3. **Images** (phone and desktop, after scrolling so lazy images load): every photo loads, every photo has
-   alt text, no drawn illustration remains, and the size of the files the browser actually chose.
-4. **Features:** 404 page, catalog search, school filter from a link, home search, Schools menu,
+3. **Images** (phone and desktop, after scrolling so lazy images load): every photo and every visible GAU or
+   school seal loads, every photo has alt text (seals are decorative beside their names), no drawn
+   illustration remains, and the size of the files the browser actually chose.
+4. **Features:** 404 page, catalog search, school filter from a link, home search, Schools menu (with all seven
+   school seals and the GAU seal in the header),
    review-marks switch, enroll links (Thinkific to the listing, Kajabi to the store), `noindex` on
    staging, mobile menu.
 
-## Latest results (28 Nov 2026, staging build)
+## Latest results (4 Dec 2026, staging build with GAU and school seals)
 
-- 161 HTML pages, 8,973 internal links, **0 broken**.
+- 161 HTML pages, 9,295 internal links, **0 broken**.
+- Seals: the GAU seal and seven school seals load on every page tested; the Schools menu shows all seven.
+- Production check: correctly blocked, 17 items (the 8 unapproved seals are the new 17th).
+
+Earlier results (28 Nov 2026), unchanged on 4 Dec unless noted above:
 - 22 pages × 3 widths: all load, **no browser errors, no sideways scrolling**.
 - Images: **16 photos, all load, all with alt text, 0 illustrations left**. Images loaded per page: 23 to
   313 KB; phones and standard-resolution screens receive the 900px files.

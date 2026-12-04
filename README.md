@@ -12,8 +12,11 @@ pending Dr. Davidson's approval.
   learning, about, institutions directory, student sign-in, contact, disclosures, and a staging-only
   **Review status** page (`/review/`)
 - Course data as listed on the live sites (checked 26 and 27 Nov 2026): 34 Kajabi and 105 Thinkific listings
-- 16 licensed stock photographs (Pexels), credited as illustrative, recorded in docs/IMAGE-SOURCES.md and
-  awaiting Dr. Davidson's approval; the logo and founder portrait still need GAU's own files
+- 16 licensed stock photographs (Pexels), shown without labels or credits on the photos, recorded in
+  docs/IMAGE-SOURCES.md and awaiting Dr. Davidson's approval
+- The founder portrait as published on GAU's Thinkific site, awaiting Dr. Davidson's approval
+- GAU's own seals (the GAU seal and all seven school seals), taken from GAU's live Thinkific and Kajabi sites,
+  recorded in docs/LOGO-SOURCES.md and awaiting Dr. Davidson's approval
 
 Nothing is invented. Unwritten or unapproved text shows as a "Content pending" box naming the task that
 tracks it.
@@ -31,6 +34,7 @@ npm run qa           # links, layout, accessibility and feature checks (uses ins
 npm run check        # summary of what is still unapproved
 npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
 npm run photos       # download, crop and optimise the photos listed in content/media.json
+npm run logos        # download and prepare GAU's seals listed in content/logos.json
 ```
 
 ## How content is approved
@@ -44,6 +48,7 @@ All content lives in `content/`:
 | `institutions.json` | Outside institutions and their documented relationship (if any) |
 | `disclosures.json` | Disclosure wording and proposed level |
 | `media.json` | Image slots, shot briefs, licences |
+| `logos.json` | GAU's seals: where each was found, the name on it, approval |
 | `site.json` | Brand name, operator line, founder name, enrollment steps |
 
 Each item has a `status` of `pending` or `approved`. To approve one: get written approval from the
@@ -71,6 +76,7 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
 - [docs/DESIGN.md](docs/DESIGN.md): four-reference analysis and design system
 - [docs/ASSETS.md](docs/ASSETS.md): visual asset inventory and photo rules
 - [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md): every photo's source, photographer, licence and location
+- [docs/LOGO-SOURCES.md](docs/LOGO-SOURCES.md): where each GAU and school seal was found
 - `docs/screenshots/`: before-and-after comparisons of the photo replacement
 - [docs/TESTING.md](docs/TESTING.md): how to test, latest results
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): hosting, deployment, backups, launch checklist

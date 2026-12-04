@@ -54,8 +54,8 @@ Status key: **Completed** · **Ready for approval** · **Awaiting external acces
 | Forms | Two search forms only. Contact or enquiry form not built (needs consent wording and Brevo approval) | Not implemented |
 | Student login | Sign-in page routes students to Kajabi or Thinkific. No GAU account, SSO or dashboard | Not implemented |
 | Legal disclosures | 8 notices built into page templates; all pending legal review | Not authorized for publication |
-| Images | 16 licensed photos in place (WebP, two sizes, alt text, credits); logo and founder portrait outstanding | Not authorized for publication |
-| Final approval | 16 items block the production build; the gate was tested and refuses | Not authorized for publication |
+| Images | 16 licensed photos (WebP, two sizes, alt text; no on-photo labels), founder portrait and 8 seals from GAU's own sites; vector logos outstanding | Not authorized for publication |
+| Final approval | 17 items block the production build; the gate was tested and refuses | Not authorized for publication |
 
 ## Launch checklist
 
@@ -69,7 +69,7 @@ Status key: **Completed** · **Ready for approval** · **Awaiting external acces
 | 6 | Kajabi offer links matched to courses | Kajabi admin | Awaiting external information |
 | 7 | Disclosure wording and "university" naming reviewed | Legal reviewer | Blocked (no reviewer assigned) |
 | 8 | Founder and faculty credentials verified | Dr. Davidson | Awaiting external information |
-| 9 | Stock photographs approved; logo and founder portrait supplied | Dr. Davidson and GAU | Awaiting approval and assets |
+| 9 | Stock photographs, founder portrait and the 8 seals approved; vector logos supplied | Dr. Davidson and GAU | Awaiting approval and assets |
 | 10 | Contact details, mission and school descriptions approved | Dr. Davidson | Awaiting approval |
 | 11 | Privacy, terms, refund and accessibility policies written and approved | Legal reviewer | Blocked |
 | 12 | `npm run check:production` passes | Developer | Blocked by items 1 to 11 |

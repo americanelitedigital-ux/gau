@@ -64,7 +64,8 @@ export function checkContent({ production = false, today = new Date() } = {}) {
       blockers.push(`Institution ${i.slug} is approved but has no confirmed, documented relationship`);
   }
 
-  // Images: every photo in use needs a file on disk, alt text and a recorded licence; supplied photos need approval
+  // Images: every photo in use needs a file on disk, alt text and a recorded licence or rights note; supplied
+  // photos need approval
   const media = load("media.json");
   const warnings = [];
   const supplied = [];
@@ -77,8 +78,26 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     if (m.status === "supplied") supplied.push(m.id);
     if (m.required && !inUse) warnings.push(`Image ${m.id} (${m.title}) still needed`);
   }
-  if (supplied.length)
-    blockers.push(`${supplied.length} licensed stock photos are in place but not yet approved by Dr. Davidson (${supplied.join(", ")})`);
+  if (supplied.length) {
+    const own = media.slots.filter((m) => m.status === "supplied" && m.source?.provider === "GAU").length;
+    blockers.push(
+      `${supplied.length} photos (${supplied.length - own} licensed stock, shown without labels; ${own} GAU's own) are in place but not yet approved by Dr. Davidson (${supplied.join(", ")})`,
+    );
+  }
+
+  // Logos: GAU's own seals from its live sites; each needs a file, alt text and a recorded source, and approval
+  const { logos } = load("logos.json");
+  const schoolIds = new Set(["gau", ...schoolSlugs]);
+  for (const l of logos) {
+    if (!schoolIds.has(l.id)) errors.push(`Logo ${l.id} is not "gau" or a known school`);
+    if (!l.file || !l.alt || !l.original?.url || !l.original?.foundOn)
+      errors.push(`Logo ${l.id} is missing its file, alt text or source`);
+    else if (!existsSync(path.join(root, "public", "images", l.file)))
+      errors.push(`Logo ${l.id}: file public/images/${l.file} not found (run npm run logos)`);
+  }
+  const logosSupplied = logos.filter((l) => l.status !== "approved").map((l) => l.id);
+  if (logosSupplied.length)
+    blockers.push(`${logosSupplied.length} logos from GAU's live sites are in place but not yet approved by Dr. Davidson (${logosSupplied.join(", ")})`);
 
   // --- Report ---
   const pendingCourses = courses.length - approvedCourses.length;
@@ -90,6 +109,7 @@ export function checkContent({ production = false, today = new Date() } = {}) {
   console.log(
     `Images: ${media.slots.length} slots, ${supplied.length} photos supplied, ${media.slots.filter((m) => m.status === "approved").length} approved, ${media.slots.filter((m) => m.status === "needed").length} still needed`,
   );
+  console.log(`Logos: ${logos.length} (${logos.length - logosSupplied.length} approved, ${logosSupplied.length} awaiting approval)`);
   if (warnings.length) {
     console.log(`\nWarnings (${warnings.length}, not blocking):`);
     warnings.forEach((w) => console.log("  ! " + w));

@@ -1,11 +1,11 @@
 # GAU Website Project: Progress Report
 
-Prepared for Dr. Davidson · 28 November 2026
+Prepared for Dr. Davidson · 28 November 2026, updated 4 December 2026
 
 ## Summary
 
 The new GAU website is built, tested and saved, and it is ready for your review. It is not published, and it
-cannot be published until you and a legal reviewer approve 16 items. Nothing on the live websites, the payment
+cannot be published until you and a legal reviewer approve 17 items. Nothing on the live websites, the payment
 systems or the hosting has been changed, and no money has been spent.
 
 ## 1. Work completed
@@ -15,7 +15,8 @@ systems or the hosting has been changed, and no money has been spent.
 | Assessment | Public websites reviewed; products, disclosures and risks recorded | Completed |
 | Website | 161-page site built and redesigned (139 course pages, 7 school profiles and the main pages) | Completed |
 | Course data | All 139 live listings recorded in one course list; 105 Thinkific links checked | Completed |
-| Photography | 16 licensed photographs in place of the illustrations, each credited and recorded | Completed (awaiting your approval) |
+| Photography | 16 licensed photographs in place of the illustrations, recorded with their sources; your portrait from GAU's Thinkific site | Completed (awaiting your approval) |
+| Logos | The GAU seal and all seven school seals, from GAU's own Thinkific and Kajabi sites | Completed (awaiting your approval) |
 | Safeguards | Unapproved content is marked and cannot be published | Completed |
 | Testing | Links, layouts, accessibility and features tested in Microsoft Edge | Completed |
 | Documentation | Architecture, design, assets, testing, deployment and this report | Completed |
@@ -74,24 +75,29 @@ and badge.
 
 **Photography.** Sixteen licensed photographs now replace the drawn illustrations: historic libraries,
 academic buildings, a lecture hall, online lessons, workshops and executive presentations. Each is free for
-commercial use under the Pexels License, recorded with its photographer and source, and credited on the page
-as "Illustrative photo", so no building or person appears as if it were GAU's own. Photos of famous, named
-universities were deliberately avoided. Two images still need GAU's own files: the official logo and your
-portrait, for which no stock substitute is appropriate.
+commercial use under the Pexels License and recorded with its photographer and source. Photos of famous, named
+universities were deliberately avoided. Since 4 December the photos are shown clean, with no "Illustrative
+photo" label or credit on them (the licence does not require credit). Please note that this departs from your
+brief, which asked that stock photos never look like GAU's own campus or people; it needs your approval, or the
+labels can be restored. Your portrait, as published on GAU's Thinkific site, is now on the About page.
+
+**Logos.** The GAU seal now appears in the header and footer, and each school's seal replaces its letter badge.
+All eight were taken from GAU's own Thinkific and Kajabi sites without changing them. The AEIT and GUHS seals
+carry the live-site names you are still to confirm. Vector (SVG) versions would keep them sharp at every size.
 
 ## 6. Testing completed
 
-All tests were rerun on 28 November 2026 against the current build.
+All tests were rerun on 4 December 2026 against the current build.
 
 | Test | Result |
 | --- | --- |
-| Internal links | 8,973 checked, 0 broken |
+| Internal links | 9,295 checked, 0 broken |
 | Pages at phone, tablet and desktop widths | 22 key pages: all load, no errors, no sideways scrolling |
-| Photographs | All 16 load, all have descriptions for screen readers, no illustration left; 23 to 313 KB of images per page |
+| Photographs and logos | All load, all photographs have descriptions for screen readers, no illustration left; the Schools menu shows all seven seals |
 | Accessibility (WCAG 2.2 AA rules) | 0 issues |
 | Features (search, filters, menus, enroll links, search-engine blocking) | 10 of 10 pass |
 | Code checks | 0 errors |
-| Public build safeguard | Correctly refuses to run (16 items open) |
+| Public build safeguard | Correctly refuses to run (17 items open) |
 
 Not yet tested: a real purchase on either platform, a screen-reader walkthrough, and page speed on the real host.
 
@@ -104,17 +110,18 @@ Not yet tested: a real purchase on either platform, a screen-reader walkthrough,
 | Disclosure wording and "university" naming | Blocked | Legal reviewer (not yet appointed) |
 | Two school names | Awaiting Dr. Davidson's decision | Dr. Davidson |
 | Mission, school descriptions, founder biography, faculty, contact details | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Approval of the 16 stock photographs | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Official logo and founder portrait | Awaiting external information | GAU |
+| Approval of the 16 stock photographs (now shown without labels) and your portrait | Awaiting Dr. Davidson's approval | Dr. Davidson |
+| Approval of the GAU seal and seven school seals | Awaiting Dr. Davidson's approval | Dr. Davidson |
+| Vector (SVG) logo files and the original IUPMBS seal file | Awaiting external information | GAU |
 | Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
 | Contact form | Not implemented | Consent wording and Brevo set-up approval |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
 
 ## 8. Approvals required
 
-Sixteen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
-founder titles, enrollment steps), 2 school names, the choice of launch courses, and approval of the 16 stock
-photographs. The site enforces this list; the public version cannot be built while any item is open.
+Seventeen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
+founder titles, enrollment steps), 2 school names, the choice of launch courses, approval of the photographs
+(16 stock and your portrait), and approval of the 8 seals. The site enforces this list; the public version cannot be built while any item is open.
 
 ## 9. Information and access needed
 
@@ -124,7 +131,7 @@ photographs. The site enforces this list; the public version cannot be built whi
 | Thinkific account owner | One test purchase and refund |
 | Kajabi administrator | Export of the offer list (Sales, then Offers) |
 | Legal reviewer | Review of disclosures, naming, titles and policies |
-| GAU | Official logo files and a founder portrait, with permission to publish; any own photographs to replace stock ones |
+| GAU | Vector logo files and the original IUPMBS seal; any own photographs to replace stock ones |
 | Hostinger account holder | Confirmation of the plan and access for a password-protected staging address |
 
 ## 10. Decisions for Dr. Davidson

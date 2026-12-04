@@ -88,10 +88,12 @@ export interface MediaSlot {
     title: string;
     pageUrl: string;
     photographer: string;
-    photographerUrl: string;
+    photographerUrl: string | null;
     location: string;
     license: string;
-    licenseUrl: string;
+    licenseUrl: string | null;
+    /** GAU's own images: the original file on GAU's site */
+    url?: string;
     retrievedOn: string;
     crop?: string;
   } | null;

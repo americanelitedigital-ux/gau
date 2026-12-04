@@ -47,9 +47,11 @@ profiles, `/admissions/`, `/online-learning/`, `/about/`, `/institutions/`, `/si
   file and approval; school-name conflicts block production; approved images need a file, licence and alt text.
 
 **Key components:** `PageHero`, `CourseCard`, `SchoolCard`, `CatalogBrowser`, `TrackTabs`, `DisclosurePanel`,
-`Claim` / `Pending` / `ReviewTag`, `ImageSlot` (responsive WebP photo with an "Illustrative photo" credit,
-or a placeholder; refuses an unapproved photo on production), `art.tsx` (original illustrations, kept only as a
-fallback), `SiteHeader` (utility row, main menu, Schools menu). Photos are prepared by `scripts/photos.mjs`.
+`Claim` / `Pending` / `ReviewTag`, `ImageSlot` (responsive WebP photo with no text over it, or a placeholder;
+refuses an unapproved photo on production), `Monogram` / `BrandMark` (school and GAU seals from
+`src/lib/logos.ts`; refuse an unapproved seal on production), `art.tsx` (original illustrations, kept only as a
+fallback), `SiteHeader` (utility row, main menu, Schools menu). Photos are prepared by `scripts/photos.mjs`,
+seals by `scripts/logos.mjs`.
 
 ## 3. Course integration
 

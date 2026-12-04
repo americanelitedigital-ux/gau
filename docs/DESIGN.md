@@ -69,4 +69,5 @@ academic white) and serif headings, so it needs his approval (see the approval t
 - **Imagery:** 16 licensed photographs (Pexels), chosen to combine academic heritage (historic libraries,
   columned and ivy-covered buildings) with modern learning (lecture hall, online lessons, workshops, executive
   presentations). Every photo is unique to its place, cropped to the subject, served as responsive WebP, and
-  credited as "Illustrative photo". See ASSETS.md and IMAGE-SOURCES.md.
+  shown without any label or credit on the photo (since 4 Dec 2026; credits are in IMAGE-SOURCES.md). See
+  ASSETS.md.

@@ -16,7 +16,7 @@ item, its status and who must act.
 | 2 | School classifications and names | Classify each of the seven schools; confirm two names (below) | Keep the names used on the live sites unless you are renaming the schools |
 | 3 | Institutions to feature | List an outside institution only with a signed agreement | List none until an agreement exists |
 | 4 | Launch courses | All 139, or a short first group | Launch with a short group whose checkout has been tested |
-| 5 | Logo and photography | Approve the 16 licensed stock photographs now on staging, replace any with GAU's own, and supply the logo and your portrait | Approve the stock photos for launch, labelled "Illustrative photo"; replace them with GAU's own over time |
+| 5 | Logos and photography | Approve the GAU seal and the seven school seals now on staging (taken from GAU's own Thinkific and Kajabi sites); approve the 16 licensed stock photographs, which are now shown without any "Illustrative photo" label (a change from your brief); approve your portrait taken from GAU's Thinkific site; replace any stock photo with GAU's own; and supply vector logo files | Approve the stock photos for launch, labelled "Illustrative photo"; replace them with GAU's own over time |
 | 6 | Website content | Approve or supply mission, school descriptions, founder biography, faculty and contact details | Supply the text; each item shows as "Content pending" today |
 | 7 | Legal review | Appoint a reviewer for disclosures, naming, titles and policies | Appoint before launch; no paid service is engaged without your approval |
 | 8 | Payment verification | Authorize a test purchase and refund on Thinkific, and a Kajabi offer export | Authorize both; they are the last technical checks before launch |
@@ -47,9 +47,11 @@ schools match everywhere.
 | Legal disclosures (8 notices) | Awaiting review | Legal reviewer |
 | University naming | Awaiting legal review | Legal reviewer |
 | Colour scheme (light style with orange and indigo, replacing navy and gold) | Awaiting approval | Dr. Davidson |
-| Official logo | Awaiting asset | GAU |
+| GAU seal and seven school seals in place on staging (from GAU's live sites; AEIT and GUHS seals follow the name decision) | Awaiting approval | Dr. Davidson |
+| Vector (SVG) logo files and the original IUPMBS seal file | Awaiting asset | GAU |
 | Stock photographs in place on staging (16) | Awaiting approval | Dr. Davidson |
-| Founder portrait | Awaiting asset | GAU |
+| Stock photos shown without "Illustrative photo" labels or credits (departs from the brief's stock-photo rule) | Awaiting approval | Dr. Davidson |
+| Founder portrait on the About page (from GAU's Thinkific site), including permission to use it here | Awaiting approval | Dr. Davidson |
 | GAU's own photographs (optional replacements) | Awaiting assets | GAU |
 | Launch timeline | Awaiting decision | Dr. Davidson |
 | Legal reviewer appointment | Awaiting decision | Dr. Davidson |
@@ -68,14 +70,16 @@ schools match everywhere.
 
 ## Items blocking publication
 
-The website's public build refuses to run while any of these 16 items is open:
+The website's public build refuses to run while any of these 17 items is open:
 
 1. Eight disclosure notices: not accredited; footer notice; certificate of completion; no academic credit;
    skills only; results vary; health topics; exchange only.
 2. Four pieces of site-wide wording: brand name, operator line, founder titles, enrollment steps.
 3. Two school names: AEIT and GUHS.
 4. Launch courses: none approved yet.
-5. The 16 stock photographs: in place on staging, not yet approved.
+5. The photographs: 16 stock photos (shown without labels) and your portrait, in place on staging, not yet
+   approved.
+6. The 8 seals (GAU and the seven schools): in place on staging, not yet approved.
 
 ## How to give an approval
 

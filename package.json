@@ -12,7 +12,8 @@
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
     "reports": "node scripts/make-reports.mjs",
-    "photos": "node scripts/photos.mjs"
+    "photos": "node scripts/photos.mjs",
+    "logos": "node scripts/logos.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

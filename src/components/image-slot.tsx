@@ -1,19 +1,12 @@
 // A place on the page for a photograph, driven by content/media.json.
-//  - Photo supplied or approved -> responsive WebP photo with an "Illustrative photo" credit.
+//  - Photo supplied or approved -> responsive WebP photo, shown clean: no text is drawn over photos (developer's
+//    decision of 4 Dec 2026; credits and approval status are kept in docs/IMAGE-SOURCES.md and on /review/).
 //  - No photo yet -> an honest placeholder (and, where one exists, an original illustration).
 // A production build refuses a photo that is supplied but not yet approved.
 
 import { getMediaSlot } from "@/lib/content";
 import { assertPublishable, isStaging } from "@/lib/site-mode";
 import { Art } from "./art";
-
-type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
-const CORNER: Record<Corner, string> = {
-  "top-left": "top-3 left-3",
-  "top-right": "top-3 right-3",
-  "bottom-left": "bottom-3 left-3",
-  "bottom-right": "bottom-3 right-3",
-};
 
 export function ImageSlot({
   id,
@@ -22,9 +15,6 @@ export function ImageSlot({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   priority = false,
   position = "center",
-  creditCorner = "bottom-right",
-  labelCorner = "top-left",
-  showPendingLabel = true,
 }: {
   id: string;
   accent?: string;
@@ -35,10 +25,6 @@ export function ImageSlot({
   priority?: boolean;
   /** CSS object-position, to keep the subject in frame */
   position?: string;
-  creditCorner?: Corner;
-  labelCorner?: Corner;
-  /** Staging "pending approval" chip; off for small images where it would cover the credit */
-  showPendingLabel?: boolean;
 }) {
   const slot = getMediaSlot(id);
   const hasPhoto = Boolean(slot.file && (slot.status === "supplied" || slot.status === "approved"));
@@ -65,22 +51,6 @@ export function ImageSlot({
           className="absolute inset-0 size-full object-cover"
           style={{ objectPosition: position }}
         />
-        {slot.source ? (
-          <span
-            className={`absolute ${CORNER[creditCorner]} z-10 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] leading-5 text-white/90 backdrop-blur-sm`}
-          >
-            Illustrative photo · {slot.source.photographer} / {slot.source.provider}
-          </span>
-        ) : null}
-        {isStaging && showPendingLabel && slot.status !== "approved" ? (
-          <span
-            className={`review-only absolute ${CORNER[labelCorner]} z-10 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] leading-5 font-medium text-white backdrop-blur-sm`}
-            title="Licensed stock photo in place on staging; needs Dr. Davidson's approval before publication"
-          >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-300" />
-            Photo pending approval
-          </span>
-        ) : null}
       </div>
     );
   }
@@ -100,7 +70,7 @@ export function ImageSlot({
       )}
       {isStaging ? (
         <span
-          className={`review-only absolute ${CORNER[labelCorner]} z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur`}
+          className={`review-only absolute top-3 left-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur`}
           title={slot.brief}
         >
           <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-amber-300" />
