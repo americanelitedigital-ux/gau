@@ -67,6 +67,7 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
 - [docs/AUDIT.md](docs/AUDIT.md): latest project audit
 - [docs/REVIEW-PACKAGE.md](docs/REVIEW-PACKAGE.md): earlier review package (superseded)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system design, course integration, student and live learning plans, AI
+- [docs/BACKEND-PLAN.md](docs/BACKEND-PLAN.md): backend phases B1 to B6, starting with the contact form
 - [docs/DESIGN.md](docs/DESIGN.md): four-reference analysis and design system
 - [docs/ASSETS.md](docs/ASSETS.md): visual asset inventory and photo rules
 - [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md): every photo's source, photographer, licence and location
@@ -77,5 +78,5 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
 
 ## Built with
 
-Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4. Instrument Serif and Geist fonts.
+Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4. System fonts (no web fonts downloaded).
 Testing: playwright-core with the installed Microsoft Edge, and axe-core.
