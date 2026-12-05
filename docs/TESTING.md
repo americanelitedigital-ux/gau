@@ -3,26 +3,43 @@
 Run after any change:
 
 ```bash
-npm run build     # staging build
-npm run qa        # quality checks; writes qa-report/REPORT.md and screenshots
-npx eslint src scripts
+npm run build:production && npm run qa   # the build Vercel serves on the domain
+npm run build && npm run qa              # staging build (branch previews)
+npm test && npm run lint && npx tsc --noEmit
 ```
 
-`npm run qa` uses the Microsoft Edge already installed on the computer (through `playwright-core`) and
-`axe-core`. It checks:
+`npm run qa` detects which build is in `out/` and runs the matching checks. It uses the Microsoft Edge already
+installed on the computer (through `playwright-core`) and `axe-core`. It checks:
 
 1. **Links:** every internal link and in-page anchor on every built page.
-2. **Pages:** 22 key pages (including all 7 school profiles) at phone (390px), tablet (820px) and desktop
+2. **Pages:** 25 key pages (all 6 school profiles, a free course and the 5 policy pages) at phone (390px), tablet (820px) and desktop
    (1440px) widths. Each must load with no browser errors and no sideways scrolling, and pass an axe
    accessibility scan against WCAG 2.0, 2.1 and 2.2 A and AA rules. Scans run with reduced motion, so
    sections are measured in their final, fully shown state.
 3. **Images** (phone and desktop, after scrolling so lazy images load): every photo and every visible GAU or
    school seal loads, every photo has alt text (seals are decorative beside their names), no drawn
    illustration remains, and the size of the files the browser actually chose.
-4. **Features:** 404 page, catalog search, school filter from a link, home search, Schools menu (with all seven
-   school seals and the GAU seal in the header),
-   review-marks switch, enroll links (Thinkific to the listing, Kajabi to the store), `noindex` on
-   staging, mobile menu.
+4. **Features:**
+   - 404 page, catalog search, school filter from a link, home search
+   - Schools menu: all six school seals, plus the GAU seal in the header
+   - Enroll links: Thinkific to the listing; Kajabi to the offer from the store's own card
+   - The free course shows "Free"
+   - Footer contact and policy links
+   - Mobile menu
+   - Staging only: review-marks switch, `noindex`, and the contact form in test mode
+   - Production only: indexing allowed, `robots.txt` with the sitemap, no review markers, and the contact page
+     without the form (until it is live)
+
+## Latest results (6 Dec 2026, content approved)
+
+| Check | Production build | Staging build |
+| --- | --- | --- |
+| Content gate (`npm run check:production`) | Nothing blocks. 1 warning: no purchase test recorded | n/a |
+| Links | 168 pages, 10,287 internal links, 0 broken | 0 broken |
+| Pages (25 × 3 widths) | All load, no browser errors, no sideways scroll, 0 accessibility issues | Same |
+| Features | 13 of 13 pass | 14 of 14 pass |
+| Unit tests, lint, type check | 23 of 23 pass; lint clean; `tsc` clean | — |
+| Live catalog (`npm run catalog:check -- --update`) | 143 courses match the live sites; 144 listing and offer links all answered 200 | — |
 
 ## Contact form, backend phase B1 (5 Dec 2026)
 

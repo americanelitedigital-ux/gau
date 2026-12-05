@@ -1,0 +1,81 @@
+{
+  "_note": "Items taken off the website but kept so they can return. IUPMBS was dropped on 2026-12-06 to match GAU's Thinkific site, which lists the flagship and five schools (Zaka's decision for Dr. Davidson). To bring it back: move each entry to schools.json, logos.json and media.json, then run npm run logos.",
+  "schools": [
+    {
+      "slug": "iupmbs",
+      "name": "International University of PsychoSpiritual Medicine and Behavioral Sciences",
+      "kind": "school",
+      "role": "School",
+      "audience": null,
+      "platform": "thinkific",
+      "liveSchoolPage": null,
+      "listedOn": [
+        "Kajabi home page only"
+      ],
+      "mappingNote": "Listed on the Kajabi home page only; its link goes to the general catalog.",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": null,
+      "healthTopic": true,
+      "profile": {
+        "overview": null,
+        "mission": null,
+        "faculty": null,
+        "contact": null
+      },
+      "art": "library",
+      "classification": null,
+      "status": "pending"
+    }
+  ],
+  "logos": [
+    {
+      "id": "iupmbs",
+      "title": "IUPMBS seal",
+      "nameOnLogo": "International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS)",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/iupmbs.webp",
+      "alt": "International University of PsychoSpiritual Medicine and Behavioral Sciences seal",
+      "original": {
+        "url": "https://drive.google.com/thumbnail?id=1FsL10fkfcE4olJ4DEi-JUh2cruLQuQVM&sz=w1200",
+        "foundOn": "https://americaneliteuniversity.mykajabi.com/",
+        "usedThereAs": "Image with alt text \"Seal of International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS)\", served from Google Drive",
+        "size": "1200x1200",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": "Served from a Google Drive link, not from Kajabi itself. Ask GAU for the original file.",
+      "status": "supplied"
+    }
+  ],
+  "media": [
+    {
+      "id": "school-iupmbs",
+      "title": "IUPMBS: profile image",
+      "brief": "Learners studying and discussing together.",
+      "placements": [
+        "School profile: iupmbs"
+      ],
+      "aspect": "16/10",
+      "art": "library",
+      "required": false,
+      "file": "students/students-studying-together.webp",
+      "alt": "Students studying together with books and notes in a bright study space",
+      "status": "supplied",
+      "source": {
+        "provider": "Pexels",
+        "id": 7683734,
+        "title": "College Students Studying Together",
+        "pageUrl": "https://www.pexels.com/photo/college-students-studying-together-7683734/",
+        "photographer": "RDNE Stock project",
+        "photographerUrl": "https://www.pexels.com/@rdne/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-11-27",
+        "crop": "3/2"
+      }
+    }
+  ]
+}

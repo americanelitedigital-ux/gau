@@ -4,6 +4,7 @@ import { isStaging } from "@/lib/site-mode";
 import { DisclosureText } from "./disclosure";
 import { Crest } from "./icons";
 import { BrandMark } from "./monogram";
+import { POLICY_LINKS } from "./policy-nav";
 import { Claim } from "./review";
 
 const COLUMNS = [
@@ -26,10 +27,7 @@ const COLUMNS = [
       { href: "/sign-in/", label: "Student sign-in" },
     ],
   },
-  {
-    heading: "Policies",
-    links: [{ href: "/legal/disclosures/", label: "Disclosures" }],
-  },
+  { heading: "Policies", links: POLICY_LINKS },
 ];
 
 export function SiteFooter() {
@@ -53,6 +51,18 @@ export function SiteFooter() {
               </Claim>
             </p>
             <DisclosureText id="footer" className="mt-5 max-w-md text-sm leading-relaxed text-white/60" />
+            <ul className="mt-5 space-y-1 text-sm">
+              <li>
+                <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-10 items-center text-white/80 no-underline hover:text-brand-soft">
+                  {site.contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={site.contact.phoneHref} className="inline-flex min-h-10 items-center text-white/80 no-underline hover:text-brand-soft">
+                  {site.contact.phone}
+                </a>
+              </li>
+            </ul>
           </div>
           {COLUMNS.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
@@ -71,7 +81,9 @@ export function SiteFooter() {
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
-          <p>Accessible design: WCAG 2.2 AA target</p>
+          <p>
+            © {new Date().getFullYear()} {site.brand.name}
+          </p>
         </div>
       </div>
     </footer>

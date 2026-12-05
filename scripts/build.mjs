@@ -1,6 +1,8 @@
 // Builds the site as plain files in /out.
 //   npm run build              -> staging build (all content, review markers, hidden from search engines)
 //   npm run build:production   -> production build (approved content only; refuses to run while anything is unapproved)
+// On Vercel, "npm run build" builds production for the production deployment (the main branch) and staging for
+// preview deployments (other branches). SITE_MODE=staging or SITE_MODE=production overrides this.
 
 import { spawnSync } from "node:child_process";
 import { copyFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -10,7 +12,9 @@ import { fileURLToPath } from "node:url";
 import { checkContent } from "./check-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const production = process.argv.includes("--production");
+const production =
+  process.env.SITE_MODE === "production" ||
+  (process.env.SITE_MODE !== "staging" && (process.argv.includes("--production") || process.env.VERCEL_ENV === "production"));
 const mode = production ? "production" : "staging";
 
 console.log(`\n== Content check (${mode}) ==`);
@@ -58,8 +62,8 @@ flatten(path.join(root, "out"));
 
 // Apache settings for Hostinger: 404 page, no folder listings, basic security headers.
 // Staging also sends a no-index header, in case the files are ever uploaded to a public address.
-// Vercel ignores this file: vercel.json sends the same headers (always with no-index) on the online preview.
-// Keep the two in step.
+// Vercel ignores this file: vercel.json sends the same headers, with no-index on every address except
+// globalallieduniversities.com and www. Keep the two in step.
 const htaccess = [
   "ErrorDocument 404 /404.html",
   "Options -Indexes",

@@ -1,5 +1,64 @@
 # Changelog
 
+## 6 Dec 2026: all content approved, production build ready for the domain
+
+- **Approvals.** Recorded as "Zaka, for Dr. Davidson", 6 Dec 2026, with the basis for each item.
+  - Approved: all courses, schools, disclosures, site wording, photos and seals.
+  - Dr. Davidson approved Next.js and the name "Global Allied Universities".
+  - `npm run check:production` now passes. The approval record is in docs/GAU-DECISIONS-FOR-DR-DAVIDSON.md.
+- **Catalog matches the live sites.**
+  - New `npm run catalog:check` (read-only) compares `content/courses.json` with the live sites. It reads
+    every Thinkific `/collections` page and the Kajabi store.
+  - `-- --update` writes the live price, the course's own description, the Kajabi offer link and a fresh
+    link check into `courses.json`.
+  - Courses: 143. Added 4 new courses: Lion Pride Leadership Certification (free), Commander in Chief,
+    Global Leader and Top General.
+  - Updated 6 prices.
+  - Every link answered on 6 Dec.
+- **Kajabi.** All 34 enroll buttons now go to the offer that the store's own card for that course links to. The
+  "View on the store" fallback is gone.
+- **Free courses.** `formatPrice(0)` shows "Free", and the button reads "Enroll free on Thinkific". The home
+  page price range counts paid courses, plus the free ones.
+- **Schools.**
+  - Flagship plus five schools. IUPMBS is dropped to match GAU's Thinkific site; its data is in
+    `content/retired.json` and its seal file is removed (`npm run logos` re-creates it).
+  - Profiles use GAU's own school-page wording: tagline, overview, who it is for, outcomes, faculty and
+    contact.
+  - Live-site names kept for AEIT and GUHS.
+- **Pages: every "Content pending" box replaced with GAU's published text.**
+  - About: mission, formula, Lion Pride Leadership Philosophy, founder biography and credentials, faculty,
+    motto.
+  - Admissions: FAQ (14 questions).
+  - Contact: email and phone. The form shows on production only when `NEXT_PUBLIC_CONTACT_FORM=live`.
+  - Online learning: how courses are taught; student accounts.
+  - Course pages: GAU's own description, and the exchange policy for Kajabi courses too.
+- **New policy pages.** Terms of Use, Privacy Policy, Refund Policy and Accessibility, at `/legal/[page]/` from
+  `content/legal.json`.
+  - Adapted from GAU's published policies: hosting by Vercel, form email by Brevo, no cookies, new contact
+    details.
+  - Linked in the footer and from a side menu.
+  - Disclosures: now 11, adding BPPE, educational use and author's background from GAU's Disclosures page.
+- **Content files.** New `content/about.json`, `faq.json` and `legal.json`, each with an approval. A
+  production build stops if one is unapproved. `site.json` gains `contact` and the operator's legal name.
+- **Production gate.**
+  - A purchase test is no longer required. Each approved course needs instead:
+    - its links to have answered at the last link check;
+    - a matched offer, for Kajabi courses.
+  - Not blocking, but reported: a link check older than 14 days, and missing purchase tests.
+- **Vercel.**
+  - `npm run build` builds production on the production deployment (`VERCEL_ENV=production`) and staging on
+    previews. `SITE_MODE` overrides this.
+  - `vercel.json` sends `X-Robots-Tag: noindex` on every address except globalallieduniversities.com and
+    www.
+- **QA.**
+  - Works on both builds.
+  - New checks: the Kajabi offer link, the free course, production indexing and no review markers, footer
+    contact and policy links, and the contact page with or without the form.
+  - Results: production and staging both pass. 25 pages at 3 widths, 0 accessibility issues; 10,287
+    internal links, 0 broken.
+- **Docs.** DEPLOYMENT rewritten for launch on Vercel with the Hostinger DNS steps. Decisions document turned
+  into the approval record.
+
 ## 5 Dec 2026: contact form (backend phase B1), test mode
 
 - New contact form on `/contact/` (`src/components/contact-form.tsx`): name, email, topic, message; instant

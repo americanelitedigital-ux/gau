@@ -122,7 +122,7 @@ const lines = [
   "## Still requested from GAU",
   "",
   "- Vector (SVG) versions of the GAU seal and each school seal, for sharp printing and very small sizes.",
-  "- The original IUPMBS seal file (the Kajabi page shows it from a Google Drive link).",
+  "- IUPMBS was dropped from the website on 6 Dec 2026; its seal entry is kept in content/retired.json.",
   "",
   "## Approval",
   "",

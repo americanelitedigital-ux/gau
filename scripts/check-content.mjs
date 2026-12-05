@@ -9,7 +9,8 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const load = (f) => JSON.parse(readFileSync(path.join(root, "content", f), "utf8"));
-const MAX_CHECKOUT_AGE_DAYS = 7;
+// A link check older than this is reported (not blocking): run "npm run catalog:check -- --update"
+const MAX_LINK_CHECK_AGE_DAYS = 14;
 
 export function checkContent({ production = false, today = new Date() } = {}) {
   const courses = load("courses.json");
@@ -26,29 +27,42 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     if (slugs.has(c.slug)) errors.push(`Duplicate course slug: ${c.slug}`);
     slugs.add(c.slug);
     if (!/^[a-z0-9-]+$/.test(c.slug)) errors.push(`Course slug has invalid characters: ${c.slug}`);
-    if (!(c.priceUsd > 0)) errors.push(`Course ${c.slug} has no valid price`);
+    if (!(typeof c.priceUsd === "number" && c.priceUsd >= 0)) errors.push(`Course ${c.slug} has no valid price`);
     if (!/^https:\/\//.test(c.listingUrl)) errors.push(`Course ${c.slug} listing link is not https`);
+    if (c.platform === "kajabi" && c.offerUrl && !/^https:\/\/[^/]+\/offers\//.test(c.offerUrl))
+      errors.push(`Course ${c.slug} Kajabi offer link is not an https /offers/ address`);
     if (c.schoolSlug && !schoolSlugs.has(c.schoolSlug)) errors.push(`Course ${c.slug} names unknown school ${c.schoolSlug}`);
   }
 
   // --- Publication gates ---
+  const warnings = [];
   const approvedCourses = courses.filter((c) => c.review?.status === "approved");
+  let staleLinks = 0;
   for (const c of approvedCourses) {
     if (c.flags.length) blockers.push(`Course ${c.slug} is approved but still has review items: ${c.flags.join(", ")}`);
-    const verified = c.review.checkoutVerifiedOn ? new Date(c.review.checkoutVerifiedOn) : null;
-    const ageDays = verified ? (today - verified) / 86_400_000 : Infinity;
-    if (ageDays > MAX_CHECKOUT_AGE_DAYS)
-      blockers.push(`Course ${c.slug}: checkout not tested in the last ${MAX_CHECKOUT_AGE_DAYS} days (R-04)`);
     if (!c.review.approvedBy || !c.review.approvedOn) blockers.push(`Course ${c.slug}: approval has no name or date`);
+    if (c.platform === "kajabi" && !c.offerUrl) blockers.push(`Course ${c.slug}: no Kajabi offer link matched (R-04)`);
+    // The links people click must have answered when last checked
+    const lc = c.linkCheck;
+    if (!lc || lc.listingStatus !== 200 || (c.offerUrl && lc.offerStatus !== 200))
+      blockers.push(`Course ${c.slug}: its listing or enroll link did not answer at the last link check (run npm run catalog:check -- --update)`);
+    else if ((today - new Date(lc.checkedOn)) / 86_400_000 > MAX_LINK_CHECK_AGE_DAYS) staleLinks++;
     const school = schools.find((s) => s.slug === c.schoolSlug);
     if (school && school.status !== "approved") blockers.push(`Course ${c.slug}: its school ${school.slug} is not approved`);
   }
   if (approvedCourses.length === 0) blockers.push("No course is approved for publication yet (S6: choose the lead offers first)");
+  if (staleLinks)
+    warnings.push(`${staleLinks} course links were last checked more than ${MAX_LINK_CHECK_AGE_DAYS} days ago: run "npm run catalog:check -- --update"`);
+  const untested = approvedCourses.filter((c) => !c.review.checkoutVerifiedOn).length;
+  if (untested)
+    warnings.push(`${untested} courses have no recorded purchase test on Thinkific or Kajabi (R-04; recommended, not required to publish)`);
 
   for (const d of disclosures)
     if (d.status !== "approved") blockers.push(`Disclosure "${d.id}" (Level ${d.level}) pending: ${d.reviewRef}`);
-  for (const key of ["brand", "operator", "founder", "enrollmentSteps"])
-    if (site[key].status !== "approved") blockers.push(`Site wording "${key}" pending: ${site[key].reviewRef ?? "S7"}`);
+  for (const key of ["brand", "operator", "founder", "contact", "enrollmentSteps"])
+    if (site[key]?.status !== "approved") blockers.push(`Site wording "${key}" pending: ${site[key]?.reviewRef ?? "S7"}`);
+  for (const f of ["about.json", "faq.json", "legal.json"])
+    if (load(f).status !== "approved") blockers.push(`Page text content/${f} is not approved`);
   for (const s of schools) {
     if (s.status === "approved" && !s.classification) blockers.push(`School ${s.slug} approved without a classification (Q2)`);
     if (s.nameStatus === "conflict")
@@ -67,7 +81,6 @@ export function checkContent({ production = false, today = new Date() } = {}) {
   // Images: every photo in use needs a file on disk, alt text and a recorded licence or rights note; supplied
   // photos need approval
   const media = load("media.json");
-  const warnings = [];
   const supplied = [];
   for (const m of media.slots) {
     const inUse = m.status === "supplied" || m.status === "approved";
@@ -102,7 +115,9 @@ export function checkContent({ production = false, today = new Date() } = {}) {
   // --- Report ---
   const pendingCourses = courses.length - approvedCourses.length;
   console.log(`Courses: ${courses.length} (${approvedCourses.length} approved, ${pendingCourses} pending)`);
-  console.log(`Checkouts tested: ${courses.filter((c) => c.review?.checkoutVerifiedOn).length} of ${courses.length}`);
+  console.log(
+    `Links answering at the last check: ${courses.filter((c) => c.linkCheck?.listingStatus === 200 && (!c.offerUrl || c.linkCheck?.offerStatus === 200)).length} of ${courses.length}; purchase tests recorded: ${courses.filter((c) => c.review?.checkoutVerifiedOn).length}`,
+  );
   console.log(`Disclosures approved: ${disclosures.filter((d) => d.status === "approved").length} of ${disclosures.length}`);
   console.log(`Schools approved: ${schools.filter((s) => s.status === "approved").length} of ${schools.length}`);
 

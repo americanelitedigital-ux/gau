@@ -18,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sign-in/",
     "/contact/",
     "/legal/disclosures/",
+    "/legal/terms/",
+    "/legal/privacy/",
+    "/legal/refunds/",
+    "/legal/accessibility/",
   ];
   return [
     ...pages.map((p) => ({ url: BASE + p })),

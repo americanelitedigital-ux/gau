@@ -1,21 +1,37 @@
 {
-  "_note": "Site-wide facts. Every value here was read from the public sites on 2026-11-26. Items with status 'pending' are shown with a review marker on staging and block a production build.",
+  "_note": "Site-wide facts. Values come from GAU's public sites (read 2026-11-26 and 2026-12-06) or from Zaka for Dr. Davidson. Items with status 'pending' show a review marker on staging and block a production build.",
+  "domain": "https://globalallieduniversities.com",
   "brand": {
-    "name": "Global Allied Universities Online",
+    "name": "Global Allied Universities",
     "shortName": "Global Allied Universities",
-    "status": "pending",
-    "reviewRef": "Q1 brand name; S7 issue 1 ('university' naming)"
+    "status": "approved",
+    "reviewRef": "Q1 brand name",
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "Website name set by Dr. Davidson (relayed by Zaka). GAU's Thinkific pages say \"Global Allied Universities Online\"."
+    }
   },
   "operator": {
     "text": "Operated by EntireoPathic University",
-    "status": "pending",
-    "reviewRef": "S7 issue 9 (operating entity)"
+    "legal": "EntireoPathic University, a California corporation and a subsidiary of American Elite",
+    "status": "approved",
+    "reviewRef": "S7 issue 9 (operating entity)",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "As stated in GAU's Terms of Use and Privacy Policy." }
   },
   "founder": {
     "name": "Daniel Davidson",
     "titleAsShownOnLiveSites": "Professor Daniel Shane Sheibani Davidson, MD, MBA",
-    "status": "pending",
-    "reviewRef": "S7 issue 3 (founder titles); R-10 credential verification"
+    "status": "approved",
+    "reviewRef": "S7 issue 3 (founder titles); R-10",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "Name and title as GAU publishes them on its Founder and Faculty pages." }
+  },
+  "contact": {
+    "email": "info@globalallieduniversities.com",
+    "phone": "+1 (310) 766-6600",
+    "phoneHref": "tel:+13107666600",
+    "status": "approved",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "Given by Zaka for this website." }
   },
   "platforms": {
     "kajabi": {
@@ -31,13 +47,20 @@
     }
   },
   "enrollmentSteps": {
-    "_source": "Thinkific home page, 2026-11-26",
-    "status": "pending",
+    "_source": "GAU Admissions & Enrollment page (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published steps." },
     "steps": [
-      { "title": "Choose your school", "text": "Pick the school and course that fit your work." },
-      { "title": "Enroll online", "text": "Enrollment is open online; there is no application." },
-      { "title": "Learn at your pace", "text": "Work through the lessons online." },
-      { "title": "Apply it Monday", "text": "Put what you learned to use in your own work." }
+      { "title": "Choose your school", "text": "Pick the school closest to your work. Each applies the same practical method to its own field." },
+      { "title": "Choose a course", "text": "Open the school’s courses and pick the one that fits your work." },
+      {
+        "title": "Enroll and pay",
+        "text": "Enrollment is open online. There is no application. Pay the price shown on the course page and at checkout."
+      },
+      {
+        "title": "Learn at your own pace",
+        "text": "Access runs for 365 days from enrollment, unless a different access period is stated on the course page. Each course closes with an action assignment you can use at work."
+      }
     ]
   }
 }

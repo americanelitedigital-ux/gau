@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CourseCard, toSummary } from "@/components/course-card";
 import { DisclosurePanel } from "@/components/disclosure";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, CheckCircle } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { Monogram } from "@/components/monogram";
-import { Claim, Pending, ReviewTag } from "@/components/review";
+import { Claim, ReviewTag } from "@/components/review";
 import { coursesForSchool, getSchool, getSchools, platformLabel, site } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 import { accentVars, schoolStyle } from "@/lib/school-style";
@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/schools/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const school = getSchool(slug);
-  return school ? { title: school.name, description: `Profile, programs and courses of ${school.name}.` } : {};
+  return school ? { title: school.name, description: school.profile.overview ?? `Profile, programs and courses of ${school.name}.` } : {};
 }
 
 const SECTIONS = [
@@ -58,9 +58,10 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
           ? formatPrice(prices[0])
           : `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}`,
     ],
-    ["Learning platform", courses.length ? platformLabel(school.platform) : "Not yet assigned"],
-    ["Formats", formats.length ? formats.join(", ") : "To be confirmed"],
+    ["Learning platform", platformLabel(school.platform)],
+    ["Formats", formats.length ? formats.join(", ") : "Self-paced online courses"],
   ];
+  const p = school.profile;
 
   return (
     <div style={accentVars(school.slug)}>
@@ -81,7 +82,8 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
                   {school.name}
                 </Claim>
               </h1>
-              {school.audience ? <p className="mt-5 text-xl text-ink-muted">Courses for {school.audience.toLowerCase()}.</p> : null}
+              {p.tagline ? <p className="mt-5 font-display text-2xl text-ink">{p.tagline}</p> : null}
+              {school.audience ? <p className="mt-3 text-lg text-ink-muted">Courses for {school.audience.toLowerCase()}.</p> : null}
               {isStaging && school.nameStatus === "conflict" ? (
                 <p className="review-only mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-review-line/40 bg-review px-4 py-2 text-sm text-ink">
                   Name to confirm: a GAU brief spells this “{school.nameInBrief}”. The live sites use the name above.
@@ -120,9 +122,8 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
               Overview
             </h2>
             <div className="mt-6 space-y-5">
-              <Pending what="school overview, mission and academic focus" reviewRef="S5 page requirements; Q2">
-                Written once Dr. Davidson confirms this school’s classification and approves its description.
-              </Pending>
+              {p.overview ? <p className="text-lg text-ink">{p.overview}</p> : null}
+              {p.mission ? <p className="text-ink-muted">{p.mission}</p> : null}
               <DisclosurePanel ids={school.healthTopic ? ["namesake", "health"] : ["namesake"]} />
             </div>
           </div>
@@ -135,6 +136,43 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
             ))}
           </dl>
         </section>
+
+        {/* Who it is for, and outcomes (GAU's school page) */}
+        {p.whoFor.length || p.outcomes.length ? (
+          <section aria-labelledby="who-h" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {p.whoFor.length ? (
+              <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+                <h2 id="who-h" className="text-3xl text-ink">
+                  {p.whoHeading ?? "Who it is for"}
+                </h2>
+                {p.whoIntro ? <p className="mt-3 text-ink-muted">{p.whoIntro}</p> : null}
+                <ul className="mt-5 space-y-2.5">
+                  {p.whoFor.map((w) => (
+                    <li key={w} className="flex gap-3 text-ink">
+                      <CheckCircle className="mt-0.5 size-5 shrink-0 text-[var(--accent)]" />
+                      <span>{w}</span>
+                    </li>
+                  ))}
+                </ul>
+                {p.note ? <p className="mt-5 rounded-xl bg-paper-deep p-4 text-sm font-medium text-ink">{p.note}</p> : null}
+              </div>
+            ) : null}
+            {p.outcomes.length ? (
+              <div className="rounded-2xl bg-paper-deep p-6 sm:p-8">
+                <h2 className="text-3xl text-ink">Outcomes you can take back to work</h2>
+                <p className="mt-3 text-ink-muted">These are skills and work products, not promised promotions, raises, revenue, licenses, or clinical results. Results vary.</p>
+                <ul className="mt-5 space-y-2.5">
+                  {p.outcomes.map((o) => (
+                    <li key={o} className="flex gap-3 text-ink">
+                      <ArrowRight className="mt-1 size-4 shrink-0 text-[var(--accent)]" />
+                      <span>{o}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         {/* Programs */}
         <section id="programs" aria-labelledby="programs-h">
@@ -169,17 +207,17 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
           <h2 id="faculty-h" className="text-4xl text-ink">
             Faculty
           </h2>
-          <div className="space-y-4">
-            {courses.length ? (
-              <p className="text-ink-muted">
-                The current course listings name{" "}
-                <Claim status={site.founder.status as "pending"} reviewRef={site.founder.reviewRef}>
-                  {site.founder.name}
-                </Claim>{" "}
-                as the instructor.
-              </p>
-            ) : null}
-            <Pending what="faculty profiles, titles and credentials" reviewRef="R-10 credential verification" />
+          <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Founder and lead author</p>
+            <p className="mt-2 font-display text-2xl text-ink">
+              <Claim status={site.founder.status as "pending"} reviewRef={site.founder.reviewRef}>
+                {site.founder.titleAsShownOnLiveSites}
+              </Claim>
+            </p>
+            {p.faculty ? <p className="mt-3 text-ink-muted">{p.faculty}</p> : null}
+            <Link href="/about/#founder" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+              About the founder <ArrowRight className="size-4" />
+            </Link>
           </div>
         </section>
 
@@ -206,7 +244,24 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
           <h2 id="contact-h" className="text-4xl text-ink">
             Contact
           </h2>
-          <Pending what="school contact details" reviewRef="S5 sitemap; to be confirmed by Dr. Davidson" />
+          <div className="rounded-2xl bg-paper-deep p-6 sm:p-8">
+            <p className="text-ink">All schools share one contact point.</p>
+            <ul className="mt-3 space-y-1">
+              <li>
+                <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center font-semibold break-all text-ink underline underline-offset-2">
+                  {site.contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={site.contact.phoneHref} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-2">
+                  {site.contact.phone}
+                </a>
+              </li>
+            </ul>
+            <Link href="/contact/" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+              Contact page <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </section>
 
         {/* Resources */}
@@ -233,7 +288,9 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
 
         {isStaging ? (
           <p className="review-only text-sm text-ink-muted">
-            <ReviewTag label="Reviewer note" /> {school.mappingNote} Listed on: {school.listedOn.join(", ")}.
+            <ReviewTag label="Reviewer note" /> {school.mappingNote} Listed on: {school.listedOn.join(", ")}. Text source: {p.source}.
+            {school.nameDecision ? ` ${school.nameDecision}` : ""}
+            {school.approval ? ` Approved by ${school.approval.by} on ${school.approval.on}.` : ""}
             {school.liveSchoolPage ? (
               <>
                 {" "}

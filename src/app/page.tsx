@@ -11,7 +11,7 @@ import { SchoolCard } from "@/components/school-card";
 import { TrackTabs, type Track } from "@/components/track-tabs";
 import { formatPrice } from "@/lib/format";
 import { schoolStyle } from "@/lib/school-style";
-import { coursesForSchool, getCourses, getSchool, getSchools, getTopicFamilies, site } from "@/lib/content";
+import { about, coursesForSchool, getCourses, getSchool, getSchools, getTopicFamilies, site } from "@/lib/content";
 
 // The four audience tracks: the same core topics, written for different readers
 const TRACKS: { slug: string; label: string }[] = [
@@ -36,7 +36,9 @@ export default function HomePage() {
   // Featured = the courses the live sites feature today (no new selection is made here)
   const featured = courses.filter((c) => c.featuredOnLiveSite);
   const intensives = courses.filter((c) => c.typeLabel === "Certification").length;
-  const prices = courses.map((c) => c.priceUsd);
+  // Price range of the paid courses; free courses are counted separately
+  const prices = courses.map((c) => c.priceUsd).filter((p) => p > 0);
+  const freeCount = courses.length - prices.length;
   const steps = site.enrollmentSteps;
 
   const tracks: Track[] = TRACKS.flatMap(({ slug, label }) => {
@@ -60,7 +62,10 @@ export default function HomePage() {
     { value: String(courses.length), count: courses.length, label: "online courses" },
     { value: String(allSchools.length), count: allSchools.length, label: "named schools" },
     { value: String(families.length), count: families.length, label: "core topics in several versions" },
-    { value: `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}`, label: "price range" },
+    {
+      value: `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}`,
+      label: freeCount ? `price range, plus ${freeCount} free course${freeCount === 1 ? "" : "s"}` : "price range",
+    },
   ];
 
   // Moving strip: the core topics, each marked with a school colour
@@ -94,7 +99,7 @@ export default function HomePage() {
                 </Claim>
               </p>
               <h1 className="animate-rise mt-6 text-[2.6rem] text-ink [--d:100ms] min-[400px]:text-5xl sm:text-6xl lg:text-[3.75rem]">
-                <Claim status="pending" reviewRef="Tagline from the live site; S7 review">
+                <Claim status={about().status as "approved" | "pending"} reviewRef="Tagline from GAU's Mission page; content/about.json">
                   Practical education for profits,{" "}
                   <em className="relative inline-block">
                     not prestige.

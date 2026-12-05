@@ -67,8 +67,14 @@ for (const file of files) {
     if (hash && target.endsWith(".html") && !idsByFile.get(target)?.has(hash)) broken.push(`${path.relative(out, file)} -> ${href} (missing #${hash})`);
   }
 }
+// Which build is in /out: staging pages carry a no-index tag, production pages do not
+const STAGING = /<meta name="robots" content="noindex/.test(readFileSync(path.join(out, "index.html"), "utf8"));
+const MODE = STAGING ? "staging" : "production";
+const courseData = JSON.parse(readFileSync(path.join(root, "content", "courses.json"), "utf8"));
+const kajabiCourse = courseData.find((c) => c.slug === "aeu-telehealth-program-operations");
+
 log("# GAU website quality report");
-log(`\nRun on ${new Date().toISOString().slice(0, 16).replace("T", " ")} against the staging build in /out.\n`);
+log(`\nRun on ${new Date().toISOString().slice(0, 16).replace("T", " ")} against the ${MODE} build in /out.\n`);
 log("## 1. Link check");
 log(`- Pages scanned: ${files.length}`);
 log(`- Internal links checked: ${linkCount}`);
@@ -86,9 +92,11 @@ const browser = await chromium.launch({ channel: "msedge", headless: true });
 
 const PAGES = [
   "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
-  "/courses/weekend-ai-workflow-implementation-specialist/", "/programs/", "/schools/",
-  "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/", "/schools/iupmbs/",
-  "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/", "/legal/disclosures/", "/review/",
+  "/courses/weekend-ai-workflow-implementation-specialist/", "/courses/lion-pride-leadership-certification/", "/programs/", "/schools/",
+  "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/",
+  "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/",
+  "/legal/disclosures/", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/",
+  ...(STAGING ? ["/review/"] : []),
 ];
 const WIDTHS = [
   ["phone", 390, 844],
@@ -221,7 +229,7 @@ await check("Schools menu opens and lists every school", async () => {
   await desk.goto(BASE + "/", { waitUntil: "networkidle" });
   await desk.getByRole("button", { name: "Schools" }).click();
   const n = await desk.locator("header [id] a[href^='/schools/']:visible").count();
-  if (n < 7) throw new Error(`${n} links`);
+  if (n < 6) throw new Error(`${n} links`);
   // Each school shows its seal (lazy-loaded when the menu opens); the header shows the GAU seal
   await desk
     .waitForFunction(() => [...document.querySelectorAll("header [id] a[href^='/schools/'] img[data-logo]")].every((i) => i.complete), null, { timeout: 5000 })
@@ -229,29 +237,48 @@ await check("Schools menu opens and lists every school", async () => {
   const seals = await desk.evaluate(() =>
     [...document.querySelectorAll("header [id] a[href^='/schools/'] img[data-logo]")].filter((i) => i.complete && i.naturalWidth > 0).length,
   );
-  if (seals < 7) throw new Error(`${seals} of 7 school seals loaded`);
+  if (seals < 6) throw new Error(`${seals} of 6 school seals loaded`);
   if (!(await desk.locator("header a[href='/'] img[data-logo]").count())) throw new Error("GAU seal missing in header");
   await desk.keyboard.press("Escape");
   return `${n} school links, ${seals} seals`;
 });
-await check("Review-marks switch hides staging markers", async () => {
-  await desk.getByRole("button", { name: /hide review marks/i }).click();
-  const hidden = await desk.evaluate(() => document.documentElement.classList.contains("hide-review"));
-  if (!hidden) throw new Error("class not set");
-});
+if (STAGING)
+  await check("Review-marks switch hides staging markers", async () => {
+    await desk.getByRole("button", { name: /hide review marks/i }).click();
+    const hidden = await desk.evaluate(() => document.documentElement.classList.contains("hide-review"));
+    if (!hidden) throw new Error("class not set");
+  });
 await check("Course page enroll button points to the platform", async () => {
   await desk.goto(BASE + "/courses/guhs-mapping-who-owns-what/", { waitUntil: "networkidle" });
   const href = await desk.getByRole("link", { name: /enroll on thinkific/i }).getAttribute("href");
   if (!href?.startsWith("https://professor-daniel-s-site.thinkific.com/courses/guhs-mapping-who-owns-what")) throw new Error(href);
 });
-await check("Kajabi course button goes to the store, not a guessed checkout", async () => {
+await check("Kajabi course button goes to the offer the store's own card links to", async () => {
   await desk.goto(BASE + "/courses/aeu-telehealth-program-operations/", { waitUntil: "networkidle" });
-  const href = await desk.getByRole("link", { name: /view on the store/i }).getAttribute("href");
-  if (href !== "https://americaneliteuniversity.mykajabi.com/store") throw new Error(href);
+  const href = await desk.getByRole("link", { name: /enroll on kajabi/i }).getAttribute("href");
+  if (!kajabiCourse?.offerUrl || href !== kajabiCourse.offerUrl) throw new Error(`${href}, expected ${kajabiCourse?.offerUrl}`);
+  return href;
 });
-await check("Staging pages tell search engines not to index", async () => {
-  const robots = await desk.locator('meta[name="robots"]').getAttribute("content");
-  if (!/noindex/.test(robots ?? "")) throw new Error(robots);
+await check("Free course shows Free and an enroll-free button", async () => {
+  await desk.goto(BASE + "/courses/lion-pride-leadership-certification/", { waitUntil: "networkidle" });
+  if (!(await desk.getByText("Free", { exact: true }).count())) throw new Error("no Free price");
+  await desk.getByRole("link", { name: /enroll free on thinkific/i }).waitFor({ timeout: 3000 });
+});
+if (STAGING)
+  await check("Staging pages tell search engines not to index", async () => {
+    const robots = await desk.locator('meta[name="robots"]').getAttribute("content");
+    if (!/noindex/.test(robots ?? "")) throw new Error(robots);
+  });
+else
+  await check("Production pages may be indexed; robots.txt points to the sitemap", async () => {
+    if (await desk.locator('meta[name="robots"]').count()) throw new Error("a robots meta tag is still on the page");
+    const robots = await (await desk.request.get(BASE + "/robots.txt")).text();
+    if (!/Allow: \//.test(robots) || !/Sitemap: https:\/\/globalallieduniversities\.com\/sitemap\.xml/.test(robots)) throw new Error(robots);
+    if (await desk.locator(".pending-box, .review-only").count()) throw new Error("review markers on a production page");
+  });
+await check("Contact details and policy links in the footer", async () => {
+  for (const href of ["mailto:info@globalallieduniversities.com", "tel:+13107666600", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/"])
+    if (!(await desk.locator(`footer a[href='${href}']`).count())) throw new Error(`footer link ${href} missing`);
 });
 await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
   const icons = await desk.evaluate(() =>
@@ -265,7 +292,14 @@ await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
   }
   return `${icons.length} icons`;
 });
-await check("Contact form checks the fields, then answers in test mode", async () => {
+const FORM_SHOWN = STAGING || process.env.NEXT_PUBLIC_CONTACT_FORM === "live";
+if (!FORM_SHOWN)
+  await check("Contact page shows email and phone, and no form until the form is live", async () => {
+    await desk.goto(BASE + "/contact/", { waitUntil: "networkidle" });
+    if (await desk.locator("form").filter({ has: desk.getByRole("button", { name: "Send message" }) }).count()) throw new Error("form shown");
+    if (!(await desk.locator("main a[href='mailto:info@globalallieduniversities.com']").count())) throw new Error("email link missing");
+  });
+else await check("Contact form checks the fields, then answers in test mode", async () => {
   await desk.goto(BASE + "/contact/", { waitUntil: "networkidle" });
   const send = desk.getByRole("button", { name: "Send message" });
   await send.click();

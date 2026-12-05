@@ -8,27 +8,28 @@
     "format": "Self-paced online course",
     "priceUsd": 1499,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/Ff72rMkz",
     "featuredOnLiveSite": true,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "A self-paced online course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/Ff72rMkz"
   },
   {
     "slug": "aeu-cross-cultural-business-communication",
@@ -39,28 +40,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/7QzZY4kE",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Cross-Cultural Business Communication: Working With International Clients, Partners and Teams A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/7QzZY4kE"
   },
   {
     "slug": "aeu-import-and-export-basics-for-small-businesses",
@@ -71,28 +74,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/ztxzLBKo",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Import and Export Basics for Small Businesses: Preparing Your First International Order A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/ztxzLBKo"
   },
   {
     "slug": "aeu-supplier-sourcing-and-vendor-qualification",
@@ -103,28 +108,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/nLRG4diq",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Supplier Sourcing and Vendor Qualification: Finding and Vetting Suppliers at Home and Abroad A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/nLRG4diq"
   },
   {
     "slug": "aeu-the-distributor-and-channel-partner-program-builder",
@@ -135,28 +142,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/NVwzw5FR",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Distributor and Channel Partner Program Builder: Recruiting, Contracting and Managing Resellers A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/NVwzw5FR"
   },
   {
     "slug": "aeu-the-market-entry-advisor",
@@ -167,28 +176,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/Nernz3HB",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Market Entry Advisor: Helping Small and Mid-Sized Businesses Enter a New Region or Country A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/Nernz3HB"
   },
   {
     "slug": "aeu-town-halls-and-all-hands",
@@ -199,28 +210,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/rLY2MUxr",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Town Halls and All-Hands: Planning Executive Communication Events Employees Trust A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/rLY2MUxr"
   },
   {
     "slug": "aeu-the-leadership-offsite",
@@ -231,28 +244,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/Ee2LLKcA",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Leadership Offsite: Planning and Facilitating Executive Team Retreats That End in Decisions A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/Ee2LLKcA"
   },
   {
     "slug": "aeu-interim-leadership",
@@ -263,28 +278,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/zG6E5z2k",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Interim Leadership: Stepping In, Stabilizing and Handing Over a Department or Organization A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/zG6E5z2k"
   },
   {
     "slug": "aeu-the-executive-peer-group-facilitator",
@@ -295,28 +312,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/cQcPFSDu",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Executive Peer Group Facilitator: Building and Leading Paid Executive Peer Advisory Groups A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/cQcPFSDu"
   },
   {
     "slug": "aeu-the-fractional-chief-of-staff",
@@ -327,28 +346,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/F6RWxeGy",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Fractional Chief of Staff: Running the Executive Office for Growing Organizations A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/F6RWxeGy"
   },
   {
     "slug": "aeu-whole-person-intake-workflow",
@@ -359,28 +380,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/WFBatbso",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Whole-Person Intake Workflow: Designing the First-Visit Process for Integrative Practices A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/WFBatbso"
   },
   {
     "slug": "aeu-group-visit-and-patient-education-program-operations",
@@ -391,28 +414,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/6CqM2sMy",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Group Visit and Patient Education Program Operations: Scheduling, Logistics and Follow-Up A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/6CqM2sMy"
   },
   {
     "slug": "aeu-multidisciplinary-practice-scheduling",
@@ -423,28 +448,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/WQDHjLPp",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Multidisciplinary Practice Scheduling: Provider Templates, Rooms and Calendars for Whole-Person Care A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/WQDHjLPp"
   },
   {
     "slug": "aeu-the-health-program-evaluator",
@@ -455,28 +482,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/DnzMHtod",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Health Program Evaluator: Measuring and Reporting Whole-Person Care and Wellness Programs A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/DnzMHtod"
   },
   {
     "slug": "aeu-the-integrative-practice-operations-consultant",
@@ -487,28 +516,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/gjgMyTba",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Integrative Practice Operations Consultant: Running Multidisciplinary Whole-Person Care Practices A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/gjgMyTba"
   },
   {
     "slug": "aeu-plain-language-patient-materials",
@@ -519,28 +550,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/6norRueJ",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Plain-Language Patient Materials: Health Literacy Writing for Clinics and Health Programs A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/6norRueJ"
   },
   {
     "slug": "aeu-healthcare-volunteer-program-management",
@@ -551,28 +584,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/M8LFzWdf",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Healthcare Volunteer Program Management: Recruiting, Training and Retaining Volunteers in Clinics and Health Nonprofits A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/M8LFzWdf"
   },
   {
     "slug": "aeu-telehealth-program-operations",
@@ -583,28 +618,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/iUzJXiRN",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Telehealth Program Operations: Workflows, Scheduling and Patient Onboarding for Virtual Visits A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/iUzJXiRN"
   },
   {
     "slug": "aeu-the-clinical-training-program-administrator",
@@ -615,28 +652,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/2Yy9GL8k",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Clinical Training Program Administrator: Running Student, Preceptor and Placement Programs in Health Organizations A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/2Yy9GL8k"
   },
   {
     "slug": "aeu-the-workplace-wellbeing-program-consultant",
@@ -647,28 +686,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/dWvDzKtb",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Workplace Wellbeing Program Consultant: Designing Educational, Non-Clinical Wellbeing Programs for Employers A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/dWvDzKtb"
   },
   {
     "slug": "aeu-standard-operating-procedures-people-actually-use",
@@ -679,28 +720,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/rRUcoeUf",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Standard Operating Procedures People Actually Use: Writing SOPs for Small Teams A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/rRUcoeUf"
   },
   {
     "slug": "aeu-grant-readiness-and-proposal-writing",
@@ -711,28 +754,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/Fv3KYFub",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Grant Readiness and Proposal Writing for Nonprofits and Small Organizations A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/Fv3KYFub"
   },
   {
     "slug": "aeu-project-management-for-small-organizations",
@@ -743,28 +788,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/jqYUTuAM",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Project Management for Small Organizations: Plans, Budgets and Status Reports Leaders Trust A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/jqYUTuAM"
   },
   {
     "slug": "aeu-the-succession-and-continuity-advisor",
@@ -775,28 +822,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/i7VRMqyT",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Succession and Continuity Advisor: Preparing Owner-Led and Family Businesses for Leadership Transition A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/i7VRMqyT"
   },
   {
     "slug": "aeu-the-nonprofit-growth-advisor",
@@ -807,28 +856,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/9TLuyhv5",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Nonprofit Growth Advisor: Board Effectiveness, Fundraising Operations and Program Measurement A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/9TLuyhv5"
   },
   {
     "slug": "aeu-customer-experience-fieldwork",
@@ -839,28 +890,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/ZijNsLGe",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Customer Experience Fieldwork: Interviews, Journey Maps and Service Fixes for Small Businesses A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/ZijNsLGe"
   },
   {
     "slug": "aeu-learning-that-pays",
@@ -871,28 +924,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/3zHQp2Vx",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Learning That Pays: The Applied Learning Method for Working Professionals A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/3zHQp2Vx"
   },
   {
     "slug": "aeu-the-green-operations-advisor",
@@ -903,28 +958,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/6t4cB4yb",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Green Operations Advisor: Cutting Waste, Energy Use and Operating Cost in Small Businesses A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/6t4cB4yb"
   },
   {
     "slug": "aeu-the-360-degree-business-advisor",
@@ -935,28 +992,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/FgzN8uFg",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The 360-Degree Business Advisor: Integrated People, Process, Technology and Sustainability Engagements A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/FgzN8uFg"
   },
   {
     "slug": "aeu-the-cash-flow-stabilization-advisor",
@@ -967,28 +1026,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/AwZm2RUg",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "The Cash Flow Stabilization Advisor: Operational Cash Management for Small and Mid-Sized Businesses A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/AwZm2RUg"
   },
   {
     "slug": "aeu-patient-flow-and-clinic-operations-excellence",
@@ -999,28 +1060,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/KXFEU2y7",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Patient Flow and Clinic Operations Excellence: Cut Wait Times, Fill Empty Slots and Run a Smoother Clinic A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. About 12 hours of study. Includes lessons, a realistic clinic case study, three exercises with answer keys, a final quiz, a 30-day action plan and a certificate of completion. This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/KXFEU2y7"
   },
   {
     "slug": "aeu-healthcare-finance-for-leaders",
@@ -1031,28 +1094,30 @@
     "format": "Self-paced online course",
     "priceUsd": 1999,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/EKUyScmf",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "university-wording"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "university-wording"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
-    }
+      "offerStatus": 200
+    },
+    "description": "Healthcare Finance for Leaders: Learn to Run Healthcare Budgets Correctly and Turn Losses Into Profit A self-paced, downloadable online university course by Professor Daniel Shane Sheibani Davidson, MD, MBA, American Elite University, flagship of the Global Allied Universities. About 12 hours of study. Includes video lessons and slides, a student workbook, a spreadsheet workbook with live formulas, three exercises with answer keys, a final quiz, a 30-day action plan and a certificate of completion. This course teaches skills and does not guarantee employment, promotion, income or any specific financial result. It is not a license, certification or substitute for professional legal, financial, billing or compliance advice. Non-accredited.",
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/EKUyScmf"
   },
   {
     "slug": "aeu-purpose-peace-and-the-lion-leader-life",
@@ -1063,27 +1128,173 @@
     "format": "Self-paced online course",
     "priceUsd": 49,
     "listingUrl": "https://americaneliteuniversity.mykajabi.com/store",
-    "checkoutUrlToVerify": "https://americaneliteuniversity.mykajabi.com/offers/CZxsQd9c",
     "featuredOnLiveSite": false,
     "facts": {},
-    "flags": [
-      "kajabi-offer-unmatched",
-      "no-description"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "no-description"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://americaneliteuniversity.mykajabi.com/store"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200,
-      "note": "Store page loads. Offer-to-course match needs Kajabi admin access (offer pages do not show the product name to automated checks)."
+      "offerStatus": 200
+    },
+    "offerUrl": "https://americaneliteuniversity.mykajabi.com/offers/CZxsQd9c"
+  },
+  {
+    "slug": "lion-pride-leadership-certification",
+    "title": "Lion Pride Leadership Certification",
+    "schoolSlug": null,
+    "platform": "thinkific",
+    "typeLabel": "Course",
+    "format": "Online course",
+    "priceUsd": 0,
+    "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/lion-pride-leadership-certification-rung-00",
+    "topicKey": null,
+    "topic": null,
+    "audience": null,
+    "facts": {
+      "lessons": 6
+    },
+    "flags": [],
+    "review": {
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned",
+        "certification-label"
+      ],
+      "checkoutVerifiedOn": null
+    },
+    "source": {
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+    },
+    "description": "Six lessons, twelve principles, one final test, your first certificate. Free. You optimize your income starting Monday morning.",
+    "linkCheck": {
+      "checkedOn": "2026-12-06",
+      "listingStatus": 200
+    }
+  },
+  {
+    "slug": "commander-in-chief",
+    "title": "Commander in Chief",
+    "schoolSlug": null,
+    "platform": "thinkific",
+    "typeLabel": "Course",
+    "format": "Online course",
+    "priceUsd": 3999,
+    "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/commander-in-chief",
+    "topicKey": null,
+    "topic": null,
+    "audience": null,
+    "facts": {
+      "lessons": 6
+    },
+    "flags": [],
+    "review": {
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
+      "checkoutVerifiedOn": null
+    },
+    "source": {
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+    },
+    "description": "The capstone. Develop generals. Oral and written examination. Personal review by Professor Davidson.",
+    "linkCheck": {
+      "checkedOn": "2026-12-06",
+      "listingStatus": 200
+    }
+  },
+  {
+    "slug": "global-leader",
+    "title": "Global Leader",
+    "schoolSlug": null,
+    "platform": "thinkific",
+    "typeLabel": "Course",
+    "format": "Online course",
+    "priceUsd": 1997,
+    "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/global-leader",
+    "topicKey": null,
+    "topic": null,
+    "audience": null,
+    "facts": {
+      "lessons": 6
+    },
+    "flags": [],
+    "review": {
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
+      "checkoutVerifiedOn": null
+    },
+    "source": {
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+    },
+    "description": "Clean asks and clear limits across organizations, cultures and nations. The planetary mission.",
+    "linkCheck": {
+      "checkedOn": "2026-12-06",
+      "listingStatus": 200
+    }
+  },
+  {
+    "slug": "top-general",
+    "title": "Top General",
+    "schoolSlug": null,
+    "platform": "thinkific",
+    "typeLabel": "Course",
+    "format": "Online course",
+    "priceUsd": 1897,
+    "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/top-general",
+    "topicKey": null,
+    "topic": null,
+    "audience": null,
+    "facts": {
+      "lessons": 6
+    },
+    "flags": [],
+    "review": {
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
+      "checkoutVerifiedOn": null
+    },
+    "source": {
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+    },
+    "description": "Plan for the whole force. Make sure command holds when you are absent. Succession and handover.",
+    "linkCheck": {
+      "checkedOn": "2026-12-06",
+      "listingStatus": 200
     }
   },
   {
@@ -1102,24 +1313,26 @@
       "accessDays": 365,
       "includes": "Worksheets and templates, two knowledge checks and a final deliverable"
     },
-    "flags": [
-      "format-wording",
-      "certification-label",
-      "school-unassigned",
-      "dual-listing"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "format-wording",
+        "certification-label",
+        "school-unassigned",
+        "dual-listing"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
     }
   },
@@ -1139,24 +1352,26 @@
       "accessDays": 365,
       "includes": "Worksheets and templates, two knowledge checks and a final deliverable"
     },
-    "flags": [
-      "format-wording",
-      "certification-label",
-      "school-unassigned",
-      "dual-listing"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "format-wording",
+        "certification-label",
+        "school-unassigned",
+        "dual-listing"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
     }
   },
@@ -1176,24 +1391,26 @@
       "accessDays": 365,
       "includes": "Worksheets and templates, two knowledge checks and a final deliverable"
     },
-    "flags": [
-      "format-wording",
-      "certification-label",
-      "school-unassigned",
-      "dual-listing"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "format-wording",
+        "certification-label",
+        "school-unassigned",
+        "dual-listing"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
     }
   },
@@ -1204,7 +1421,7 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 399,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/guhs-mapping-who-owns-what",
     "topicKey": "mapping-who-owns-what",
     "topic": "Mapping Who Owns What",
@@ -1215,19 +1432,22 @@
     },
     "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Role clarity beyond the org chart, including the gray edges, for clinic and hospital leaders."
   },
   {
     "slug": "guhs-reporting-up-honestly",
@@ -1247,19 +1467,22 @@
     },
     "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Say what is true, early, without theater or surprise, for clinic, hospital, and health-services leaders."
   },
   {
     "slug": "guhs-blame-free-after-action-reviews",
@@ -1279,19 +1502,22 @@
     },
     "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=1"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Learn from what happened without hunting for a villain, for clinic, hospital, and health-services leaders."
   },
   {
     "slug": "guhs-leading-while-still-doing-the-work",
@@ -1308,19 +1534,22 @@
     "facts": {},
     "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Lead the work and still do some of it, without dropping either, for clinic, hospital, and health-services leaders."
   },
   {
     "slug": "guhs-the-self-observation-habit",
@@ -1337,19 +1566,22 @@
     "facts": {},
     "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing.",
+      "acceptedFlags": [],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Watch your own conduct first, before you correct anyone else, for clinic, hospital, and health-services leaders."
   },
   {
     "slug": "iulhd-one-improvement-cycle",
@@ -1364,23 +1596,26 @@
     "topic": "One Improvement Cycle",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One problem, one change, one review — then decide whether to keep it."
   },
   {
     "slug": "iulhd-the-short-focus-list",
@@ -1395,23 +1630,26 @@
     "topic": "The Short Focus List",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A short list you can actually finish, not a wish list you will not."
   },
   {
     "slug": "iulhd-results-reviews-without-theater",
@@ -1426,23 +1664,26 @@
     "topic": "Results Reviews Without Theater",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Review results with facts, not performance."
   },
   {
     "slug": "iulhd-counting-what-matters",
@@ -1457,23 +1698,26 @@
     "topic": "Counting What Matters",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=2"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Count the few things that change decisions, and stop counting the rest."
   },
   {
     "slug": "iulhd-a-few-honest-indicators",
@@ -1488,23 +1732,26 @@
     "topic": "A Few Honest Indicators",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A small set of indicators you can stand behind."
   },
   {
     "slug": "iulhd-asks-and-limits-between-organizations",
@@ -1519,23 +1766,26 @@
     "topic": "Asks and Limits Between Organizations",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make clean asks, and name your limits, across organizational lines."
   },
   {
     "slug": "iulhd-meetings-built-for-shared-work",
@@ -1550,23 +1800,26 @@
     "topic": "Meetings Built for Shared Work",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design meetings that do shared work, not shared updates."
   },
   {
     "slug": "iulhd-working-well-with-people-you-didn-t-pick",
@@ -1581,23 +1834,26 @@
     "topic": "Working Well With People You Didn't Pick",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Cooperate with people you did not choose, without pretending you did."
   },
   {
     "slug": "iulhd-up-down-and-across",
@@ -1606,29 +1862,32 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 699,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/iulhd-up-down-and-across",
     "topicKey": "up-down-and-across",
     "topic": "Up, Down and Across",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Communicate clearly in three directions: up, down, and across."
   },
   {
     "slug": "iulhd-one-owner-many-contributors",
@@ -1643,23 +1902,26 @@
     "topic": "One Owner, Many Contributors",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=3"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One person owns the outcome; others contribute on purpose."
   },
   {
     "slug": "iulhd-done-means-done",
@@ -1674,23 +1936,26 @@
     "topic": "Done Means Done",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Agree what “done” looks like before the work starts."
   },
   {
     "slug": "iulhd-when-everything-feels-urgent",
@@ -1705,23 +1970,26 @@
     "topic": "When Everything Feels Urgent",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Choose, defer, and decline work on purpose when everything feels urgent."
   },
   {
     "slug": "iulhd-closing-open-loops",
@@ -1736,23 +2004,26 @@
     "topic": "Closing Open Loops",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Find open loops and close them, or give them a real owner and date."
   },
   {
     "slug": "iulhd-meetings-that-leave-with-owners",
@@ -1767,23 +2038,26 @@
     "topic": "Meetings That Leave With Owners",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "No meeting ends without a name and a next date."
   },
   {
     "slug": "iulhd-pause-and-frame-decisions-under-pressure",
@@ -1798,23 +2072,26 @@
     "topic": "Pause and Frame: Decisions Under Pressure",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Pause, frame the decision, then choose — even under pressure."
   },
   {
     "slug": "iulhd-thinking-like-an-owner",
@@ -1829,23 +2106,26 @@
     "topic": "Thinking Like an Owner",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=4"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Move from finishing tasks to owning one outcome."
   },
   {
     "slug": "iulhd-coverage-that-holds",
@@ -1860,23 +2140,26 @@
     "topic": "Coverage That Holds",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design coverage that still holds when the usual person is away."
   },
   {
     "slug": "iulhd-handoffs-without-dropped-loops",
@@ -1891,23 +2174,26 @@
     "topic": "Handoffs Without Dropped Loops",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Hand work off so nothing silent drops."
   },
   {
     "slug": "iulhd-clear-decision-rights",
@@ -1922,23 +2208,26 @@
     "topic": "Clear Decision Rights",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make it obvious who decides, who is consulted, and who is informed."
   },
   {
     "slug": "iulhd-mapping-who-owns-what",
@@ -1947,29 +2236,32 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 299,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/iulhd-mapping-who-owns-what",
     "topicKey": "mapping-who-owns-what",
     "topic": "Mapping Who Owns What",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Role clarity beyond the org chart, including the gray edges."
   },
   {
     "slug": "iulhd-reporting-up-honestly",
@@ -1984,23 +2276,26 @@
     "topic": "Reporting Up Honestly",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Say what is true, early, without theater or surprise."
   },
   {
     "slug": "iulhd-blame-free-after-action-reviews",
@@ -2015,23 +2310,26 @@
     "topic": "Blame-Free After-Action Reviews",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=5"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Learn from what happened without hunting for a villain."
   },
   {
     "slug": "iulhd-one-page-team-ownership-charters",
@@ -2046,23 +2344,26 @@
     "topic": "One-Page Team Ownership Charters",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A one-page charter that names purpose, owners, and limits."
   },
   {
     "slug": "iulhd-naming-the-gap-with-respect",
@@ -2077,23 +2378,26 @@
     "topic": "Naming the Gap With Respect",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Name a performance or conduct gap without humiliation."
   },
   {
     "slug": "iulhd-owning-your-part",
@@ -2108,23 +2412,26 @@
     "topic": "Owning Your Part",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Own your part — no more, no less — without blame."
   },
   {
     "slug": "iulhd-steady-on-hard-days",
@@ -2139,23 +2446,26 @@
     "topic": "Steady on Hard Days",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Keep a recognizable standard when the day is hard."
   },
   {
     "slug": "iulhd-the-honest-repair",
@@ -2170,23 +2480,26 @@
     "topic": "The Honest Repair",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "After a miss, repair in conduct — not in image management."
   },
   {
     "slug": "iulhd-read-from-a-distance-senior-leader-signals",
@@ -2201,23 +2514,26 @@
     "topic": "Read From a Distance: Senior Leader Signals",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=6"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "See how your calendar, silence, and messages are read from a distance."
   },
   {
     "slug": "iulhd-leading-while-still-doing-the-work",
@@ -2232,23 +2548,26 @@
     "topic": "Leading While Still Doing the Work",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Lead the work and still do some of it, without dropping either."
   },
   {
     "slug": "iulhd-the-self-observation-habit",
@@ -2263,23 +2582,26 @@
     "topic": "The Self-Observation Habit",
     "audience": "General",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Watch your own conduct first, before you correct anyone else."
   },
   {
     "slug": "aeit-the-self-observation-habit",
@@ -2294,23 +2616,26 @@
     "topic": "The Self-Observation Habit",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Watch your own conduct first, before you correct anyone else, for tech-enabled teams."
   },
   {
     "slug": "aeit-one-improvement-cycle",
@@ -2325,23 +2650,26 @@
     "topic": "One Improvement Cycle",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One problem, one change, one review — then decide whether to keep it, for tech-enabled teams."
   },
   {
     "slug": "aeit-the-short-focus-list",
@@ -2356,23 +2684,26 @@
     "topic": "The Short Focus List",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A short list you can actually finish, not a wish list you will not, for tech-enabled teams."
   },
   {
     "slug": "aeit-results-reviews-without-theater",
@@ -2387,23 +2718,26 @@
     "topic": "Results Reviews Without Theater",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=7"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Review results with facts, not performance, for tech-enabled teams."
   },
   {
     "slug": "aeit-counting-what-matters",
@@ -2418,23 +2752,26 @@
     "topic": "Counting What Matters",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Count the few things that change decisions, and stop counting the rest, for tech-enabled teams."
   },
   {
     "slug": "aeit-a-few-honest-indicators",
@@ -2449,23 +2786,26 @@
     "topic": "A Few Honest Indicators",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A small set of indicators you can stand behind, for tech-enabled teams."
   },
   {
     "slug": "aeit-asks-and-limits-between-organizations",
@@ -2480,23 +2820,26 @@
     "topic": "Asks and Limits Between Organizations",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make clean asks, and name your limits, across organizational lines, for tech-enabled teams."
   },
   {
     "slug": "aeit-meetings-built-for-shared-work",
@@ -2511,23 +2854,26 @@
     "topic": "Meetings Built for Shared Work",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design meetings that do shared work, not shared updates, for tech-enabled teams."
   },
   {
     "slug": "aeit-working-well-with-people-you-didn-t-pick",
@@ -2542,23 +2888,26 @@
     "topic": "Working Well With People You Didn't Pick",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Cooperate with people you did not choose, without pretending you did, for tech-enabled teams."
   },
   {
     "slug": "aeit-up-down-and-across",
@@ -2567,29 +2916,32 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 599,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/aeit-up-down-and-across",
     "topicKey": "up-down-and-across",
     "topic": "Up, Down and Across",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=8"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Communicate clearly in three directions: up, down, and across, for tech-enabled teams."
   },
   {
     "slug": "aeit-one-owner-many-contributors",
@@ -2604,23 +2956,26 @@
     "topic": "One Owner, Many Contributors",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One person owns the outcome; others contribute on purpose, for tech-enabled teams."
   },
   {
     "slug": "aeit-done-means-done",
@@ -2635,23 +2990,26 @@
     "topic": "Done Means Done",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Agree what “done” looks like before the work starts, for tech-enabled teams."
   },
   {
     "slug": "aeit-when-everything-feels-urgent",
@@ -2666,23 +3024,26 @@
     "topic": "When Everything Feels Urgent",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Choose, defer, and decline work on purpose when everything feels urgent, for tech-enabled teams."
   },
   {
     "slug": "aeit-closing-open-loops",
@@ -2697,23 +3058,26 @@
     "topic": "Closing Open Loops",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Find open loops and close them, or give them a real owner and date, for tech-enabled teams."
   },
   {
     "slug": "aeit-meetings-that-leave-with-owners",
@@ -2728,23 +3092,26 @@
     "topic": "Meetings That Leave With Owners",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "No meeting ends without a name and a next date, for tech-enabled teams."
   },
   {
     "slug": "aeit-pause-and-frame-decisions-under-pressure",
@@ -2759,23 +3126,26 @@
     "topic": "Pause and Frame: Decisions Under Pressure",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=9"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Pause, frame the decision, then choose — even under pressure, for tech-enabled teams."
   },
   {
     "slug": "aeit-thinking-like-an-owner",
@@ -2790,23 +3160,26 @@
     "topic": "Thinking Like an Owner",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Move from finishing tasks to owning one outcome, for tech-enabled teams."
   },
   {
     "slug": "aeit-coverage-that-holds",
@@ -2821,23 +3194,26 @@
     "topic": "Coverage That Holds",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design coverage that still holds when the usual person is away, for tech-enabled teams."
   },
   {
     "slug": "aeit-handoffs-without-dropped-loops",
@@ -2852,23 +3228,26 @@
     "topic": "Handoffs Without Dropped Loops",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Hand work off so nothing silent drops, for tech-enabled teams."
   },
   {
     "slug": "aeit-clear-decision-rights",
@@ -2883,23 +3262,26 @@
     "topic": "Clear Decision Rights",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make it obvious who decides, who is consulted, and who is informed, for tech-enabled teams."
   },
   {
     "slug": "aeit-mapping-who-owns-what",
@@ -2908,29 +3290,32 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 199,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/aeit-mapping-who-owns-what",
     "topicKey": "mapping-who-owns-what",
     "topic": "Mapping Who Owns What",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Role clarity beyond the org chart, including the gray edges, for tech-enabled teams."
   },
   {
     "slug": "aeit-reporting-up-honestly",
@@ -2945,23 +3330,26 @@
     "topic": "Reporting Up Honestly",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=10"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Say what is true, early, without theater or surprise, for tech-enabled teams."
   },
   {
     "slug": "aeit-blame-free-after-action-reviews",
@@ -2976,23 +3364,26 @@
     "topic": "Blame-Free After-Action Reviews",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Learn from what happened without hunting for a villain, for tech-enabled teams."
   },
   {
     "slug": "aeit-one-page-team-ownership-charters",
@@ -3007,23 +3398,26 @@
     "topic": "One-Page Team Ownership Charters",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A one-page charter that names purpose, owners, and limits, for tech-enabled teams."
   },
   {
     "slug": "aeit-naming-the-gap-with-respect",
@@ -3038,23 +3432,26 @@
     "topic": "Naming the Gap With Respect",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Name a performance or conduct gap without humiliation, for tech-enabled teams."
   },
   {
     "slug": "aeit-owning-your-part",
@@ -3069,23 +3466,26 @@
     "topic": "Owning Your Part",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Own your part — no more, no less — without blame, for tech-enabled teams."
   },
   {
     "slug": "aeit-steady-on-hard-days",
@@ -3100,23 +3500,26 @@
     "topic": "Steady on Hard Days",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Keep a recognizable standard when the day is hard, for tech-enabled teams."
   },
   {
     "slug": "aeit-the-honest-repair",
@@ -3131,23 +3534,26 @@
     "topic": "The Honest Repair",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=11"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "After a miss, repair in conduct — not in image management, for tech-enabled teams."
   },
   {
     "slug": "aeit-read-from-a-distance-senior-leader-signals",
@@ -3162,23 +3568,26 @@
     "topic": "Read From a Distance: Senior Leader Signals",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "See how your calendar, silence, and messages are read from a distance, for tech-enabled teams."
   },
   {
     "slug": "aeit-leading-while-still-doing-the-work",
@@ -3193,23 +3602,26 @@
     "topic": "Leading While Still Doing the Work",
     "audience": "Tech-enabled teams",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Lead the work and still do some of it, without dropping either, for tech-enabled teams."
   },
   {
     "slug": "aacela-one-improvement-cycle",
@@ -3224,23 +3636,26 @@
     "topic": "One Improvement Cycle",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One problem, one change, one review — then decide whether to keep it, for executive administrators."
   },
   {
     "slug": "aacela-the-short-focus-list",
@@ -3255,23 +3670,26 @@
     "topic": "The Short Focus List",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A short list you can actually finish, not a wish list you will not, for executive administrators."
   },
   {
     "slug": "aacela-results-reviews-without-theater",
@@ -3286,23 +3704,26 @@
     "topic": "Results Reviews Without Theater",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Review results with facts, not performance, for executive administrators."
   },
   {
     "slug": "aacela-counting-what-matters",
@@ -3317,23 +3738,26 @@
     "topic": "Counting What Matters",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=12"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Count the few things that change decisions, and stop counting the rest, for executive administrators."
   },
   {
     "slug": "aacela-a-few-honest-indicators",
@@ -3348,23 +3772,26 @@
     "topic": "A Few Honest Indicators",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A small set of indicators you can stand behind, for executive administrators."
   },
   {
     "slug": "aacela-asks-and-limits-between-organizations",
@@ -3379,23 +3806,26 @@
     "topic": "Asks and Limits Between Organizations",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make clean asks, and name your limits, across organizational lines, for executive administrators."
   },
   {
     "slug": "aacela-meetings-built-for-shared-work",
@@ -3410,23 +3840,26 @@
     "topic": "Meetings Built for Shared Work",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design meetings that do shared work, not shared updates, for executive administrators."
   },
   {
     "slug": "aacela-working-well-with-people-you-didn-t-pick",
@@ -3441,23 +3874,26 @@
     "topic": "Working Well With People You Didn't Pick",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Cooperate with people you did not choose, without pretending you did, for executive administrators."
   },
   {
     "slug": "aacela-up-down-and-across",
@@ -3466,29 +3902,32 @@
     "platform": "thinkific",
     "typeLabel": "Course",
     "format": "Online course",
-    "priceUsd": 99,
+    "priceUsd": 499,
     "listingUrl": "https://professor-daniel-s-site.thinkific.com/courses/aacela-up-down-and-across",
     "topicKey": "up-down-and-across",
     "topic": "Up, Down and Across",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Communicate clearly in three directions: up, down, and across, for executive administrators."
   },
   {
     "slug": "aacela-one-owner-many-contributors",
@@ -3503,23 +3942,26 @@
     "topic": "One Owner, Many Contributors",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=13"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "One person owns the outcome; others contribute on purpose, for executive administrators."
   },
   {
     "slug": "aacela-done-means-done",
@@ -3534,23 +3976,26 @@
     "topic": "Done Means Done",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Agree what “done” looks like before the work starts, for executive administrators."
   },
   {
     "slug": "aacela-when-everything-feels-urgent",
@@ -3565,23 +4010,26 @@
     "topic": "When Everything Feels Urgent",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Choose, defer, and decline work on purpose when everything feels urgent, for executive administrators."
   },
   {
     "slug": "aacela-closing-open-loops",
@@ -3596,23 +4044,26 @@
     "topic": "Closing Open Loops",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Find open loops and close them, or give them a real owner and date, for executive administrators."
   },
   {
     "slug": "aacela-meetings-that-leave-with-owners",
@@ -3627,23 +4078,26 @@
     "topic": "Meetings That Leave With Owners",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "No meeting ends without a name and a next date, for executive administrators."
   },
   {
     "slug": "aacela-pause-and-frame-decisions-under-pressure",
@@ -3658,23 +4112,26 @@
     "topic": "Pause and Frame: Decisions Under Pressure",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Pause, frame the decision, then choose — even under pressure, for executive administrators."
   },
   {
     "slug": "aacela-thinking-like-an-owner",
@@ -3689,23 +4146,26 @@
     "topic": "Thinking Like an Owner",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=14"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Move from finishing tasks to owning one outcome, for executive administrators."
   },
   {
     "slug": "aacela-coverage-that-holds",
@@ -3720,23 +4180,26 @@
     "topic": "Coverage That Holds",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Design coverage that still holds when the usual person is away, for executive administrators."
   },
   {
     "slug": "aacela-handoffs-without-dropped-loops",
@@ -3751,23 +4214,26 @@
     "topic": "Handoffs Without Dropped Loops",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Hand work off so nothing silent drops, for executive administrators."
   },
   {
     "slug": "aacela-clear-decision-rights",
@@ -3782,23 +4248,26 @@
     "topic": "Clear Decision Rights",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Make it obvious who decides, who is consulted, and who is informed, for executive administrators."
   },
   {
     "slug": "aacela-mapping-who-owns-what",
@@ -3813,23 +4282,26 @@
     "topic": "Mapping Who Owns What",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Role clarity beyond the org chart, including the gray edges, for executive administrators."
   },
   {
     "slug": "aacela-reporting-up-honestly",
@@ -3844,23 +4316,26 @@
     "topic": "Reporting Up Honestly",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Say what is true, early, without theater or surprise, for executive administrators."
   },
   {
     "slug": "aacela-blame-free-after-action-reviews",
@@ -3875,23 +4350,26 @@
     "topic": "Blame-Free After-Action Reviews",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=15"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Learn from what happened without hunting for a villain, for executive administrators."
   },
   {
     "slug": "aacela-one-page-team-ownership-charters",
@@ -3906,23 +4384,26 @@
     "topic": "One-Page Team Ownership Charters",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "A one-page charter that names purpose, owners, and limits, for executive administrators."
   },
   {
     "slug": "aacela-naming-the-gap-with-respect",
@@ -3937,23 +4418,26 @@
     "topic": "Naming the Gap With Respect",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Name a performance or conduct gap without humiliation, for executive administrators."
   },
   {
     "slug": "aacela-owning-your-part",
@@ -3968,23 +4452,26 @@
     "topic": "Owning Your Part",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Own your part — no more, no less — without blame, for executive administrators."
   },
   {
     "slug": "aacela-steady-on-hard-days",
@@ -3999,23 +4486,26 @@
     "topic": "Steady on Hard Days",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Keep a recognizable standard when the day is hard, for executive administrators."
   },
   {
     "slug": "aacela-the-honest-repair",
@@ -4030,23 +4520,26 @@
     "topic": "The Honest Repair",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "After a miss, repair in conduct — not in image management, for executive administrators."
   },
   {
     "slug": "aacela-read-from-a-distance-senior-leader-signals",
@@ -4061,23 +4554,26 @@
     "topic": "Read From a Distance: Senior Leader Signals",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=16"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "See how your calendar, silence, and messages are read from a distance, for executive administrators."
   },
   {
     "slug": "aacela-leading-while-still-doing-the-work",
@@ -4092,23 +4588,26 @@
     "topic": "Leading While Still Doing the Work",
     "audience": "Executive administrators",
     "facts": {},
-    "flags": [
-      "school-inferred"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-inferred"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Lead the work and still do some of it, without dropping either, for executive administrators."
   },
   {
     "slug": "the-accountability-conversation",
@@ -4123,23 +4622,26 @@
     "topic": null,
     "audience": null,
     "facts": {},
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Name a performance or conduct gap clearly, without humiliating anyone."
   },
   {
     "slug": "personal-accountability-first",
@@ -4154,23 +4656,26 @@
     "topic": null,
     "audience": null,
     "facts": {},
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Own your part first, without blame and without taking parts that are not yours."
   },
   {
     "slug": "the-consistent-example",
@@ -4185,23 +4690,26 @@
     "topic": null,
     "audience": null,
     "facts": {},
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Keep a recognizable standard on hard days and easy days."
   },
   {
     "slug": "example-after-a-miss",
@@ -4216,23 +4724,26 @@
     "topic": null,
     "audience": null,
     "facts": {},
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "After a miss, repair trust through visible conduct — not image management."
   },
   {
     "slug": "the-executive-signal",
@@ -4247,23 +4758,26 @@
     "topic": null,
     "audience": null,
     "facts": {},
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-26",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=17"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "See the trail your calendar, messages, and silences already leave across the organization."
   },
   {
     "slug": "promotion-ready-leader",
@@ -4281,23 +4795,26 @@
       "lessons": 6,
       "accessDays": 365
     },
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Shift from doing the work to leading it, with a 12-month plan a promotion committee can see."
   },
   {
     "slug": "executive-decision-making",
@@ -4315,23 +4832,26 @@
       "lessons": 6,
       "accessDays": 365
     },
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "Frame the question, compare real options, and turn the call into a plan a board can follow."
   },
   {
     "slug": "lead-by-reflection",
@@ -4349,22 +4869,25 @@
       "lessons": 6,
       "accessDays": 365
     },
-    "flags": [
-      "school-unassigned"
-    ],
+    "flags": [],
     "review": {
-      "status": "pending",
-      "approvedBy": null,
-      "approvedOn": null,
+      "status": "approved",
+      "approvedBy": "Zaka, for Dr. Davidson",
+      "approvedOn": "2026-12-06",
+      "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
+      "acceptedFlags": [
+        "school-unassigned"
+      ],
       "checkoutVerifiedOn": null
     },
     "source": {
-      "checkedOn": "2026-11-27",
-      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=18"
+      "checkedOn": "2026-12-06",
+      "page": "https://professor-daniel-s-site.thinkific.com/collections?page=19"
     },
     "linkCheck": {
-      "checkedOn": "2026-11-27",
+      "checkedOn": "2026-12-06",
       "listingStatus": 200
-    }
+    },
+    "description": "See the example you already set — then choose one correction you can keep for 14 days."
   }
 ]

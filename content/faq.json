@@ -1,0 +1,71 @@
+{
+  "_note": "Questions and answers from GAU's FAQ page (Thinkific), read 2026-12-06, with the website name and this website's pages. Each 'link' points to the page on this website that answers more.",
+  "source": "https://professor-daniel-s-site.thinkific.com/pages/faq",
+  "status": "approved",
+  "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." },
+  "items": [
+    {
+      "q": "What is Global Allied Universities?",
+      "a": "Global Allied Universities is a family of five online schools, led by our flagship, American Elite University. The schools offer practical, non-degree professional certificate programs written by Professor Daniel Shane Sheibani Davidson, MD, MBA. Our mission is to educate and train the best consultants in the world.",
+      "link": { "href": "/about/", "label": "About us" }
+    },
+    {
+      "q": "Is it an accredited university?",
+      "a": "No. Not an accredited university. School names are used for namesake purposes only; these are not legitimate degree-granting universities and are in the process of seeking recognition. These courses do not count toward any university credentials or academic credit. No university credit will be granted for any amount spent on these courses.",
+      "link": { "href": "/legal/disclosures/", "label": "Disclosures" }
+    },
+    {
+      "q": "Do the courses carry academic credit or lead to a degree?",
+      "a": "No. These are non-degree professional certificate programs. No university credit will be granted for any amount spent on these courses."
+    },
+    {
+      "q": "Do the courses issue a certificate?",
+      "a": "Yes. You receive a certificate of completion. This is non-credit, non-degree professional education. It is not accreditation, licensure, academic credit, or CE/CME credit."
+    },
+    {
+      "q": "How much does a course cost?",
+      "a": "Course prices are listed on each course page. Prices vary by course. Pay the price shown on the course page and at checkout.",
+      "link": { "href": "/courses/", "label": "Course catalog" }
+    },
+    {
+      "q": "How long do I have access?",
+      "a": "You have 365 days of access to each course from enrollment, unless a different access period is stated on that course page."
+    },
+    {
+      "q": "How do I enroll?",
+      "a": "Choose a course in the catalog, open its page, use the Enroll button and pay the price shown at checkout. Enrollment is open online and there is no application."
+    },
+    {
+      "q": "Who writes the courses?",
+      "a": "Every course is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+      "link": { "href": "/about/#founder", "label": "About the founder" }
+    },
+    {
+      "q": "Can I study at my own pace?",
+      "a": "Yes. The courses are online and self-paced. Your access period begins when you enroll."
+    },
+    {
+      "q": "Do the courses promise a specific result or income?",
+      "a": "No. Results vary. These courses do not promise or guarantee income, clients, a job, a promotion, a raise, or any financial result. Individual results depend on many factors outside these courses. The courses teach practical methods. What you earn or achieve depends on how you apply them and on factors outside these courses."
+    },
+    {
+      "q": "Are the health and wellness courses medical advice?",
+      "a": "No. Courses from the Global University of Health Sciences and the American Academy of PsychoSpiritual Medicine are educational only. They are not medical advice and not medical or psychological treatment."
+    },
+    {
+      "q": "Which school should I choose?",
+      "a": "Choose the school closest to your work.",
+      "link": { "href": "/schools/", "label": "Our schools" }
+    },
+    {
+      "q": "What is your refund policy?",
+      "a": "Exchange only, no refunds: one lifetime exchange to a catalog course of equal or lesser value. To ask for an exchange, contact us.",
+      "link": { "href": "/legal/refunds/", "label": "Refund policy" }
+    },
+    {
+      "q": "How do I contact you?",
+      "a": "Write to info@globalallieduniversities.com or call +1 (310) 766-6600.",
+      "link": { "href": "/contact/", "label": "Contact" }
+    }
+  ]
+}

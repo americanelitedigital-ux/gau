@@ -22,8 +22,12 @@ export default function SchoolsPage() {
             Schools for <em>different audiences</em>
           </>
         }
-        lead="Each school offers courses for a different audience. Many core topics are offered in a version for each."
-        aside={<ReviewTag label="Pending classification by Prof. Davidson" reviewRef="Q2; S2 register" />}
+        lead={`The flagship and ${schools.filter(({ school }) => school.kind === "school").length} schools, each applying the same practical method to its own field. Choose the school closest to your work.`}
+        aside={
+          schools.some(({ school }) => school.status !== "approved") ? (
+            <ReviewTag label="Pending classification by Prof. Davidson" reviewRef="Q2; S2 register" />
+          ) : undefined
+        }
       />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <DisclosurePanel ids={["namesake"]} />

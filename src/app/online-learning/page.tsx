@@ -4,8 +4,7 @@ import { DisclosurePanel } from "@/components/disclosure";
 import { ArrowRight, AwardIcon, ClockIcon, MonitorIcon } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
-import { Pending } from "@/components/review";
-import { getCourses } from "@/lib/content";
+import { about, getCourses } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Online learning",
@@ -16,11 +15,16 @@ export default function OnlineLearningPage() {
   const courses = getCourses();
   const kajabi = courses.filter((c) => c.platform === "kajabi").length;
   const thinkific = courses.length - kajabi;
+  const a = about();
 
-  // Only what was read on the live platforms is stated here
+  // Only what GAU states on its live sites (FAQ, Terms of Use, course pages) is stated here
   const facts = [
     { icon: <MonitorIcon />, title: "Fully online", text: `All ${courses.length} courses are delivered online: ${kajabi} on Kajabi and ${thinkific} on Thinkific.` },
-    { icon: <ClockIcon />, title: "At your own pace", text: "Kajabi courses are listed as self-paced. Thinkific course pages checked so far show 365 days of access." },
+    {
+      icon: <ClockIcon />,
+      title: "At your own pace",
+      text: "The courses are self-paced. Access runs for 365 days from enrollment, unless a different access period is stated on the course page.",
+    },
     { icon: <AwardIcon />, title: "Certificate of completion", text: "Thinkific courses state that you receive a certificate of completion when you finish." },
   ];
 
@@ -66,26 +70,30 @@ export default function OnlineLearningPage() {
           </div>
         </div>
 
-        <section aria-labelledby="live" className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="live" className="text-4xl text-ink">
-            Live classes
+        <section aria-labelledby="method" className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
+          <h2 id="method" className="text-4xl text-ink">
+            How courses are taught
           </h2>
-          <Pending what="live online classes, scheduled sessions and recordings" reviewRef="Live learning plan (docs/ARCHITECTURE.md); Dr. Davidson to approve">
-            No live classes are offered on this site today. This section stays hidden from the public until a live
-            learning service is chosen, tested and approved.
-          </Pending>
+          <div className="space-y-4 text-lg text-ink-muted">
+            <p>{a.faculty.method}</p>
+            <p>{a.faculty.intro}</p>
+          </div>
         </section>
 
         <section aria-labelledby="student" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
           <h2 id="student" className="text-4xl text-ink">
             Student accounts
           </h2>
-          <div className="space-y-4">
-            <p className="text-ink-muted">
-              Today each platform has its own student account. Your sign-in, progress and certificates stay on the
-              platform where you enrolled.
+          <div className="space-y-4 text-ink-muted">
+            <p>
+              Each platform has its own student account. Your sign-in, progress and certificates stay on the platform
+              where you enrolled: Kajabi for American Elite University courses, Thinkific for the other schools.
             </p>
-            <Pending what="single student account and dashboard across platforms" reviewRef="Student experience plan (docs/ARCHITECTURE.md)" />
+            <p>
+              <Link href="/sign-in/" className="font-semibold text-ink underline underline-offset-2">
+                Find your sign-in page
+              </Link>
+            </p>
           </div>
         </section>
 

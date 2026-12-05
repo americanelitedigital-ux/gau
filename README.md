@@ -1,27 +1,33 @@
-# GAU website (staging)
+# Global Allied Universities website
 
-The proposed central website for Global Allied Universities Online. Visitors find a course here, then
-enroll and pay on Kajabi or Thinkific, which stay in place.
+The central website for Global Allied Universities, at globalallieduniversities.com. Visitors find a course
+here, then enroll and pay on Kajabi or Thinkific, which stay in place.
 
-**Status: staging. Not approved for publication.** The staging build is online as a review preview at
-https://gau-chi.vercel.app/ (hidden from search engines; `vercel.json` adds the no-index and security headers
-there; see docs/DEPLOYMENT.md). The move from WordPress to
-this build is pending Dr. Davidson's approval.
+**Status: approved for launch (6 Dec 2026).** All content is approved (recorded as "Zaka, for Dr. Davidson").
+The production build passes the content gate and QA.
+
+The site launches on Vercel:
+
+- Pushing to `main` builds production.
+- The domain is connected through Hostinger DNS (docs/DEPLOYMENT.md).
+- Branch previews build staging.
+- https://gau-chi.vercel.app/ stays hidden from search engines.
 
 ## What is in it
 
-- 163 pages: home, catalog, 139 course pages, programs by topic, 7 school profiles, admissions, online
-  learning, about, institutions directory, student sign-in, contact, disclosures, and a staging-only
-  **Review status** page (`/review/`)
-- Course data as listed on the live sites (checked 26 and 27 Nov 2026): 34 Kajabi and 105 Thinkific listings
-- 16 licensed stock photographs (Pexels), shown without labels or credits on the photos, recorded in
-  docs/IMAGE-SOURCES.md and awaiting Dr. Davidson's approval
-- The founder portrait as published on GAU's Thinkific site, awaiting Dr. Davidson's approval
-- GAU's own seals (the GAU seal and all seven school seals), taken from GAU's live Thinkific and Kajabi sites,
-  recorded in docs/LOGO-SOURCES.md and awaiting Dr. Davidson's approval
+- 165 pages in all:
+  - home, catalog, 143 course pages, programs by topic, 6 school profiles (the flagship plus five)
+  - admissions with an FAQ, online learning, about (mission, philosophy, founder, faculty)
+  - institutions directory, student sign-in, contact
+  - disclosures, terms, privacy, refunds, accessibility
+  - a staging-only **Review status** page (`/review/`)
+- Course data from the live sites (checked 6 Dec 2026): 34 Kajabi and 109 Thinkific courses, with each course's
+  own description and enroll link
+- 16 licensed stock photographs (Pexels), used as illustrations, recorded in docs/IMAGE-SOURCES.md
+- The founder portrait, and GAU's seal plus six school seals, from GAU's own sites (docs/LOGO-SOURCES.md)
 
-Nothing is invented. Unwritten or unapproved text shows as a "Content pending" box naming the task that
-tracks it.
+Nothing is invented. All wording about GAU is GAU's own, from its live sites, or was given by Zaka for
+Dr. Davidson.
 
 ## Run it on this computer
 
@@ -33,7 +39,9 @@ npm run dev          # live-reloading preview at http://localhost:3000
 npm run build        # staging build into the "out" folder
 npm run preview      # serve the built "out" folder at http://localhost:4173
 npm run qa           # links, layout, accessibility and feature checks (uses installed Microsoft Edge)
-npm run check        # summary of what is still unapproved
+npm run check        # summary of what is still unapproved (check:production lists anything blocking launch)
+npm run build:production  # production build (what Vercel builds from main)
+npm run catalog:check     # compare the course list with the live sites (add -- --update to record prices and links)
 npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
 npm run photos       # download, crop and optimise the photos listed in content/media.json
 npm run logos        # download and prepare GAU's seals listed in content/logos.json, and the browser icons
@@ -66,11 +74,18 @@ All content lives in `content/`:
 | `disclosures.json` | Disclosure wording and proposed level |
 | `media.json` | Image slots, shot briefs, licences |
 | `logos.json` | GAU's seals: where each was found, the name on it, approval |
-| `site.json` | Brand name, operator line, founder name, enrollment steps |
+| `site.json` | Brand name, operator line, founder name, contact details, enrollment steps |
+| `about.json` | About page: mission, philosophy, founder, faculty, motto |
+| `faq.json` | Questions and answers (Admissions page) |
+| `legal.json` | Terms, Privacy, Refund and Accessibility pages |
+| `retired.json` | Items taken off the site but kept so they can return (IUPMBS) |
 
-Each item has a `status` of `pending` or `approved`. To approve one: get written approval from the
-named reviewer, change `status` to `approved` (adding who and when), clear resolved `flags`, then run
-`npm run check:production`.
+Each item has a `status` of `pending` or `approved`. To approve one:
+
+1. Get written approval.
+2. Change `status` to `approved`, adding who, when and the basis.
+3. For a course, move resolved `flags` into `review.acceptedFlags`, or clear them.
+4. Run `npm run check:production`.
 
 ## Safety rules built into the code
 
@@ -79,7 +94,8 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
   any disclosure, site-wide wording, school name, placeholder or claim on a page is unapproved. Outside
   institutions need a confirmed relationship, a document on file and approval.
 - Disclosures come from one file and are built into the page templates.
-- Kajabi course buttons go to the store until each offer is matched to its course.
+- Kajabi course buttons go to the offer that the store's own card for that course links to. A Kajabi course
+  without a matched offer cannot be published.
 
 ## Documentation
 

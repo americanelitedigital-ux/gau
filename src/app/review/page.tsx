@@ -38,13 +38,15 @@ export default function ReviewPage() {
     { label: "Brand name", value: site.brand.name, status: site.brand.status, ref: site.brand.reviewRef },
     { label: "Operator line", value: site.operator.text, status: site.operator.status, ref: site.operator.reviewRef },
     { label: "Founder titles", value: site.founder.titleAsShownOnLiveSites, status: site.founder.status, ref: site.founder.reviewRef },
-    { label: "Enrollment steps", value: "Four steps copied from the live site", status: site.enrollmentSteps.status, ref: "S7" },
+    { label: "Enrollment steps", value: "Four steps from GAU's Admissions page", status: site.enrollmentSteps.status, ref: "S7" },
+    { label: "Contact details", value: `${site.contact.email}, ${site.contact.phone}`, status: site.contact.status, ref: "S5" },
   ];
 
   const tiles = [
     { label: "Courses approved to publish", value: `${approved} of ${courses.length}` },
-    { label: "Checkouts tested", value: `${checkoutTested} of ${courses.length}` },
+    { label: "Purchase tests recorded (recommended)", value: `${checkoutTested} of ${courses.length}` },
     { label: "Courses with open review items", value: String(flagged) },
+    { label: "Courses with items accepted as published", value: String(courses.filter((c) => c.review.acceptedFlags?.length).length) },
     { label: "Disclosures approved", value: `${disclosures.filter((d) => d.status === "approved").length} of ${disclosures.length}` },
     { label: "Schools classified", value: `${schools.filter((s) => s.classification).length} of ${schools.length}` },
     { label: "School names to confirm", value: String(schools.filter((s) => s.nameStatus === "conflict").length) },
@@ -52,7 +54,7 @@ export default function ReviewPage() {
     { label: "Logos approved", value: `${logos.filter((l) => l.status === "approved").length} of ${logos.length}` },
     {
       label: "Kajabi checkout links matched",
-      value: `${courses.filter((c) => c.platform === "kajabi" && !c.flags.includes("kajabi-offer-unmatched")).length} of ${courses.filter((c) => c.platform === "kajabi").length}`,
+      value: `${courses.filter((c) => c.platform === "kajabi" && c.offerUrl).length} of ${courses.filter((c) => c.platform === "kajabi").length}`,
     },
   ];
 

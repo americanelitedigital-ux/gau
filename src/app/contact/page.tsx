@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
-import { Pending } from "@/components/review";
+import { site } from "@/lib/content";
+import { isStaging } from "@/lib/site-mode";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "How to reach Global Allied Universities Online.",
+  description: `How to reach ${site.brand.name}: email, phone and the contact form.`,
 };
 
+// The form is shown on the public site only once it really delivers messages (Brevo connected and
+// NEXT_PUBLIC_CONTACT_FORM=live set on Vercel; see docs/BACKEND-PLAN.md). Staging always shows it, in test mode.
+const showForm = isStaging || process.env.NEXT_PUBLIC_CONTACT_FORM === "live";
+
 export default function ContactPage() {
+  const { email, phone, phoneHref } = site.contact;
+  const ways = [
+    { label: "Email", value: email, href: `mailto:${email}`, note: "Questions about courses, enrollment, exchanges or your access." },
+    { label: "Phone", value: phone, href: phoneHref, note: "Call us with questions about a course or your enrollment." },
+  ];
   return (
     <>
       <PageHero
@@ -19,19 +31,42 @@ export default function ContactPage() {
             Get in <em>touch</em>
           </>
         }
+        lead="Write to us and we will reply."
       />
-      <div className="mx-auto grid max-w-5xl items-start gap-6 px-4 py-16 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <ContactForm />
-        <div className="grid gap-5">
-          <Pending what="contact email, phone and support hours" reviewRef="S5 sitemap; to be confirmed by Prof. Davidson">
-            The live sites list contact details. They will be copied here once confirmed as current.
-          </Pending>
-          <Pending
-            what="privacy notice for this form, and the consent wording for an optional “send me updates” box"
-            reviewRef="Backend phase B1; legal review"
-          >
-            The form runs in test mode until both are approved and GAU&apos;s Brevo account is connected.
-          </Pending>
+      <div
+        className={`mx-auto grid max-w-5xl items-start gap-6 px-4 py-16 sm:px-6 ${showForm ? "md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" : ""}`}
+      >
+        {showForm ? (
+          <div>
+            <ContactForm />
+            <p className="mt-4 text-sm text-ink-muted">
+              We use what you send only to answer you. See our{" "}
+              <Link href="/legal/privacy/" className="font-medium text-ink underline underline-offset-2">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </div>
+        ) : null}
+        <div className={`grid gap-5 ${showForm ? "" : "sm:grid-cols-2"}`}>
+          {ways.map((w) => (
+            <div key={w.label} className="rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">{w.label}</h2>
+              <a href={w.href} className="mt-2 block font-display text-2xl break-all text-ink no-underline hover:underline">
+                {w.value}
+              </a>
+              <p className="mt-2 text-sm text-ink-muted">{w.note}</p>
+            </div>
+          ))}
+          <div className={`rounded-2xl bg-paper-deep p-6 ${showForm ? "" : "sm:col-span-2"}`}>
+            <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Already enrolled?</h2>
+            <p className="mt-2 text-ink-muted">
+              Your course, progress and certificate are on the platform where you enrolled. Sign in there first.
+            </p>
+            <Link href="/sign-in/" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+              Find your sign-in page <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </>

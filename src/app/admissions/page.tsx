@@ -3,9 +3,10 @@ import Link from "next/link";
 import { DisclosurePanel } from "@/components/disclosure";
 import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
-import { Pending, ReviewTag } from "@/components/review";
+import { ReviewTag } from "@/components/review";
 import { ImageSlot } from "@/components/image-slot";
-import { getCourses, platformLabel, site } from "@/lib/content";
+import { LinkedText } from "@/components/linked-text";
+import { faq, getCourses, platformLabel, site } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -123,16 +124,38 @@ export default function AdmissionsPage() {
             <DisclosurePanel ids={["certificate"]} heading="What you receive on Thinkific courses" />
             <DisclosurePanel ids={["skills-only"]} heading="American Elite University courses on Kajabi" />
             <DisclosurePanel ids={["no-credit"]} heading="All courses" />
-            <DisclosurePanel ids={["exchange"]} heading="Exchanges and refunds on Thinkific courses" />
+            <DisclosurePanel ids={["exchange"]} heading="Exchanges and refunds, all courses" />
           </div>
+          <Link href="/legal/refunds/" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+            Read the full refund policy <ArrowRight className="size-4" />
+          </Link>
         </section>
 
         <section aria-labelledby="faq" className="mt-16">
           <h2 id="faq" className="text-4xl text-ink">
-            Questions
+            Frequently asked <em>questions</em>
           </h2>
-          <div className="mt-6">
-            <Pending what="admissions questions and answers" reviewRef="S5 sitemap (Admissions FAQ)" />
+          <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+            {faq().items.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink hover:bg-paper-deep [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span aria-hidden="true" className="text-2xl leading-none text-brand-ink transition group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="px-5 pb-5 text-ink-muted">
+                  <p>
+                    <LinkedText text={item.a} />
+                  </p>
+                  {"link" in item && item.link ? (
+                    <Link href={item.link.href} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+                      {item.link.label} <ArrowRight className="size-4" />
+                    </Link>
+                  ) : null}
+                </div>
+              </details>
+            ))}
           </div>
         </section>
       </div>

@@ -4,71 +4,113 @@
     "label": "Not an accredited university",
     "level": "III",
     "text": "Not an accredited university. School names are used for namesake purposes only; these are not legitimate degree-granting universities and are in the process of seeking recognition.",
-    "source": "Kajabi home page and Thinkific home page, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 issues 1 and 2 ('university' naming; 'seeking recognition')"
+    "source": "GAU Disclosures page (Thinkific) and Kajabi home page, read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issues 1 and 2",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
+  },
+  {
+    "id": "bppe",
+    "label": "Not approved by the California BPPE",
+    "level": "III",
+    "text": "Global Allied Universities is not approved by the California Bureau for Private Postsecondary Education.",
+    "source": "GAU Disclosures page (Thinkific), item 2, read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 disclosure placements",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording, with the website name." }
   },
   {
     "id": "footer",
     "label": "Site footer notice",
     "level": "III",
     "text": "Online, non-degree professional certificate programs. Not an accredited university and not approved by the California BPPE. Results vary.",
-    "source": "Thinkific home page footer, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 disclosure placements"
+    "source": "GAU Disclosures page and site footer (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 disclosure placements",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "certificate",
     "label": "What you receive",
     "level": "II",
     "text": "You receive a certificate of completion. This is non-credit, non-degree professional education. It is not accreditation, licensure, academic credit, or CE/CME credit.",
-    "source": "Thinkific home page, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 issue 6 ('Certification' labels)"
+    "source": "GAU Refund Policy, FAQ and school pages (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issue 6",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "no-credit",
     "label": "No academic credit",
     "level": "II",
     "text": "These courses do not count toward any university credentials or academic credit. No university credit will be granted for any amount spent on these courses.",
-    "source": "Kajabi home page, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 disclosure placements"
+    "source": "GAU Disclosures page (Thinkific), item 4, and Kajabi home page, read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 disclosure placements",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "skills-only",
     "label": "Skills course",
     "level": "II",
     "text": "This course teaches skills and does not guarantee employment, income or any specific result. It is not a license or professional certification. Non-accredited.",
-    "source": "Every Kajabi store item, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 disclosure placements"
+    "source": "Every Kajabi store item, read 2026-11-26",
+    "status": "approved",
+    "reviewRef": "S7 disclosure placements",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "results",
     "label": "Results vary",
     "level": "II",
-    "text": "Results vary. These courses do not promise or guarantee income, clients, a job, a promotion, a raise, or any financial result.",
-    "source": "Thinkific weekend intensives page, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 disclosure placements"
+    "text": "Results vary. These courses do not promise or guarantee income, clients, a job, a promotion, a raise, or any financial result. Individual results depend on many factors outside these courses.",
+    "source": "GAU Terms of Use section 7 and Refund Policy (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 disclosure placements",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "health",
     "label": "Health topics",
     "level": "II",
-    "text": "This course is not a degree, not accreditation, not CE/CME credit, and not medical advice.",
-    "source": "Global University of Health Sciences course pages, 2026-11-26 (paraphrase in the listing report; exact wording to be confirmed)",
-    "status": "pending",
-    "reviewRef": "S7 issue 7 (clinical content); clinical reviewer not yet assigned"
+    "text": "Educational only. Not medical advice, and not medical or psychological treatment. These courses do not diagnose, treat, or replace care from a licensed clinician, and do not grant CE/CME credit, contact hours, licensure, or board certification.",
+    "source": "GAU Disclosures page item 6 and Global University of Health Sciences page (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issue 7",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "Sentences taken from GAU's own published wording." }
+  },
+  {
+    "id": "educational",
+    "label": "Educational use only",
+    "level": "II",
+    "text": "Courses are educational and are not legal, financial, medical or psychological advice. Courses from the Global University of Health Sciences and the American Academy of PsychoSpiritual Medicine are educational only, are not medical advice, and are not medical or psychological treatment.",
+    "source": "GAU Disclosures page (Thinkific), item 6, read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issue 7",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
+  },
+  {
+    "id": "author",
+    "label": "About the author’s background",
+    "level": "II",
+    "text": "Professor Daniel Shane Sheibani Davidson, MD, MBA, lists his education and professional roles for context only. They do not make any course accredited or eligible for credit.",
+    "source": "GAU Disclosures page (Thinkific), item 7, read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issue 3; R-10",
+    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." }
   },
   {
     "id": "exchange",
     "label": "Exchange policy",
     "level": "I",
     "text": "Exchange only, no refunds: one lifetime exchange to a catalog course of equal or lesser value.",
-    "source": "Thinkific weekend intensives page and course pages, 2026-11-26",
-    "status": "pending",
-    "reviewRef": "S7 issue 5 (no-refund policy)"
+    "source": "GAU Refund Policy and Terms of Use section 4 (Thinkific), read 2026-12-06",
+    "status": "approved",
+    "reviewRef": "S7 issue 5",
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "GAU's own published wording. GAU's Terms of Use cover all its course websites, so the website shows it for Kajabi courses too."
+    }
   }
 ]

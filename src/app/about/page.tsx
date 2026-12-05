@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DisclosurePanel } from "@/components/disclosure";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, CheckCircle } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { Monogram } from "@/components/monogram";
 import { PageHero } from "@/components/page-hero";
-import { Claim, Pending } from "@/components/review";
-import { coursesForSchool, getCourses, getSchools, site } from "@/lib/content";
+import { about, coursesForSchool, getCourses, getSchools, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who runs Global Allied Universities Online, and what it is and is not.",
+  description: "Our mission, the Lion Pride Leadership Philosophy, our founder, and what Global Allied Universities is and is not.",
 };
 
+// All text on this page comes from content/about.json (GAU's own published wording).
 export default function AboutPage() {
+  const a = about();
   const courses = getCourses();
   const schools = getSchools();
   const glance: [string, string][] = [
     ["Online courses", String(courses.length)],
-    ["Named schools", String(schools.length)],
+    ["Schools", `${schools.length}`],
     ["Learning platforms", "Kajabi and Thinkific"],
     ["Enrollment", "Open online, no application"],
   ];
@@ -27,80 +28,161 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "About" }]}
-        eyebrow="About GAU"
+        eyebrow={`About ${site.brand.name}`}
         title={
-          <Claim status={site.brand.status as "pending"} reviewRef={site.brand.reviewRef}>
-            {site.brand.name}
-          </Claim>
+          <>
+            {a.mission.headline.replace(/\.$/, "")}, <em>{a.mission.subhead.replace(/^With /, "with ").replace(/\.$/, "")}</em>
+          </>
         }
-        lead={
-          <Claim status={site.operator.status as "pending"} reviewRef={site.operator.reviewRef}>
-            {site.operator.text}.
-          </Claim>
-        }
+        lead={`${site.operator.text}. ${a.mission.closing}`}
       />
 
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6">
-        {/* At a glance + image */}
-        <section aria-labelledby="glance" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+      <div className="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-6">
+        {/* Mission */}
+        <section aria-labelledby="mission" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <ImageSlot id="about-hero" className="aspect-[16/11] rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)]" priority />
           <div className="min-w-0">
-            <h2 id="glance" className="text-4xl text-ink">
-              GAU at a <em>glance</em>
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Our mission</p>
+            <h2 id="mission" className="mt-3 text-4xl text-ink">
+              {a.mission.statement}
             </h2>
+            <div className="mt-6 space-y-4 text-lg text-ink-muted">
+              {a.mission.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
             <dl className="mt-8 grid grid-cols-2 gap-3">
               {glance.map(([k, v]) => (
-                <div key={k} className="rounded-2xl border border-line bg-white p-5">
+                <div key={k} className="rounded-2xl border border-line bg-white p-4">
                   <dt className="text-sm text-ink-muted">{k}</dt>
-                  <dd className="mt-1 font-display text-3xl leading-tight text-ink">{v}</dd>
+                  <dd className="mt-1 font-display text-2xl leading-tight text-ink">{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        <section aria-labelledby="status">
-          <h2 id="status" className="text-4xl text-ink">
-            What GAU is, and <em>is not</em>
+        {/* The formula */}
+        <section aria-labelledby="formula">
+          <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">The formula</p>
+          <h2 id="formula" className="mt-3 max-w-3xl text-4xl text-ink">
+            {a.formula.heading}
           </h2>
-          <div className="mt-8">
-            <DisclosurePanel ids={["namesake", "footer", "no-credit"]} heading="Legal status" />
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {a.formula.items.map((f) => (
+              <li key={f.title} className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="text-xl text-ink">{f.title}</h3>
+                <p className="mt-2 text-ink-muted">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Philosophy */}
+        <section aria-labelledby="philosophy" className="rounded-3xl bg-paper-deep p-6 sm:p-10">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[22rem_1fr]">
+            <div>
+              <h2 id="philosophy" className="text-4xl text-ink">
+                {a.philosophy.name}
+              </h2>
+              <p className="mt-4 text-ink-muted">{a.philosophy.intro}</p>
+            </div>
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {a.philosophy.themes.map((t, i) => (
+                <li key={t.title} className="flex gap-4 rounded-2xl bg-white p-5">
+                  <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-ink font-display text-lg text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg text-ink">{t.title}</h3>
+                    <p className="mt-1 text-ink-muted">{t.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section aria-labelledby="mission" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="mission" className="text-4xl text-ink">
-            Mission
-          </h2>
-          <Pending what="mission statement and Lion Pride Leadership philosophy" reviewRef="S5 sitemap; Q1" />
-        </section>
+        {/* Founder */}
+        <section aria-labelledby="founder" className="grid grid-cols-1 gap-10 lg:grid-cols-[20rem_1fr]">
+          <div>
+            <ImageSlot id="founder-portrait" className="aspect-[4/5] rounded-2xl shadow-card" sizes="(min-width: 1024px) 320px, 100vw" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Founder</p>
+            <h2 id="founder" className="mt-3 text-4xl text-ink">
+              {a.founder.name}
+            </h2>
+            <p className="mt-2 text-lg text-ink-muted">{a.founder.tagline}</p>
+            <div className="mt-6 space-y-4 text-ink-muted">
+              {a.founder.bio.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <blockquote className="mt-8 border-l-4 border-brand pl-5 font-display text-xl leading-snug text-ink">
+              “{a.founder.quote}”
+            </blockquote>
 
-        <section aria-labelledby="founder" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
-          <h2 id="founder" className="text-4xl text-ink">
-            Founder
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-[12rem_1fr]">
-            <ImageSlot id="founder-portrait" className="aspect-[4/5] rounded-2xl" sizes="192px" />
-            <Pending what={`biography of ${site.founder.name}`} reviewRef={site.founder.reviewRef}>
-              Titles and credentials appear only after they are verified.
-            </Pending>
+            <h3 className="mt-10 text-2xl text-ink">The training behind the courses</h3>
+            <p className="mt-2 text-ink-muted">{a.founder.trainingIntro}</p>
+            <ul className="mt-5 space-y-2.5">
+              {a.founder.credentials.map((c) => (
+                <li key={c} className="flex gap-3 text-ink">
+                  <CheckCircle className="mt-0.5 size-5 shrink-0 text-emerald" />
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-ink-muted">{a.founder.recognition}</p>
+            <div className="mt-6">
+              <DisclosurePanel ids={["author"]} heading="About this background" />
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="faculty" className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
+        {/* Faculty */}
+        <section aria-labelledby="faculty" className="grid grid-cols-1 gap-6 lg:grid-cols-[20rem_1fr]">
           <h2 id="faculty" className="text-4xl text-ink">
             Faculty
           </h2>
-          <Pending what="faculty list" reviewRef="R-10 credential verification" />
+          <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">{a.faculty.heading}</p>
+            <p className="mt-3 text-lg text-ink">{a.faculty.intro}</p>
+            <p className="mt-3 text-ink-muted">{a.faculty.method}</p>
+            <Link href="/courses/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+              Browse his courses <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </section>
 
+        {/* Motto */}
+        <section aria-labelledby="motto" className="on-dark rounded-3xl bg-[#0e0e14] p-8 text-white/80 sm:p-12">
+          <h2 id="motto" className="sr-only">
+            Motto
+          </h2>
+          <p className="max-w-3xl font-display text-3xl leading-snug text-white">“{a.motto.text}”</p>
+          <p className="mt-4 max-w-3xl">{a.motto.framework}</p>
+          <p className="mt-4 text-sm text-white/60">{a.motto.note}</p>
+        </section>
+
+        {/* Legal status */}
+        <section aria-labelledby="status">
+          <h2 id="status" className="text-4xl text-ink">
+            What we are, and <em>are not</em>
+          </h2>
+          <div className="mt-8">
+            <DisclosurePanel ids={["namesake", "bppe", "no-credit"]} heading="Legal status" />
+          </div>
+        </section>
+
+        {/* Schools */}
         <section aria-labelledby="schools-h">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="schools-h" className="text-4xl text-ink">
               Our <em>schools</em>
             </h2>
-            <Link href="/institutions/" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
-              Institutions directory <ArrowRight className="size-4" />
+            <Link href="/schools/" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">
+              All schools <ArrowRight className="size-4" />
             </Link>
           </div>
           <ul className="mt-8 grid gap-3 md:grid-cols-2">

@@ -2,60 +2,181 @@
   "_note": "Logo register. GAU's own seals, taken from GAU's live Thinkific and Kajabi sites (read-only download; nothing on those sites was changed). 'supplied' = in place on staging; 'approved' = Dr. Davidson has approved it for this site (a production build refuses supplied-but-unapproved logos). Files are made by `npm run logos`, which also rewrites docs/LOGO-SOURCES.md. A vector (SVG) version of each logo is still requested from GAU.",
   "logos": [
     {
-      "id": "gau", "title": "Global Allied Universities seal", "nameOnLogo": "Global Allied Universities",
-      "placements": ["Header", "Footer", "Browser tab and home-screen icon (src/app/favicon.ico, icon.png, apple-icon.png)"],
-      "file": "logos/gau.webp", "alt": "Global Allied Universities seal",
-      "original": { "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/RUB7phgTq6kmaQKMUd6d_favicon-512.png", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Browser tab icon (same seal as the 'Global Allied Universities Official Seal' image on that page)", "size": "512x512", "retrievedOn": "2026-12-04" },
-      "mask": "none", "note": null, "status": "supplied"
+      "id": "gau",
+      "title": "Global Allied Universities seal",
+      "nameOnLogo": "Global Allied Universities",
+      "placements": [
+        "Header",
+        "Footer",
+        "Browser tab and home-screen icon (src/app/favicon.ico, icon.png, apple-icon.png)"
+      ],
+      "file": "logos/gau.webp",
+      "alt": "Global Allied Universities seal",
+      "original": {
+        "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/RUB7phgTq6kmaQKMUd6d_favicon-512.png",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Browser tab icon (same seal as the 'Global Allied Universities Official Seal' image on that page)",
+        "size": "512x512",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "none",
+      "note": null,
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "aeu", "title": "American Elite University seal", "nameOnLogo": "American Elite University; banner reads \"American Elite Institute\"",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/aeu.webp", "alt": "American Elite University seal",
-      "original": { "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/TamQ9XbJQHaXbtjq2RhM_american-elite-university-logo-square.png", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of American Elite University\"", "size": "1000x1000", "retrievedOn": "2026-12-04" },
-      "mask": "none", "note": "The seal's banner says \"American Elite Institute\" while its ring says \"American Elite University\". Confirm this is the seal to use.", "status": "supplied"
+      "id": "aeu",
+      "title": "American Elite University seal",
+      "nameOnLogo": "American Elite University; banner reads \"American Elite Institute\"",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/aeu.webp",
+      "alt": "American Elite University seal",
+      "original": {
+        "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/TamQ9XbJQHaXbtjq2RhM_american-elite-university-logo-square.png",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of American Elite University\"",
+        "size": "1000x1000",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "none",
+      "note": "The seal's banner says \"American Elite Institute\" while its ring says \"American Elite University\". Confirm this is the seal to use.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "iulhd", "title": "IULHD seal", "nameOnLogo": "International University of Leadership and Human Development",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/iulhd.webp", "alt": "International University of Leadership and Human Development seal",
-      "original": { "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/375/6a2/507/seal-iulhd.jpg", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of International University of Leadership and Human Development\"", "size": "1500x1500", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": null, "status": "supplied"
+      "id": "iulhd",
+      "title": "IULHD seal",
+      "nameOnLogo": "International University of Leadership and Human Development",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/iulhd.webp",
+      "alt": "International University of Leadership and Human Development seal",
+      "original": {
+        "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/375/6a2/507/seal-iulhd.jpg",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of International University of Leadership and Human Development\"",
+        "size": "1500x1500",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": null,
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "aeit", "title": "AEIT seal", "nameOnLogo": "American Elite Innovation & Technology Education Institute",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/aeit.webp", "alt": "American Elite Innovation and Technology Education Institute seal",
-      "original": { "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/655/6c9/f2a/seal-aeit.jpg", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of American Elite Innovation and Technology Education Institute\"", "size": "1500x1500", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": "The seal says \"American Elite\"; a GAU brief says \"American Lead\". It follows whichever school name Dr. Davidson confirms.", "status": "supplied"
+      "id": "aeit",
+      "title": "AEIT seal",
+      "nameOnLogo": "American Elite Innovation & Technology Education Institute",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/aeit.webp",
+      "alt": "American Elite Innovation and Technology Education Institute seal",
+      "original": {
+        "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/655/6c9/f2a/seal-aeit.jpg",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of American Elite Innovation and Technology Education Institute\"",
+        "size": "1500x1500",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": "The seal says \"American Elite\"; a GAU brief says \"American Lead\". It follows whichever school name Dr. Davidson confirms.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "aacela", "title": "AACELA seal", "nameOnLogo": "American Academy of Executive Leadership & Administration",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/aacela.webp", "alt": "American Academy of Executive Leadership and Administration seal",
-      "original": { "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/398/079/e37/seal-aacela.jpg", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of American Academy of Executive Leadership and Administration\"", "size": "1500x1500", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": null, "status": "supplied"
+      "id": "aacela",
+      "title": "AACELA seal",
+      "nameOnLogo": "American Academy of Executive Leadership & Administration",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/aacela.webp",
+      "alt": "American Academy of Executive Leadership and Administration seal",
+      "original": {
+        "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/398/079/e37/seal-aacela.jpg",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of American Academy of Executive Leadership and Administration\"",
+        "size": "1500x1500",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": null,
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "guhs", "title": "GUHS seal", "nameOnLogo": "Global University of Health Sciences",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/guhs.webp", "alt": "Global University of Health Sciences seal",
-      "original": { "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/267/1d9/9fe/seal-guhs.jpg", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of Global University of Health Sciences\"", "size": "1500x1500", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": "The seal says \"Health Sciences\"; a GAU brief says \"Psychiatric Sciences\". It follows whichever school name Dr. Davidson confirms.", "status": "supplied"
+      "id": "guhs",
+      "title": "GUHS seal",
+      "nameOnLogo": "Global University of Health Sciences",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/guhs.webp",
+      "alt": "Global University of Health Sciences seal",
+      "original": {
+        "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/267/1d9/9fe/seal-guhs.jpg",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of Global University of Health Sciences\"",
+        "size": "1500x1500",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": "The seal says \"Health Sciences\"; a GAU brief says \"Psychiatric Sciences\". It follows whichever school name Dr. Davidson confirms.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     },
     {
-      "id": "psm", "title": "AAPSM seal", "nameOnLogo": "American Academy of PsychoSpiritual Medicine",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/psm.webp", "alt": "American Academy of PsychoSpiritual Medicine seal",
-      "original": { "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/c7a/02f/9e9/seal-psm.jpg", "foundOn": "https://professor-daniel-s-site.thinkific.com/", "usedThereAs": "Image with alt text \"Seal of American Academy of PsychoSpiritual Medicine\"", "size": "1500x1500", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": null, "status": "supplied"
-    },
-    {
-      "id": "iupmbs", "title": "IUPMBS seal", "nameOnLogo": "International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS)",
-      "placements": ["School badge: Schools menu, school cards, school and course pages"],
-      "file": "logos/iupmbs.webp", "alt": "International University of PsychoSpiritual Medicine and Behavioral Sciences seal",
-      "original": { "url": "https://drive.google.com/thumbnail?id=1FsL10fkfcE4olJ4DEi-JUh2cruLQuQVM&sz=w1200", "foundOn": "https://americaneliteuniversity.mykajabi.com/", "usedThereAs": "Image with alt text \"Seal of International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS)\", served from Google Drive", "size": "1200x1200", "retrievedOn": "2026-12-04" },
-      "mask": "circle", "note": "Served from a Google Drive link, not from Kajabi itself. Ask GAU for the original file.", "status": "supplied"
+      "id": "psm",
+      "title": "AAPSM seal",
+      "nameOnLogo": "American Academy of PsychoSpiritual Medicine",
+      "placements": [
+        "School badge: Schools menu, school cards, school and course pages"
+      ],
+      "file": "logos/psm.webp",
+      "alt": "American Academy of PsychoSpiritual Medicine seal",
+      "original": {
+        "url": "https://files.cdn.thinkific.com/file_uploads/1254739/images/c7a/02f/9e9/seal-psm.jpg",
+        "foundOn": "https://professor-daniel-s-site.thinkific.com/",
+        "usedThereAs": "Image with alt text \"Seal of American Academy of PsychoSpiritual Medicine\"",
+        "size": "1500x1500",
+        "retrievedOn": "2026-12-04"
+      },
+      "mask": "circle",
+      "note": null,
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "GAU's own seal, as shown on its live sites. Approved on Zaka's instruction for Dr. Davidson."
+      }
     }
   ]
 }

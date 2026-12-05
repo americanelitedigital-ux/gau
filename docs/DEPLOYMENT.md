@@ -1,115 +1,156 @@
-# Deployment and launch readiness
+# Deployment and launch
 
-**Current state:** the **staging** build is online as a review preview at https://gau-chi.vercel.app/
-(Vercel). It is not the launch: the GAU domain, the live WordPress, Kajabi and Thinkific sites, the payment
-systems and DNS are unchanged. A production deployment needs Dr. Davidson's written approval.
+**Current state (6 Dec 2026):** all website content is approved. Approvals were recorded by Zaka for
+Dr. Davidson, who approved Next.js and the website name "Global Allied Universities". `npm run
+check:production` reports "Nothing blocks a production build", and the production build passes every QA
+check.
 
-## Online preview (Vercel)
+The site launches on **Vercel** at **globalallieduniversities.com**. Two things are still to do:
 
-Checked 5 Dec 2026:
+1. Push to `main`. Vercel then builds the production site.
+2. Connect the domain in Vercel and Hostinger (steps below).
 
-| Check | Result |
-| --- | --- |
-| Build served | Staging (staging bar on every page, Review status page at `/review/`), including the 4 Dec seals, portrait and unlabelled photos |
-| Search engines | `noindex, nofollow` meta tag on pages; `robots.txt` disallows all |
-| Unknown address | Returns the site's 404 page with status 404 |
-| HTTPS | Yes, with HSTS (Vercel default) |
-| `.htaccess` rules | Vercel ignores Apache files, so on 5 Dec the `X-Robots-Tag: noindex` header and the three security headers were missing. **Fixed 5 Dec:** `vercel.json` now sends the same four headers on every address (always including no-index); confirmed live on the preview |
-| Access | Open to anyone with the link. Password protection on Vercel needs a paid option |
+Until both are done, the domain keeps serving the current WordPress site.
 
-Notes:
-- Vercel's free (Hobby) plan is limited to non-commercial use. The Vercel plan in use is unconfirmed; launch is
-  planned on the existing Hostinger plan.
-- The Vercel project is linked to the GitHub repository: every push to `main` redeploys the preview within
-  about a minute (confirmed 5 Dec with commit 2be8fb4). So anything pushed to `main` is visible to anyone
-  with the link; push only staging builds there.
-- A production build must never be deployed to the preview address: the production gate refuses unapproved
-  content, and the staging restrictions stay in place until Dr. Davidson approves launch.
-- **Build settings live in `vercel.json` (from 5 Dec, for the contact form):** framework preset "Other"
-  (`"framework": null`), build command `npm run build`, output folder `out`, plus the trailing-slash redirect
-  and long-term caching of `/_next/static/` that the Next.js preset used to provide. Vercel serves `out/` as
-  plain files and runs `api/contact.mjs` as a function. These settings override the Vercel dashboard.
-  Deployed 6 Dec (commit 86a8fc1) and checked: pages, redirects, 404, headers, caching and the form all
-  behave as before or as intended (docs/TESTING.md).
-- The contact form function stays in test mode unless its environment variables are set (see
-  docs/BACKEND-PLAN.md, B1). None are set.
-- `vercel.json` always sends `X-Robots-Tag: noindex`. If the approved site is ever launched on Vercel instead
-  of Hostinger, that line must be removed at launch, or search engines will not list the site.
-- `scripts/build.mjs` writes the same headers into `.htaccess` for Hostinger; keep the two in step.
+## How Vercel builds the site
+
+| Deployment | Trigger | Build | Search engines |
+| --- | --- | --- | --- |
+| Production | Push to `main` | `npm run build` sees `VERCEL_ENV=production` and builds **production**: approved content only, no review markers. The build stops if anything unapproved is on a page | Indexed on globalallieduniversities.com and www. Every other address (gau-chi.vercel.app, deployment URLs) gets `X-Robots-Tag: noindex, nofollow` from `vercel.json` |
+| Preview | Push to any other branch | **Staging** build (review markers, staging bar, `/review/` page) | Never indexed |
+
+- `SITE_MODE=staging` or `SITE_MODE=production` (a Vercel environment variable) overrides the choice.
+- Build settings are in `vercel.json` (framework "Other", `npm run build`, output `out`). They override the
+  Vercel dashboard. `api/contact.mjs` runs as a Vercel Function.
+- If a production build fails the content gate, Vercel keeps serving the previous deployment. Nothing
+  half-built goes live.
+
+## Connecting the domain (one time)
+
+Before you start:
+
+- Back up WordPress in Hostinger (hPanel's Backups section: a full backup of files and database, then download it).
+- Take a screenshot of the DNS zone, so the old values can be put back.
+
+### 1. Vercel
+
+1. Open Project → Settings → Domains. Add `globalallieduniversities.com` and `www.globalallieduniversities.com`.
+2. Set `www` to **redirect** to `globalallieduniversities.com` (308).
+3. Vercel then shows the exact records to create. Use **those** values:
+   - an **A** record for `@`
+   - a **CNAME** for `www`
+
+   New projects get project-specific values, so do not copy values from elsewhere.
+
+### 2. Hostinger (hPanel → Domains → globalallieduniversities.com → DNS / Nameservers)
+
+1. Turn off the Hostinger **CDN** for the website first (in hPanel, the website's CDN settings). The current
+   `ALIAS @` and `CNAME www` records point to the Hostinger CDN.
+2. Delete the `ALIAS @` record, and any other `A` or `AAAA` record for `@`.
+3. Add the **A** record for `@` with the value Vercel shows. TTL: the lowest offered.
+4. Edit the **CNAME** for `www` to the value Vercel shows.
+5. If there is a **CAA** record, add `0 issue "letsencrypt.org"`, so Vercel can issue the HTTPS certificate.
+
+**Do not touch the email records.** Titan mail and Brevo depend on them:
+
+- `MX`
+- `SPF` (TXT)
+- the `titan1` DKIM
+- `brevo1` and `brevo2` (CNAME)
+- `em`, `r.em` and `img.em` (CNAME)
+- `brevo-code` (TXT)
+- `_dmarc`
+
+### 3. Check (usually within an hour; DNS can take up to 48 hours)
+
+- Vercel → Domains shows both domains as "Valid Configuration", and the certificate is issued.
+- https://globalallieduniversities.com shows the new site, and `www` redirects to it.
+- Response headers on the domain have **no** `X-Robots-Tag`. On gau-chi.vercel.app they still do.
+- Pages to try: the home page, catalog search, a course page (the Enroll button opens Thinkific or the Kajabi
+  offer), a school page, the policy pages, the 404 page.
+- Send a test email to `info@globalallieduniversities.com` to confirm mail still arrives.
+- Optional: submit `https://globalallieduniversities.com/sitemap.xml` in Google Search Console.
+
+**Rollback:**
+
+- To go back to an earlier version of the site: Vercel → Deployments → pick it → "Promote to Production".
+- To go back to WordPress: put the old `ALIAS @` and `CNAME www` values back in Hostinger, and turn the CDN on
+  again.
+
+## Before or at launch: decisions and costs
+
+| Item | Detail | Who |
+| --- | --- | --- |
+| **Vercel plan** | The free Hobby plan allows non-commercial use only. A site that sells courses needs **Vercel Pro** (USD 20 per member per month when last checked; confirm on vercel.com/pricing). Not purchased: needs the account owner's decision | Account owner |
+| Mailbox | Make sure `info@globalallieduniversities.com` exists in Titan, so messages and replies to the site's address arrive | Zaka |
+| Purchase test | No real purchase has been made on Thinkific or Kajabi. Every link was checked (all answer), and each Kajabi button goes to the offer the store's own card for that course links to. A test purchase of one Thinkific course and one Kajabi course is recommended | Platform owner |
+| Legal review | The Terms, Privacy and Refund pages are GAU's own published policies, adapted for this website. Review by a lawyer is recommended; it does not block launch | Dr. Davidson |
+| Contact form | Hidden on the public site until it really sends. To switch it on, follow the steps below | Zaka |
+
+## Switching on the contact form
+
+1. In Brevo, make sure a sender on the domain is verified (for example `info@globalallieduniversities.com`).
+   The domain is already authenticated in Brevo (the `brevo1`, `brevo2` and `brevo-code` records).
+2. In Vercel → Settings → Environment Variables (Production), set:
+   - `CONTACT_MODE=live`
+   - `BREVO_API_KEY`: create it in Brevo. Paste it only here, never in email, chat or git
+   - `CONTACT_TO_EMAIL=info@globalallieduniversities.com`
+   - `CONTACT_FROM_EMAIL`: the verified sender
+   - `NEXT_PUBLIC_CONTACT_FORM=live`
+3. Redeploy production.
+4. Send one test message.
+
+Details: docs/BACKEND-PLAN.md (B1).
+
+## Keeping it current
+
+Run `npm run catalog:check -- --update` every week or two, review the diff, then commit and push. It records
+three things from the live course sites:
+
+- prices, descriptions and Kajabi offer links;
+- a fresh link check;
+- the report in `qa-report/catalog/CATALOG.md`.
+
+New courses on the live sites are reported, not added. Each new course needs:
+
+- an entry in `content/courses.json`, with a school;
+- an approval record.
+
+`npm run check` warns when the last link check is more than 14 days old.
 
 ## Hosting requirements
 
-- Any web host that serves static files. The existing Hostinger plan is enough; no new purchase is needed.
-- Apache with `.htaccess` support (Hostinger default) for the 404 page and security headers.
-- HTTPS certificate on the domain (Hostinger provides one).
-- Build machine: Node.js 20 or newer (24 used here). The pages need no Node.js on the host; the contact form
-  function does (Vercel provides it). If the site launches on Hostinger, the form can keep posting to the Vercel
-  function (list the domain in `CONTACT_ALLOWED_ORIGINS`) or move to any Node host.
-
-## Deploying (after approval)
-
-1. `npm ci` then `npm run check:production`. It must report "Nothing blocks a production build."
-2. `npm run build:production` builds into `out/`, including `.htaccess`.
-3. `npm run preview` and spot-check the production build at http://localhost:4173.
-4. **Staging first:** upload the contents of `out/` to a staging subdomain (for example
-   `staging.globalallieduniversities.com`) protected by a password set in Hostinger. Review it there.
-5. **Cutover (approved date):** back up the current WordPress install (Hostinger backup, plus export of
-   files and database). Then upload `out/` to the domain's `public_html`, replacing WordPress files only
-   after the backup is confirmed.
-6. Check the live site: home, catalog search, three course pages, a school page, sign-in links and the 404 page.
-
-**Rollback:** restore the Hostinger backup from step 5. Because the new site is plain files, the previous
-upload can also be put back by re-uploading the earlier `out/` folder.
+- Vercel (current). The pages are plain files and the contact form is one small function.
+- Node.js 20 or newer on the build machine (24 used here).
+- The static `out/` folder also runs on any Apache host (`.htaccess` is written for Hostinger). The contact form
+  would then post to the Vercel function (list the host in `CONTACT_ALLOWED_ORIGINS`).
 
 ## Backups
 
 | What | How | When |
 | --- | --- | --- |
-| Website code and content | Git repository (this folder), pushed to GitHub at americanelitedigital-ux/gau (currently public) | Every change |
-| Built site | Zip of `out/` named with the date | Every release |
-| WordPress before cutover | Hostinger full backup and download | Once, before cutover |
+| Website code and content | Git, pushed to GitHub at americanelitedigital-ux/gau (currently public) | Every change |
+| Deployed versions | Vercel keeps every deployment; any one can be promoted back | Automatic |
+| WordPress before cutover | Hostinger full backup and download | Once, before the DNS change |
 | Course and sales data | Kajabi and Thinkific report exports | Monthly |
-
-## Launch readiness review (27 Nov 2026)
-
-Status key: **Completed** · **Ready for approval** · **Awaiting external access** · **Not implemented** ·
-**Not authorized for publication**.
-
-| Area | Finding | Status |
-| --- | --- | --- |
-| Hostinger hosting requirements | Static files plus Apache `.htaccess` support. Any current Hostinger web plan qualifies; the exact plan is unconfirmed | Awaiting external access |
-| Next.js build configuration | `output: "export"`, `trailingSlash: true`, unoptimized images, no server features; production mode set by the build script | Completed |
-| Static deployment compatibility | Built and served as plain files locally (`npm run preview`); prefetch files copied to the names browsers request | Completed |
-| Domain configuration | Domain currently serves WordPress from Hostinger. No DNS change is needed if files replace WordPress in the same hosting; a staging subdomain needs creating | Awaiting external access |
-| HTTPS | Hostinger's certificate must be active on the domain and staging subdomain; not verifiable without the account | Awaiting external access |
-| Backup strategy | Git checkpoint taken; release zip and pre-cutover WordPress backup steps written | Ready for approval |
-| Environment variables | Build: `NEXT_PUBLIC_SITE_MODE` (set by `scripts/build.mjs`) and optional `NEXT_PUBLIC_CONTACT_ENDPOINT`. Contact function: `CONTACT_MODE`, Brevo key and addresses (docs/BACKEND-PLAN.md), none set yet. No API keys or secrets exist in the project or git | Completed |
-| Security checks | One small function (the contact form; origin check, spam rules, rate limit, size limit, no storage); no database or login; `.htaccess` sets no folder listings and three security headers; outside links go only to Kajabi and Thinkific | Completed |
-| SEO and indexing | Staging: `noindex` on all 161 pages, `robots.txt` disallows all, `X-Robots-Tag` header (`.htaccess` on Apache, `vercel.json` on the Vercel preview). Production: indexing allowed, sitemap of 157 URLs | Completed (staging); not authorized for publication |
-| Online preview | Staging build on Vercel at gau-chi.vercel.app; open to anyone with the link | Completed (staging); access decision pending |
-| Course links | Thinkific: 105 listing links answer. Kajabi: buttons go to the store until offers are matched | Awaiting external access |
-| Forms | Two search forms, plus the contact form (B1): built, running as a Vercel Function in test mode (nothing sent or stored). Live mode needs consent wording, a privacy notice, Brevo access and approval | Built (test mode); not authorized for live use |
-| Student login | Sign-in page routes students to Kajabi or Thinkific. No GAU account, SSO or dashboard | Not implemented |
-| Legal disclosures | 8 notices built into page templates; all pending legal review | Not authorized for publication |
-| Images | 16 licensed photos (WebP, two sizes, alt text; no on-photo labels), founder portrait and 8 seals from GAU's own sites; vector logos outstanding | Not authorized for publication |
-| Final approval | 17 items block the production build; the gate was tested and refuses | Not authorized for publication |
 
 ## Launch checklist
 
 | # | Item | Owner | Status |
 | --- | --- | --- | --- |
-| 1 | Next.js platform approved | Dr. Davidson | Awaiting approval |
-| 2 | School classifications and two name conflicts settled | Dr. Davidson | Awaiting approval |
-| 3 | Institutions to feature confirmed with documents | Dr. Davidson | Awaiting approval |
-| 4 | Launch courses chosen and marked approved | Dr. Davidson | Awaiting approval |
-| 5 | Thinkific test purchase completed and refunded | Platform owner | Blocked |
-| 6 | Kajabi offer links matched to courses | Kajabi admin | Awaiting external information |
-| 7 | Disclosure wording and "university" naming reviewed | Legal reviewer | Blocked (no reviewer assigned) |
-| 8 | Founder and faculty credentials verified | Dr. Davidson | Awaiting external information |
-| 9 | Stock photographs, founder portrait and the 8 seals approved; vector logos supplied | Dr. Davidson and GAU | Awaiting approval and assets |
-| 10 | Contact details, mission and school descriptions approved | Dr. Davidson | Awaiting approval |
-| 11 | Privacy, terms, refund and accessibility policies written and approved | Legal reviewer | Blocked |
-| 12 | `npm run check:production` passes | Developer | Blocked by items 1 to 11 |
-| 13 | `npm run qa` passes on the production build | Developer | Ready (passes on staging) |
-| 14 | Preview review signed off (gau-chi.vercel.app now; a protected Hostinger address for the final check) | Dr. Davidson | Preview online; review not started |
-| 15 | WordPress backup taken, then cutover | Developer | Not started |
+| 1 | Next.js platform approved | Dr. Davidson | Done (relayed by Zaka, 6 Dec) |
+| 2 | Website name | Dr. Davidson | Done: "Global Allied Universities" |
+| 3 | Schools: flagship plus five, IUPMBS dropped; live-site names kept; classified as namesake schools | Zaka for Dr. Davidson | Done 6 Dec |
+| 4 | Courses approved (143, prices and links from the live sites on 6 Dec) | Zaka for Dr. Davidson | Done 6 Dec |
+| 5 | Kajabi offer links matched to courses | Developer | Done: 34 of 34, from the store's own cards |
+| 6 | Disclosures, About, FAQ, school profiles, policies (GAU's own wording) | Zaka for Dr. Davidson | Done 6 Dec; legal review recommended |
+| 7 | Photos, founder portrait and seals approved | Zaka for Dr. Davidson | Done 6 Dec |
+| 8 | Contact details | Zaka | Done: info@globalallieduniversities.com, +1 (310) 766-6600 |
+| 9 | `npm run check:production` passes | Developer | Done |
+| 10 | `npm run qa` passes on the production build | Developer | Done (25 pages, 3 widths, 0 accessibility issues, 0 broken links) |
+| 11 | Push to `main` | Zaka's go-ahead | Waiting |
+| 12 | Vercel plan for commercial use | Account owner | Decision needed |
+| 13 | WordPress backup, then the DNS change | Zaka (Hostinger access) | Waiting |
+| 14 | Post-launch checks (above) | Developer | After DNS |
+| 15 | Test purchase on each platform | Platform owner | Recommended |
+| 16 | Contact form live (Brevo) | Zaka | Optional, when ready |

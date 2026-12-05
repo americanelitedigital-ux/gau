@@ -8,9 +8,19 @@ import disclosuresData from "../../content/disclosures.json";
 import siteData from "../../content/site.json";
 import mediaData from "../../content/media.json";
 import institutionsData from "../../content/institutions.json";
-import { isProduction } from "./site-mode";
+import aboutData from "../../content/about.json";
+import faqData from "../../content/faq.json";
+import legalData from "../../content/legal.json";
+import { assertPublishable, isProduction } from "./site-mode";
 
 export type ReviewStatus = "pending" | "approved";
+
+/** Who approved an item for publication, when, and on what basis. */
+export interface Approval {
+  by: string;
+  on: string;
+  basis: string;
+}
 export type Platform = "kajabi" | "thinkific";
 
 export type FlagId =
@@ -30,10 +40,13 @@ export interface Course {
   platform: Platform;
   typeLabel: string;
   format: string;
-  priceUsd: number;
+  priceUsd: number; // 0 = free
+  /** The course's own description on its live listing card, word for word */
+  description?: string;
   listingUrl: string;
   altListingUrl?: string;
-  checkoutUrlToVerify?: string | null;
+  /** Kajabi: the checkout offer the store's own card for this course links to */
+  offerUrl?: string;
   featuredOnLiveSite?: boolean;
   topicKey?: string | null;
   topic?: string | null;
@@ -44,10 +57,14 @@ export interface Course {
     status: ReviewStatus;
     approvedBy: string | null;
     approvedOn: string | null;
+    basis?: string;
+    /** Review items accepted as GAU publishes them when the course was approved */
+    acceptedFlags?: FlagId[];
+    /** A real purchase test on the platform (not required to publish; see docs/DEPLOYMENT.md) */
     checkoutVerifiedOn: string | null;
   };
   source: { checkedOn: string; page: string };
-  linkCheck?: { checkedOn: string; listingStatus: number | null; note?: string };
+  linkCheck?: { checkedOn: string; listingStatus: number | null; offerStatus?: number | null; note?: string };
 }
 
 export type ArtKey = "library" | "campus" | "online" | "globe" | "lecture" | "study";
@@ -63,12 +80,26 @@ export interface School {
   listedOn: string[];
   mappingNote: string;
   nameStatus: "matches-live-sites" | "conflict";
-  nameInBrief: string | null; // a different spelling used in a GAU brief, to be confirmed
+  nameInBrief: string | null; // a different spelling used in a GAU brief
+  nameDecision?: string;
   healthTopic?: boolean;
-  profile: { overview: string | null; mission: string | null; faculty: string | null; contact: string | null };
+  /** GAU's own published wording for this school (its school page on Thinkific, or the Kajabi home page) */
+  profile: {
+    tagline: string | null;
+    overview: string | null;
+    mission: string | null;
+    whoHeading: string | null;
+    whoIntro: string | null;
+    whoFor: string[];
+    outcomes: string[];
+    note: string | null;
+    faculty: string | null;
+    source: string;
+  };
   art: ArtKey;
   classification: string | null;
   status: ReviewStatus;
+  approval?: Approval;
 }
 
 export interface MediaSlot {
@@ -136,6 +167,34 @@ const allCourses = coursesData as unknown as Course[];
 const allSchools = schoolsData as unknown as School[];
 const allDisclosures = disclosuresData as unknown as DisclosureEntry[];
 export const site = siteData;
+
+// ---------- Page text (About, FAQ, legal pages) ----------
+// Each file carries one approval for all its text; a production build stops if it is not approved.
+function approvedText<T extends { status: string }>(data: T, name: string): T {
+  if (data.status !== "approved") assertPublishable(`${name} text`, `content/${name}.json`);
+  return data;
+}
+export const about = () => approvedText(aboutData, "about");
+export const faq = () => approvedText(faqData, "faq");
+
+export type LegalPageId = keyof typeof legalData.pages;
+export interface LegalPage {
+  title: string;
+  lead: string;
+  updated: string;
+  source: string;
+  sections: { heading: string; body: string[] }[];
+}
+export function getLegalPage(id: string): LegalPage | undefined {
+  approvedText(legalData, "legal");
+  return (legalData.pages as Record<string, LegalPage>)[id];
+}
+export const legalPageIds = Object.keys(legalData.pages) as LegalPageId[];
+
+/** The address a course's enroll button goes to: its Kajabi offer, or its listing page on Thinkific. */
+export function enrollUrl(c: Course): string {
+  return c.offerUrl ?? c.listingUrl;
+}
 
 /** Courses that may appear on this build: all of them on staging, approved ones on production. */
 export function getCourses(): Course[] {

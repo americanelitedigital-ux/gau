@@ -87,13 +87,27 @@ stand-in, failures, no personal data in logs) and a browser check in `npm run qa
 
 **To go live (in order)**
 
-1. Dr. Davidson approves the form (decision 9); the legal reviewer approves the privacy notice and consent
-   wording.
-2. GAU creates a Brevo API key for the website (shared through a secure method, never by email), names the
-   receiving inbox and verifies a sender address in Brevo.
-3. The developer adds the approved wording, replacing the "Content pending" box, and the updates box if wanted.
-4. The key and addresses are entered in Vercel's environment variables, then `CONTACT_MODE=live`.
-5. Test submission to the real inbox; double opt-in tested with a team address.
+Done on 6 Dec:
+
+- The Privacy Policy (`/legal/privacy/`) now covers the form and names Brevo. The form links to it.
+- The contact page shows the email and phone.
+- On the production site the form stays hidden until `NEXT_PUBLIC_CONTACT_FORM=live` is set, so visitors never
+  see a test-mode answer. Staging always shows it.
+
+Remaining:
+
+1. GAU creates a Brevo API key for the website and verifies a sender on the domain. Enter the key only in
+   Vercel, never in email or chat.
+2. Make sure `info@globalallieduniversities.com` exists to receive messages.
+3. In Vercel → Environment Variables (Production), set:
+   - `CONTACT_MODE=live`
+   - `BREVO_API_KEY`
+   - `CONTACT_TO_EMAIL`
+   - `CONTACT_FROM_EMAIL`
+   - `NEXT_PUBLIC_CONTACT_FORM=live`
+   - Optional: the double opt-in settings
+4. Redeploy production, then send a test message to the real inbox.
+5. An optional "send me updates" box needs consent wording first, ideally reviewed by a lawyer.
 
 ## Decisions for Dr. Davidson
 

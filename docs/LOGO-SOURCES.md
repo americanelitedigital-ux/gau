@@ -15,12 +15,11 @@ its square background would show, and saved as a 192px transparent WebP in `publ
 | AACELA seal | `logos/aacela.webp` | American Academy of Executive Leadership & Administration | https://professor-daniel-s-site.thinkific.com/ (Image with alt text "Seal of American Academy of Executive Leadership and Administration") | [1500x1500 image](https://files.cdn.thinkific.com/file_uploads/1254739/images/398/079/e37/seal-aacela.jpg) | 2026-12-04 | supplied |  |
 | GUHS seal | `logos/guhs.webp` | Global University of Health Sciences | https://professor-daniel-s-site.thinkific.com/ (Image with alt text "Seal of Global University of Health Sciences") | [1500x1500 image](https://files.cdn.thinkific.com/file_uploads/1254739/images/267/1d9/9fe/seal-guhs.jpg) | 2026-12-04 | supplied | The seal says "Health Sciences"; a GAU brief says "Psychiatric Sciences". It follows whichever school name Dr. Davidson confirms. |
 | AAPSM seal | `logos/psm.webp` | American Academy of PsychoSpiritual Medicine | https://professor-daniel-s-site.thinkific.com/ (Image with alt text "Seal of American Academy of PsychoSpiritual Medicine") | [1500x1500 image](https://files.cdn.thinkific.com/file_uploads/1254739/images/c7a/02f/9e9/seal-psm.jpg) | 2026-12-04 | supplied |  |
-| IUPMBS seal | `logos/iupmbs.webp` | International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS) | https://americaneliteuniversity.mykajabi.com/ (Image with alt text "Seal of International University of PsychoSpiritual Medicine and Behavioral Sciences (IUPMBS)", served from Google Drive) | [1200x1200 image](https://drive.google.com/thumbnail?id=1FsL10fkfcE4olJ4DEi-JUh2cruLQuQVM&sz=w1200) | 2026-12-04 | supplied | Served from a Google Drive link, not from Kajabi itself. Ask GAU for the original file. |
 
 ## Still requested from GAU
 
 - Vector (SVG) versions of the GAU seal and each school seal, for sharp printing and very small sizes.
-- The original IUPMBS seal file (the Kajabi page shows it from a Google Drive link).
+- IUPMBS was dropped from the website on 6 Dec 2026; its seal entry is kept in content/retired.json.
 
 ## Approval
 

@@ -1,19 +1,31 @@
 # GAU Website Project: Progress Report
 
-Prepared for Dr. Davidson · 28 November 2026, updated 5 December 2026
+Prepared for Dr. Davidson · 28 November 2026, updated 6 December 2026
 
 ## Summary
 
-The new GAU website is built, tested and saved, and it is ready for your review. A preview is online at
-**https://gau-chi.vercel.app/**, so you can open it in any browser.
+**Update, 6 December 2026: ready to go live.**
 
-The preview is not the launch. Every page shows a "Staging preview · not for publication" bar, search engines
-are told not to list it, and it is not on the GAU domain. Anyone with the link can open it, so please share it
-only with people involved in the review. Its **Review status** page (https://gau-chi.vercel.app/review/) lists
-every item still awaiting approval.
+- You approved Next.js and the website name "Global Allied Universities". On your instruction, Zaka approved
+  the remaining items on your behalf. The approval record is in **GAU Decisions and Approvals**.
+- Every "Content pending" box is replaced with GAU's own published wording:
+  - mission, the Lion Pride Leadership Philosophy, your biography and credentials, faculty
+  - school profiles and the FAQ
+  - Terms, Privacy, Refund and Accessibility pages
+- The course list matches the live sites: 143 courses, including 4 new ones and 6 updated prices. Every link
+  was checked.
+- Kajabi courses now have real enroll buttons.
+- The public (production) build passes the site's own approval check and every quality check.
 
-The official website cannot be published until you and a legal reviewer approve 17 items. Nothing on the live
-GAU websites, the payment systems or the Hostinger hosting has been changed.
+Two steps remain:
+
+1. Publish the production build on Vercel.
+2. Point globalallieduniversities.com to it through Hostinger's DNS, after a WordPress backup.
+
+Email (Titan and Brevo) is not affected. A paid Vercel plan is needed for a commercial site; it has not been
+purchased. Nothing on the live Thinkific or Kajabi sites or the payment systems has been changed.
+
+The rest of this report describes the work up to 5 December. Sections 7 to 10 are updated.
 
 ## 1. Work completed
 
@@ -125,40 +137,31 @@ chosen for launch.
 
 | Item | Status | Depends on |
 | --- | --- | --- |
-| Thinkific payment test | Blocked | Thinkific account owner |
-| Kajabi checkout links matched to courses | Awaiting external information | Kajabi administrator's offer export |
-| Disclosure wording and "university" naming | Blocked | Legal reviewer (not yet appointed) |
-| Two school names | Awaiting Dr. Davidson's decision | Dr. Davidson |
-| Mission, school descriptions, founder biography, faculty, contact details | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Approval of the 16 stock photographs (now shown without labels) and your portrait | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Approval of the GAU seal and seven school seals | Awaiting Dr. Davidson's approval | Dr. Davidson |
-| Vector (SVG) logo files and the original IUPMBS seal file | Awaiting external information | GAU |
-| Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
-| Contact form | Built; runs in test mode (messages are checked, not sent or stored) | Your approval, the legal reviewer's approval of the privacy notice and consent wording, and Brevo access |
-| Preview access: open link or password protection | Awaiting Dr. Davidson's decision | Dr. Davidson; Vercel account holder |
+| Publish the production build and connect the domain | Ready; steps in the deployment guide | Go-ahead to push; Hostinger DNS access |
+| Vercel plan for a commercial site (Pro) | Not purchased | Account owner's decision |
+| Test purchase on Thinkific and on Kajabi | Recommended; no longer blocks publication | Platform owner |
+| Legal review of the policies, disclosures and "university" naming | Recommended; no longer blocks publication | A reviewer you appoint |
+| Contact form | Built and tested; hidden on the public site until Brevo is connected | Brevo key entered in Vercel, and the info@ mailbox |
+| Vector (SVG) logo files | Awaiting files | GAU |
 | Faster loading on phones (lighter animations) | Not implemented | Go-ahead to change how the site moves on phones |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |
 
-## 8. Approvals required
+## 8. Approvals
 
-Seventeen items block publication: 8 disclosure notices, 4 pieces of site-wide wording (brand name, operator line,
-founder titles, enrollment steps), 2 school names, the choice of launch courses, approval of the photographs
-(16 stock and your portrait), and approval of the 8 seals. The site enforces this list; the public version cannot be built while any item is open.
+Every item that blocked publication was approved on 6 December 2026. Zaka recorded the approvals for you, each
+with its date and basis. The site still enforces approvals: anything new or changed must be approved before
+the public version can be built. See **GAU Decisions and Approvals**.
 
 ## 9. Information and access needed
 
 | From | What |
 | --- | --- |
-| Dr. Davidson | Decisions in the companion document; approved text for mission, schools, biography, faculty and contact |
-| Thinkific account owner | One test purchase and refund |
-| Kajabi administrator | Export of the offer list (Sales, then Offers) |
-| Legal reviewer | Review of disclosures, naming, titles and policies |
-| GAU | Vector logo files and the original IUPMBS seal; any own photographs to replace stock ones |
-| Hostinger account holder | Confirmation of the plan; upload access for launch; optionally, a password-protected review address |
-| Vercel account holder | Confirmation of the plan, and preview protection if you choose it. Vercel's free plan is for non-commercial use, so the preview is temporary; launch is planned on the existing Hostinger plan |
+| Zaka | Go-ahead to publish; Hostinger DNS change after a WordPress backup; the info@ mailbox in Titan; Brevo key for the form |
+| Vercel account owner | The plan for commercial use |
+| Thinkific and Kajabi owners | One test purchase on each (recommended) |
+| GAU | Vector logo files; any own photographs to replace stock ones |
 
 ## 10. Decisions for Dr. Davidson
 
-Thirteen decisions are set out in **GAU Decisions and Approvals**, with options and a recommendation for each:
-platform, new look, two school names, school classifications, launch courses, logos and photography, legal
-reviewer, payment checks, contact form, preview access, timeline, institutions to feature, and website content.
+The launch decisions are made. Still open: the Vercel plan, a legal reviewer, and the plan and budget for live
+classes and a student dashboard.

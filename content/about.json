@@ -1,0 +1,73 @@
+{
+  "_note": "About page text. Taken from GAU's own published pages (Thinkific: Mission & Philosophy, About the Founder, Faculty), read 2026-12-06, with the website name. Nothing here is new wording about GAU or its founder.",
+  "sources": [
+    "https://professor-daniel-s-site.thinkific.com/pages/mission-and-philosophy",
+    "https://professor-daniel-s-site.thinkific.com/pages/about-the-founder",
+    "https://professor-daniel-s-site.thinkific.com/pages/faculty"
+  ],
+  "status": "approved",
+  "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." },
+  "mission": {
+    "headline": "Practical education for profits, not prestige.",
+    "subhead": "With planetary healing and peace as the mission.",
+    "statement": "Our mission is to educate and train the best consultants in the world.",
+    "paragraphs": [
+      "We are developing practical courses that equip students to solve real business problems, improve operations, identify revenue opportunities, reduce unnecessary costs, and use resources responsibly.",
+      "Our aim is to help students turn knowledge into valuable consulting services, improve their own financial decisions, and help businesses succeed, while contributing to a healthier planet and a more peaceful world."
+    ],
+    "closing": "Learn valuable skills. Create measurable value. Build a better world."
+  },
+  "formula": {
+    "heading": "A better planet. Stronger businesses. Opportunity for the consultants who make it happen.",
+    "items": [
+      { "title": "A better planet", "text": "Courses teach students to use resources responsibly and to reduce unnecessary costs." },
+      { "title": "Stronger businesses", "text": "Students learn to solve real business problems, improve operations, and identify revenue opportunities." },
+      { "title": "Opportunity for consultants", "text": "Students can turn knowledge into valuable consulting services and improve their own financial decisions." }
+    ]
+  },
+  "philosophy": {
+    "name": "The Lion Pride Leadership Philosophy",
+    "intro": "The Lion Pride Leadership Philosophy is the teaching framework behind our courses. It centers on accountability, ownership, disciplined execution and measurable results. The first thirty courses in each school move through the same six practical themes, so a learner in any school builds the same habits.",
+    "themes": [
+      { "title": "Lead by example", "text": "Notice the standard your own conduct already sets." },
+      { "title": "Personal and team accountability", "text": "Own your part without blame." },
+      { "title": "Ownership and decision rights", "text": "Know who decides and who follows through." },
+      { "title": "Execution and follow-through", "text": "Close open loops and finish what you start." },
+      { "title": "Cooperation", "text": "Work well across teams and organizations." },
+      { "title": "Measuring results", "text": "Choose a few honest indicators and review them without theater." }
+    ]
+  },
+  "founder": {
+    "name": "Professor Daniel Shane Sheibani Davidson, MD, MBA",
+    "tagline": "Physician executive. Founder of the Lion Pride Leadership Philosophy.",
+    "bio": [
+      "Professor Daniel Shane Sheibani Davidson, MD, MBA is an executive healthcare physician administrator who has studied and worked in healthcare since the early 1990s and has been teaching since 1996. He earned his Doctor of Medicine at Ross University School of Medicine and his Master of Business Administration (Executive Healthcare) at the Paul Merage School of Business, University of California, Irvine.",
+      "He is the founder of the Lion Pride Leadership Philosophy and the author of the practical courses at Global Allied Universities, led by its flagship, American Elite University. His premise is simple and testable: knowledge is only worth what you do with it. Every course turns a real business problem into a method you can learn in a weekend and use on Monday."
+    ],
+    "trainingIntro": "Three decades of clinical training, hospital administration and executive leadership shape how these courses are built: define the problem, measure it, fix the process, and keep what works.",
+    "credentials": [
+      "Doctor of Medicine, Ross University School of Medicine (1988 to 1993)",
+      "Master of Business Administration, Executive Healthcare, Paul Merage School of Business, University of California, Irvine (2002 to 2004)",
+      "Six years of cumulative postgraduate clinical training in surgery, research and cosmetic surgery; retired physician and surgeon",
+      "Studying healthcare since the early 1990s; more than three decades in healthcare administration",
+      "Teaching since 1996, including Entireopathic Medicine",
+      "Chief Executive Officer, American Elite Consultants, since 1996 (business consulting, healthcare business administration, business planning, startups, nonprofit organizations)",
+      "Chief Executive Officer and Executive Administrator, Hospitals Without Walls, Los Angeles (2025 to present)",
+      "Chief Executive Officer and Executive Administrator, Good Neighbor Clinics of Los Angeles (2013 to present)",
+      "Chief Executive Officer, Executive Administrator and plastic surgeon, New Me Surgical Institute, Los Angeles (2000 to 2012)"
+    ],
+    "recognition": "Recognized for community service by the California Legislature Assembly (61st Assembly District, February 24, 2024) and the City of Los Angeles (January 13, 2024).",
+    "contextNote": "Professor Davidson’s background is listed for context only. It does not make any course accredited or eligible for academic credit.",
+    "quote": "My courses and education put practical skills in your hands and earning power within reach. Through science, innovation, and technology, I teach you to help businesses thrive, build your livelihood, and change the world for the better. That is my 360-degree, win-win formula: a better planet, stronger businesses, and opportunity for the consultants who make it happen."
+  },
+  "faculty": {
+    "heading": "Founder and lead author",
+    "intro": "Every course at Global Allied Universities is written by one author: Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+    "method": "Define the problem, measure it, fix the process, and keep what works. Every course turns a real business problem into a method you can learn in a weekend and use on Monday."
+  },
+  "motto": {
+    "text": "Monday morning, we help you maximize your income as a consultant and as an expert.",
+    "note": "That line is a call to apply your expertise. It is not a promise or guarantee of income.",
+    "framework": "Education must change you on the inside, change the world on the outside, and transform your finances."
+  }
+}

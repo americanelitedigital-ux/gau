@@ -7,8 +7,8 @@ import { CourseCard, toSummary } from "@/components/course-card";
 import { DisclosurePanel, DisclosureText } from "@/components/disclosure";
 import { AlertTriangle, AwardIcon, BookIcon, ClockIcon, ExternalLink, MonitorIcon } from "@/components/icons";
 import { Monogram } from "@/components/monogram";
-import { Pending, ReviewTag } from "@/components/review";
-import { FLAGS, formatPrice, getCourse, getCourses, getSchool, otherVersions, platformLabel, site } from "@/lib/content";
+import { ReviewTag } from "@/components/review";
+import { enrollUrl, FLAGS, formatPrice, getCourse, getCourses, getSchool, otherVersions, platformLabel, site } from "@/lib/content";
 import { accentVars } from "@/lib/school-style";
 import { isStaging } from "@/lib/site-mode";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   if (!course) return {};
   return {
     title: course.title,
-    description: `${course.format}. ${formatPrice(course.priceUsd)}, enrollment on ${platformLabel(course.platform)}.`,
+    description: course.description ?? `${course.format}. ${formatPrice(course.priceUsd)}, enrollment on ${platformLabel(course.platform)}.`,
   };
 }
 
@@ -45,8 +45,9 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   const notices = isKajabi ? ["skills-only", "no-credit"] : ["certificate", "results", "no-credit"];
   if (school?.healthTopic) notices.push("health");
 
-  // Until a Kajabi checkout link is matched to its course, the button goes to the store, never to a guessed offer.
-  const enrollLabel = isKajabi ? "View on the store" : "Enroll on Thinkific";
+  // Kajabi: the checkout offer that the store's own card for this course links to (never a guessed offer).
+  // Thinkific: the course's page there, which has its Enroll button.
+  const enrollLabel = `Enroll${course.priceUsd === 0 ? " free" : ""} on ${platformLabel(course.platform)}`;
 
   // Only facts read on the live listing are shown
   // (`chip` is the wording used in the hero, where there is no label beside the value)
@@ -107,7 +108,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               <p className="text-sm text-ink-muted">Price</p>
               <p className="mt-1 font-display text-6xl leading-none text-ink">{formatPrice(course.priceUsd)}</p>
               <a
-                href={course.listingUrl}
+                href={enrollUrl(course)}
                 rel="noopener"
                 className="mt-7 flex min-h-13 w-full items-center justify-center gap-2 btn-shine rounded-lg bg-brand-ink px-5 text-center font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(168_95_12/0.8)] transition hover:bg-brand-press"
               >
@@ -116,19 +117,16 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 <span className="sr-only">(opens the {platformLabel(course.platform)} website)</span>
               </a>
               <p className="mt-4 text-center text-sm text-ink-muted">
-                Payment happens on {isKajabi ? site.platforms.kajabi.label : site.platforms.thinkific.label}, with its own
-                account.
+                {course.priceUsd === 0 ? "Enrollment" : "Payment"} happens on{" "}
+                {isKajabi ? site.platforms.kajabi.label : site.platforms.thinkific.label}, with its own account.
               </p>
               <div className="mt-6 border-t border-line pt-5">
                 <h2 className="font-sans text-sm font-semibold text-ink">Exchanges and refunds</h2>
-                {isKajabi ? (
-                  // The exchange wording was read on Thinkific pages; Kajabi's own terms have not been checked yet
-                  <div className="mt-3">
-                    <Pending what="refund and exchange terms for Kajabi courses" reviewRef="S7 issue 5; R-04" />
-                  </div>
-                ) : (
-                  <DisclosureText id="exchange" className="mt-1.5 text-sm text-ink-muted" />
-                )}
+                {/* GAU's Terms of Use cover all its course websites, Kajabi included */}
+                <DisclosureText id="exchange" className="mt-1.5 text-sm text-ink-muted" />
+                <Link href="/legal/refunds/" className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-ink underline underline-offset-2">
+                  Refund policy
+                </Link>
               </div>
             </div>
           </div>
@@ -137,13 +135,18 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         {/* Main column */}
         <div className="min-w-0 pt-4 lg:order-1 lg:pt-14">
           <h2 className="text-4xl text-ink">About this course</h2>
+          {course.description ? <p className="mt-4 text-xl leading-relaxed text-ink">{course.description}</p> : null}
           <p className="mt-4 text-lg text-ink-muted">
-            Lessons and outcomes are listed on the course’s page on {platformLabel(course.platform)}.
-            <span className="review-only"> Descriptions will be added here once each course’s details are recorded (R-07).</span>
+            {isKajabi ? "More courses from the flagship are in the " : "The full lesson list is on the course’s page on "}
+            <a href={course.listingUrl} rel="noopener" className="font-medium text-ink underline underline-offset-2">
+              {isKajabi ? "American Elite University store" : "Thinkific"}
+            </a>
+            .
           </p>
 
           <dl className="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
-            {[...facts, { icon: null, label: "School", value: school?.name ?? "Not yet assigned", chip: "" }].map((f) => (
+            {/* Courses GAU lists without a school get no School tile (no school is guessed for them) */}
+            {[...facts, ...(school ? [{ icon: null, label: "School", value: school.name, chip: "" }] : [])].map((f) => (
               <div key={f.label} className="rounded-2xl border border-line bg-white p-5">
                 <dt className="flex items-center gap-2 text-sm text-ink-muted">
                   {f.icon ? <span className="text-[var(--accent)] [&_svg]:size-4">{f.icon}</span> : null}
@@ -191,22 +194,39 @@ function ReviewPanel({ courseSlug }: { courseSlug: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <AlertTriangle className="size-5 text-review-line" />
         <h2 id="review-heading" className="font-sans text-base font-semibold tracking-normal text-ink">
-          Before this course can be published
+          Review record
         </h2>
         <ReviewTag label={course.review.status === "approved" ? "Approved" : "Not approved"} />
       </div>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink">
+        {course.review.status === "approved" ? (
+          <li>
+            Approved by {course.review.approvedBy} on {course.review.approvedOn}. {course.review.basis}
+          </li>
+        ) : null}
         <li>
-          Checkout tested: {course.review.checkoutVerifiedOn ? `yes, on ${course.review.checkoutVerifiedOn}` : "not yet (R-04)"}
+          Purchase tested on the platform:{" "}
+          {course.review.checkoutVerifiedOn ? `yes, on ${course.review.checkoutVerifiedOn}` : "not yet (R-04, recommended)"}
         </li>
+        {course.linkCheck ? (
+          <li>
+            Links checked on {course.linkCheck.checkedOn}: listing {course.linkCheck.listingStatus ?? "no answer"}
+            {course.offerUrl ? `, enroll offer ${course.linkCheck.offerStatus ?? "no answer"}` : ""}
+          </li>
+        ) : null}
         {course.flags.map((f) => (
           <li key={f}>
-            {FLAGS[f].label} ({FLAGS[f].ref})
+            Open: {FLAGS[f].label} ({FLAGS[f].ref})
           </li>
         ))}
-        {course.checkoutUrlToVerify ? (
+        {(course.review.acceptedFlags ?? []).map((f) => (
+          <li key={f}>
+            Accepted as published: {FLAGS[f].label} ({FLAGS[f].ref})
+          </li>
+        ))}
+        {course.offerUrl ? (
           <li>
-            Possible checkout link to confirm: <span className="break-all">{course.checkoutUrlToVerify}</span>
+            Enroll link (from the store card for this title): <span className="break-all">{course.offerUrl}</span>
           </li>
         ) : null}
         {course.altListingUrl ? (
