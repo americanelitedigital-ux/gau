@@ -29,6 +29,8 @@ Notes:
   (`"framework": null`), build command `npm run build`, output folder `out`, plus the trailing-slash redirect
   and long-term caching of `/_next/static/` that the Next.js preset used to provide. Vercel serves `out/` as
   plain files and runs `api/contact.mjs` as a function. These settings override the Vercel dashboard.
+  Deployed 6 Dec (commit 86a8fc1) and checked: pages, redirects, 404, headers, caching and the form all
+  behave as before or as intended (docs/TESTING.md).
 - The contact form function stays in test mode unless its environment variables are set (see
   docs/BACKEND-PLAN.md, B1). None are set.
 - `vercel.json` always sends `X-Robots-Tag: noindex`. If the approved site is ever launched on Vercel instead

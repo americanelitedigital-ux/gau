@@ -36,8 +36,12 @@ npx eslint src scripts
 - Extra axe scans of the form showing errors and after sending, desktop and phone: **0 issues**. After
   sending, focus moves to the confirmation so screen readers announce it. A failed connection shows a clear
   error.
-- Not yet tested: the function on Vercel itself (after the next deployment), and live sending (needs Brevo
-  access and approvals).
+- **On the live preview after deployment (6 Dec, commit 86a8fc1, Vercel "Other" preset): 26 of 26 checks
+  pass.** Key pages, robots.txt, icons and seals answer 200; `/about` redirects to `/about/`; unknown
+  addresses get the 404 page; no-index and security headers present; pages revalidate while `/_next/static/`
+  files are cached for a year; prefetch files served. Contact function: GET 405; POST without Origin or from
+  another site 403; empty fields 400 with 4 field messages; the real form in Edge is accepted in test mode.
+- Not yet tested: live sending (needs Brevo access and approvals).
 
 ## Latest results (5 Dec 2026, with the GAU seal as browser icon)
 
