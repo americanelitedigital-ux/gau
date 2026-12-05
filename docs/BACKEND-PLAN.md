@@ -1,6 +1,7 @@
 # Backend plan
 
-4 Dec 2026 · Status: **planned, nothing built**. Effort figures are estimates.
+4 Dec 2026, updated 5 Dec 2026 · Status: **B1 built and running in test mode; B2 to B6 planned**. Effort figures
+are estimates.
 
 ## Where things stand
 
@@ -8,54 +9,94 @@ The GAU website is a static site: plain files with no server, database or login.
 backend today. They handle checkout, payments, student accounts, course delivery and certificates. The site can
 launch like this; the backend pieces below add features, they do not block launch.
 
-Because the site is a static export, backend code cannot live inside Next.js. It has to run beside it. The
-existing Hostinger hosting already runs PHP (it serves the current WordPress page), so small backend pieces can
-run there with no new subscription.
+Because the site is a static export, backend code cannot live inside Next.js. It has to run beside it.
+**Decision, 5 Dec 2026:** backend pieces run as **Vercel Functions** in the same project as the online preview
+(`api/` folder), rather than PHP on Hostinger as first planned. The developer chose this because the preview
+already runs on Vercel and cannot run PHP, and because the same JavaScript can be tested here. The logic is plain
+web-standard code (`server/`), so it can move to another Node host if the launch host changes. Vercel's free
+plan is for non-commercial use; the plan for launch is still to be confirmed.
 
 ## Phases
 
 | # | Piece | What it does | How | Needs | Effort (estimate) | Cost |
 |---|---|---|---|---|---|---|
-| B1 | Contact and enquiry form | Visitors send a question; GAU receives it by email; with consent, the person is added to a Brevo list | Form on `/contact/` posting to a small PHP endpoint on the same Hostinger account, which calls the Brevo API | Brevo API key, the inbox that receives enquiries, approved consent wording, a privacy policy | 1–2 days | None (Brevo free tier, existing hosting) |
+| B1 | Contact and enquiry form | Visitors send a question; GAU receives it by email; with consent, the person is added to a Brevo list | Form on `/contact/` posting to a Vercel Function (`api/contact.mjs`), which calls the Brevo API | Brevo API key, the inbox that receives enquiries, approved consent wording, a privacy policy | **Built 5 Dec, test mode** | None (Brevo free tier; Vercel plan to confirm) |
 | B2 | Course sync | Pulls current titles, prices and links from Thinkific and Kajabi, and flags any change for review instead of publishing it | A script run on demand or on a schedule that updates `content/courses.json` and lists the differences | Thinkific API key; Kajabi Public API (Pro plan or $25/month add-on) | 2–3 days | Possibly the Kajabi add-on |
 | B3 | Content editing for staff | Staff edit text, courses and approvals in a web form instead of code files | A git-based editor (for example Decap CMS) on a private repository | Private Git hosting (for example GitHub, free) and a decision on who can edit | 1–2 days | None |
 | B4 | One GAU login and student dashboard | One account for both platforms; one page showing a student's courses and progress | Identity service with single sign-on into Thinkific (and Kajabi if supported), plus a small server and database for the dashboard | Thinkific Plus plan, Kajabi SSO confirmation, server hosting, a privacy and data-protection review | 2–4 weeks | Plan upgrade and hosting; needs budget approval |
 | B5 | Live classes | Scheduled online classes inside courses | Thinkific Live Lessons (Zoom), or Zoom links on Kajabi | A Zoom account, confirmed instructors, a recording-consent policy | 2–3 days to set up | Zoom plan if needed |
 | B6 | AI student assistant | Answers visitors' questions from approved site content only, says it is AI, hands off to a person | Hosted AI API behind a small endpoint, limited to approved content | Budget approval, approved answer sources, a usage policy | 1–2 weeks | AI usage fees |
 
-## B1 in detail: the contact form (recommended first)
+## B1 in detail: the contact form (built, test mode)
 
-**Why first:** it is the only piece with no cost, it uses services GAU already has (Hostinger and Brevo), and
-the Contact page currently shows "Content pending".
+**Why first:** it is the only piece with no cost, it uses a service GAU already has (Brevo), and the Contact page
+showed "Content pending".
+
+**Status (5 Dec 2026):** built and tested; runs in **test mode**. Every check runs, then the message is dropped:
+nothing is sent, stored or logged, and the form tells the visitor so. The "send me updates" box is not shown yet,
+because its consent wording is not written. The page keeps a "Content pending" box for the privacy notice and
+consent wording, which also stops a production build until they are approved.
+
+**Files**
+
+| File | Role |
+| --- | --- |
+| `src/components/contact-form.tsx` | The form on `/contact/`: labels, instant field checks, error messages, test-mode notice |
+| `shared/contact-rules.mjs` | Field rules and topics, used by both the browser and the server |
+| `server/contact.mjs` | The server logic: standard web Request in, Response out |
+| `api/contact.mjs` | Vercel Function entry (`/api/contact/`) |
+| `scripts/preview.mjs` | Runs the same function in the local preview |
+| `server/contact.test.mjs` | 23 automated tests (`npm test`); Brevo is replaced by a stand-in |
 
 **How it works**
 
-1. The visitor fills in name, email, topic and message, and ticks an optional box to receive updates.
-2. The browser checks the fields, then sends them to `/api/contact.php` on the same domain.
-3. The PHP endpoint checks everything again. It blocks spam with a hidden honeypot field, a minimum fill time
-   and a per-address rate limit, plus Cloudflare Turnstile if spam appears (free).
-4. It emails the enquiry to GAU's inbox through Brevo's transactional email API.
-5. Only if the box was ticked, it adds the person to a Brevo list with double opt-in, so they confirm by email.
-6. The visitor sees a confirmation, or a clear error with the GAU email address as a fallback.
+1. The visitor fills in name, email, topic and message (and, once approved, ticks an optional updates box).
+2. The browser checks the fields with the shared rules, then posts JSON to `/api/contact/` on the same site.
+3. The function checks everything again and blocks spam: requests must come from the site itself (or a site
+   listed in `CONTACT_ALLOWED_ORIGINS`), a hidden honeypot field, a 3-second minimum fill time, a size limit,
+   and 5 valid messages per connection per 10 minutes. Add Cloudflare Turnstile (free) if spam appears.
+4. Live mode emails the enquiry to GAU's inbox through Brevo's transactional email API, with the visitor as
+   reply-to.
+5. Only if the box was ticked and a list is configured, it starts Brevo's double opt-in: the person joins the
+   list only after confirming by email.
+6. The visitor sees a confirmation, or a clear error. A fallback email address will be added once GAU's contact
+   details are confirmed.
+
+**Settings** (Vercel → Project → Settings → Environment Variables; never in code, git or email):
+
+| Name | What | Needed for |
+| --- | --- | --- |
+| `CONTACT_MODE` | `live` to send; anything else, or unset, is test mode | Live mode |
+| `BREVO_API_KEY` | A Brevo API key created for the website | Live mode |
+| `CONTACT_TO_EMAIL` | GAU inbox that receives enquiries | Live mode |
+| `CONTACT_FROM_EMAIL` | Sender address verified in Brevo | Live mode |
+| `BREVO_LIST_ID`, `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | Updates list, double opt-in template, page after confirming | Updates box |
+| `CONTACT_ALLOWED_ORIGINS` | Other sites allowed to post, comma-separated | Only if site and function are hosted apart |
+
+Live mode switches on only when `CONTACT_MODE=live` and the first four are all set.
 
 **Security and privacy**
 
-- The Brevo API key lives in a config file outside the public web folder, never in the website code or git.
-- Nothing is stored on the server except a short rate-limit log, deleted after 24 hours.
-- The consent wording and privacy policy must be approved before the form goes live (legal review).
+- The Brevo key lives only in Vercel's environment variables, never in the website code or git.
+- Nothing is stored. The rate limit keeps a hashed fingerprint of the sender's IP address in memory for 10
+  minutes. Logs record only error status codes, never names, addresses or messages.
+- The consent wording and privacy policy must be approved before live mode (legal review).
 
-**Testing:** automated checks for validation, spam rules and error messages; test submissions on a staging
-address, confirming the email arrives and the double opt-in works. No real visitor data is used.
+**Testing done:** 23 automated tests (rules, spam protection, rate limit, test mode, live mode with a Brevo
+stand-in, failures, no personal data in logs) and a browser check in `npm run qa` that submits the real form.
 
-**Before work starts, GAU needs to provide**
+**To go live (in order)**
 
-1. Access to the Brevo account (or an API key created for this purpose).
-2. The email address that should receive enquiries.
-3. The consent wording and privacy policy, approved by the legal reviewer.
-4. Agreement to add one PHP file to the Hostinger hosting at launch.
+1. Dr. Davidson approves the form (decision 9); the legal reviewer approves the privacy notice and consent
+   wording.
+2. GAU creates a Brevo API key for the website (shared through a secure method, never by email), names the
+   receiving inbox and verifies a sender address in Brevo.
+3. The developer adds the approved wording, replacing the "Content pending" box, and the updates box if wanted.
+4. The key and addresses are entered in Vercel's environment variables, then `CONTACT_MODE=live`.
+5. Test submission to the real inbox; double opt-in tested with a team address.
 
 ## Decisions for Dr. Davidson
 
-- Approve B1 (no cost) once the consent wording is approved.
+- Approve B1 (built; no cost on Brevo's free tier) for live use once the consent wording is approved.
 - Decide whether to pay for the Kajabi API add-on (B2) and the Thinkific Plus plan (B4).
 - Set priorities among B3 to B6.

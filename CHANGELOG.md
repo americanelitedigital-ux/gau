@@ -1,5 +1,21 @@
 # Changelog
 
+## 5 Dec 2026: contact form (backend phase B1), test mode
+
+- New contact form on `/contact/` (`src/components/contact-form.tsx`): name, email, topic, message; instant
+  field checks with clear messages; test-mode notice on staging. The "send me updates" box waits for approved
+  consent wording; a "Content pending" box for the privacy notice keeps production blocked.
+- Server side as a Vercel Function (`api/contact.mjs` → `server/contact.mjs`), chosen over PHP on Hostinger
+  because the preview runs on Vercel. Test mode by default: every check runs, nothing is sent, stored or
+  logged. Live mode (Brevo email, optional double opt-in) only with `CONTACT_MODE=live` and the Brevo settings.
+- Spam and abuse protection: same-site origin check, honeypot, 3-second minimum, size limit, 5 valid messages
+  per connection per 10 minutes.
+- Shared field rules (`shared/contact-rules.mjs`) for browser and server. 23 tests (`npm test`); new QA check
+  submits the real form. The local preview (`npm run preview`) runs the function too, in test mode.
+- `vercel.json` now sets the Vercel build ("Other" preset, `npm run build`, output `out`) so functions in
+  `api/` run, and keeps the trailing-slash redirect and long-term caching of `/_next/static/`.
+- BACKEND-PLAN, DEPLOYMENT, TESTING, README, progress report and Decisions document updated.
+
 ## 5 Dec 2026: preview headers, browser icon, page speed
 
 - `vercel.json`: the online preview now gets the same headers as Hostinger's `.htaccess` (`X-Robots-Tag:

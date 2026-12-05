@@ -21,7 +21,7 @@ item, its status and who must act.
 | 6 | Logos and photography | Approve the GAU seal and the seven school seals now on staging (taken from GAU's own Thinkific and Kajabi sites); approve the 16 licensed stock photographs, which are now shown without any "Illustrative photo" label (a change from your brief); approve your portrait taken from GAU's Thinkific site; replace any stock photo with GAU's own; and supply vector logo files | Approve the stock photos for launch, labelled "Illustrative photo"; replace them with GAU's own over time |
 | 7 | Legal reviewer | Appoint a reviewer for disclosures, naming, titles and policies | Appoint before launch; no paid service is engaged without your approval |
 | 8 | Payment checks | Authorize a test purchase and refund on Thinkific, and a Kajabi offer export | Authorize both; they are the last technical checks before launch |
-| 9 | Contact form | Approve an enquiry form that sends messages to GAU's existing Brevo account, or keep contact by email only | Approve. It costs nothing extra and goes live only after the legal reviewer approves the consent wording |
+| 9 | Contact form | Approve the enquiry form (built; runs in test mode) to send messages through GAU's existing Brevo account, or keep contact by email only | Approve. It costs nothing on Brevo's free tier and sends nothing until the legal reviewer approves the privacy notice and consent wording |
 | 10 | Preview access | Keep the preview open to anyone with the link, or protect it. A password on Vercel needs a paid option; a password-protected address on Hostinger needs no new purchase | Share the link only with reviewers for now, and move the review copy to a password-protected Hostinger address once access is available |
 | 11 | Timeline | Set dates for approvals, your review and launch | Set dates once decisions 1 to 10 are made |
 | 12 | Institutions to feature | List an outside institution only with a signed agreement | List none until an agreement exists |
@@ -70,7 +70,7 @@ schools match everywhere.
 | Health-topic courses | Awaiting review | Clinical reviewer (not yet appointed) |
 | Refund and exchange terms for Kajabi courses | Awaiting verification | Kajabi administrator |
 | Privacy, terms, refund and accessibility policies | Awaiting content | Legal reviewer |
-| Contact form using GAU's Brevo account | Awaiting approval | Dr. Davidson, then the legal reviewer for the consent wording |
+| Contact form using GAU's Brevo account (built; runs in test mode) | Awaiting approval and Brevo access | Dr. Davidson, the legal reviewer for the privacy notice and consent wording, and GAU for Brevo access |
 | Live classes, single sign-in and student dashboard | Awaiting decision (plan and budget) | Dr. Davidson |
 | Online preview at gau-chi.vercel.app (staging copy, hidden from search engines, open to anyone with the link) | Awaiting your review and a decision on access | Dr. Davidson |
 | Vercel plan and preview protection | Awaiting confirmation | Vercel account holder |

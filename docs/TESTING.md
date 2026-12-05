@@ -24,6 +24,21 @@ npx eslint src scripts
    review-marks switch, enroll links (Thinkific to the listing, Kajabi to the store), `noindex` on
    staging, mobile menu.
 
+## Contact form, backend phase B1 (5 Dec 2026)
+
+- `npm test`: **23 of 23 pass**. Field rules; test mode sends nothing; origin check and CORS; content type,
+  size and JSON checks; honeypot; minimum fill time; rate limit (failed attempts not counted); live mode with
+  a Brevo stand-in (email payload, reply-to, double opt-in only when asked and configured); Brevo refusing or
+  unreachable; no names, addresses or messages in logs.
+- `npm run qa`: new feature check submits the real form in Edge: 4 field errors for an empty form, focus on
+  the first, then accepted in test mode. **12 of 12** feature checks pass; `/contact/` has 0 accessibility
+  issues at all three widths.
+- Extra axe scans of the form showing errors and after sending, desktop and phone: **0 issues**. After
+  sending, focus moves to the confirmation so screen readers announce it. A failed connection shows a clear
+  error.
+- Not yet tested: the function on Vercel itself (after the next deployment), and live sending (needs Brevo
+  access and approvals).
+
 ## Latest results (5 Dec 2026, with the GAU seal as browser icon)
 
 - `npm run qa`: 161 HTML pages, 9,617 internal links (now including the two new icon links), **0 broken**;

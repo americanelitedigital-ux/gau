@@ -265,6 +265,25 @@ await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
   }
   return `${icons.length} icons`;
 });
+await check("Contact form checks the fields, then answers in test mode", async () => {
+  await desk.goto(BASE + "/contact/", { waitUntil: "networkidle" });
+  const send = desk.getByRole("button", { name: "Send message" });
+  await send.click();
+  const errors = await desk.locator("form [id$='-error']").count();
+  if (errors !== 4) throw new Error(`${errors} field errors shown for an empty form, expected 4`);
+  const focused = await desk.evaluate(() => document.activeElement?.getAttribute("name"));
+  if (focused !== "name") throw new Error(`focus on ${focused}, expected the first invalid field`);
+  await desk.getByLabel(/^Your name/).fill("QA check");
+  await desk.getByLabel(/^Email address/).fill("qa@example.com");
+  await desk.getByLabel(/^Topic/).selectOption("courses");
+  await desk.getByLabel(/^Message/).fill("Automated quality check of the contact form.");
+  await desk.waitForTimeout(3200); // the server refuses forms sent within 3 seconds of opening
+  const [res] = await Promise.all([desk.waitForResponse((r) => r.url().includes("/api/contact")), send.click()]);
+  const body = await res.json();
+  if (res.status() !== 200 || body.mode !== "test") throw new Error(`server answered ${res.status()} ${JSON.stringify(body)}`);
+  await desk.getByText(/passed every check/).waitFor({ timeout: 3000 });
+  return "4 field errors for an empty form, then accepted in test mode (nothing sent)";
+});
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await check("Mobile menu opens and closes", async () => {
   await phone.goto(BASE + "/", { waitUntil: "networkidle" });

@@ -38,7 +38,21 @@ npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsof
 npm run photos       # download, crop and optimise the photos listed in content/media.json
 npm run logos        # download and prepare GAU's seals listed in content/logos.json, and the browser icons
 npm run speed        # Lighthouse page speed of the online preview (or: npm run speed -- <address>)
+npm test             # automated tests for the contact form server (no network, Brevo replaced by a stand-in)
 ```
+
+## Backend (contact form)
+
+The site's pages are plain files. The one backend piece so far, the contact form (phase B1), runs beside them:
+
+| Folder | Holds |
+| --- | --- |
+| `api/` | Vercel Functions; Vercel runs each file here (`api/contact.mjs` answers `/api/contact/`) |
+| `server/` | The function logic, as standard web Request/Response code, and its tests |
+| `shared/` | Rules used by both the browser and the server (contact form fields) |
+
+It runs in **test mode** until its settings are added in Vercel: messages are checked, then dropped, and the
+form says so. `npm run preview` runs it locally, also in test mode. See docs/BACKEND-PLAN.md.
 
 ## How content is approved
 
@@ -75,7 +89,7 @@ named reviewer, change `status` to `approved` (adding who and when), clear resol
 - [docs/AUDIT.md](docs/AUDIT.md): latest project audit
 - [docs/REVIEW-PACKAGE.md](docs/REVIEW-PACKAGE.md): earlier review package (superseded)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system design, course integration, student and live learning plans, AI
-- [docs/BACKEND-PLAN.md](docs/BACKEND-PLAN.md): backend phases B1 to B6, starting with the contact form
+- [docs/BACKEND-PLAN.md](docs/BACKEND-PLAN.md): backend phases B1 to B6; B1 (contact form) built, in test mode
 - [docs/DESIGN.md](docs/DESIGN.md): four-reference analysis and design system
 - [docs/ASSETS.md](docs/ASSETS.md): visual asset inventory and photo rules
 - [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md): every photo's source, photographer, licence and location

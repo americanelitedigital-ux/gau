@@ -1,10 +1,13 @@
 // Serves the built /out folder on this computer only (http://localhost:4173), so the build can be checked
 // exactly as plain hosting would serve it. Nothing is uploaded anywhere.
+// /api/contact/ runs the contact form function (server/contact.mjs) as Vercel would. It stays in test mode
+// unless CONTACT_MODE and the Brevo settings are set in this shell, so nothing is sent from here by default.
 
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { contactRoute } from "../server/contact.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "out");
 const port = Number(process.env.PORT) || 4173;
@@ -18,8 +21,26 @@ const types = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".woff2": "font/woff2",
 };
+
+/** Hands a Node request to the contact function as a standard web Request, and writes its Response back. */
+async function serveContact(req, res) {
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const headers = new Headers();
+  for (const [k, v] of Object.entries(req.headers)) {
+    if (["connection", "keep-alive", "transfer-encoding", "host"].includes(k) || v === undefined) continue;
+    headers.set(k, Array.isArray(v) ? v.join(", ") : v);
+  }
+  headers.set("x-forwarded-host", req.headers.host ?? "");
+  headers.set("x-forwarded-for", req.socket.remoteAddress ?? "");
+  const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
+  const response = await contactRoute(new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers, body }), process.env);
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(Buffer.from(await response.arrayBuffer()));
+}
 
 if (!existsSync(root)) {
   console.error('No "out" folder yet. Run "npm run build" first.');
@@ -28,6 +49,13 @@ if (!existsSync(root)) {
 
 createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (urlPath === "/api/contact" || urlPath === "/api/contact/") {
+    serveContact(req, res).catch((e) => {
+      console.error(`contact function error: ${e instanceof Error ? e.message : e}`);
+      if (!res.headersSent) res.writeHead(500).end();
+    });
+    return;
+  }
   let file = path.join(root, urlPath);
   if (!file.startsWith(root)) {
     res.writeHead(403).end();

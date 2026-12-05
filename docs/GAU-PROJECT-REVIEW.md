@@ -134,7 +134,7 @@ chosen for launch.
 | Approval of the GAU seal and seven school seals | Awaiting Dr. Davidson's approval | Dr. Davidson |
 | Vector (SVG) logo files and the original IUPMBS seal file | Awaiting external information | GAU |
 | Privacy, terms, refund and accessibility policies | Blocked | Legal reviewer |
-| Contact form | Not implemented | Consent wording and Brevo set-up approval |
+| Contact form | Built; runs in test mode (messages are checked, not sent or stored) | Your approval, the legal reviewer's approval of the privacy notice and consent wording, and Brevo access |
 | Preview access: open link or password protection | Awaiting Dr. Davidson's decision | Dr. Davidson; Vercel account holder |
 | Faster loading on phones (lighter animations) | Not implemented | Go-ahead to change how the site moves on phones |
 | Live classes, single sign-in, student dashboard | Not implemented (planned) | Plan and budget approval |

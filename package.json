@@ -12,6 +12,7 @@
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
     "speed": "node scripts/speed.mjs",
+    "test": "node --test \"server/*.test.mjs\"",
     "reports": "node scripts/make-reports.mjs",
     "photos": "node scripts/photos.mjs",
     "logos": "node scripts/logos.mjs"
