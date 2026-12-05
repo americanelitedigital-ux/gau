@@ -117,7 +117,9 @@ export interface MediaSlot {
     provider: string;
     id: number | string;
     title: string;
-    pageUrl: string;
+    pageUrl: string | null;
+    /** A photo GAU supplied directly: the original, kept in assets/originals/ */
+    localFile?: string;
     photographer: string;
     photographerUrl: string | null;
     location: string;

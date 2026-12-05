@@ -173,26 +173,27 @@
       "art": null,
       "required": true,
       "file": "founder/founder-portrait.webp",
-      "alt": "Portrait of Daniel Davidson",
+      "alt": "Portrait of Professor Daniel Shane Sheibani Davidson, MD, MBA",
       "status": "approved",
       "source": {
         "provider": "GAU",
-        "id": "thinkific-founder-portrait",
-        "title": "Founder portrait (as shown on GAU's Thinkific home page)",
-        "url": "https://import.cdn.thinkific.com/1254739/custom_site_themes/id/SJUbRNU8TMmfHJcpLYcS_founder-portrait-navy-4x5-headshot.jpg",
-        "pageUrl": "https://professor-daniel-s-site.thinkific.com/",
+        "id": "founder-portrait-2026-12-06",
+        "title": "Founder portrait, supplied by Zaka for Dr. Davidson (6 Dec 2026)",
+        "localFile": "assets/originals/founder-portrait-2026-12-06.jpg",
+        "pageUrl": null,
         "photographer": "Not stated",
         "photographerUrl": null,
         "location": "Not applicable",
-        "license": "GAU's own image, published on GAU's Thinkific site; permission to use it on this site to be confirmed by Dr. Davidson",
+        "license": "GAU's own photograph, supplied for this website by Zaka for Dr. Davidson",
         "licenseUrl": null,
-        "retrievedOn": "2026-12-04",
-        "crop": "4/5"
+        "retrievedOn": "2026-12-06",
+        "crop": "4/5",
+        "replaces": "The portrait from GAU's Thinkific home page (https://import.cdn.thinkific.com/1254739/custom_site_themes/id/SJUbRNU8TMmfHJcpLYcS_founder-portrait-navy-4x5-headshot.jpg), used until 6 Dec 2026"
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
         "on": "2026-12-06",
-        "basis": "GAU's own image from its live site. Approved on Zaka's instruction for Dr. Davidson."
+        "basis": "Supplied by Zaka for Dr. Davidson to replace the earlier portrait on the About page."
       }
     },
     {

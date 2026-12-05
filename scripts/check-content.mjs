@@ -84,8 +84,11 @@ export function checkContent({ production = false, today = new Date() } = {}) {
   const supplied = [];
   for (const m of media.slots) {
     const inUse = m.status === "supplied" || m.status === "approved";
-    if (inUse && (!m.file || !m.alt || !m.source?.license || !m.source?.pageUrl))
-      errors.push(`Image ${m.id} is in use but is missing its file, alt text, licence or source page`);
+    // The source is a web page, or for a photo GAU supplied directly, the original kept in assets/originals/
+    if (inUse && (!m.file || !m.alt || !m.source?.license || !(m.source?.pageUrl || m.source?.localFile)))
+      errors.push(`Image ${m.id} is in use but is missing its file, alt text, licence or source`);
+    if (inUse && m.source?.localFile && !existsSync(path.join(root, m.source.localFile)))
+      errors.push(`Image ${m.id}: supplied original ${m.source.localFile} not found`);
     if (inUse && m.file && !existsSync(path.join(root, "public", "images", m.file)))
       errors.push(`Image ${m.id}: file public/images/${m.file} not found (run npm run photos)`);
     if (m.status === "supplied") supplied.push(m.id);

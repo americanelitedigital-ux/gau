@@ -1,8 +1,10 @@
 // Downloads the licensed photos listed in content/media.json, crops and optimises them to WebP,
 // and writes the image source register (docs/IMAGE-SOURCES.md).
-//   npm run photos
+//   npm run photos                      all slots
+//   npm run photos -- founder-portrait  only the named slot(s)
 // Output per photo: public/images/<file> (1600px wide) and public/images/<file>-900.webp (900px wide).
 // Downloads are cached in .photo-cache/ (not committed). Only free-licence sources listed in media.json are fetched.
+// A photo GAU supplies directly is kept in assets/originals/ and named in media.json as source.localFile.
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -21,15 +23,18 @@ const SOURCES = {
   GAU: (src) => (/^https:\/\/import\.cdn\.thinkific\.com\//.test(src.url ?? "") ? src.url : undefined),
 };
 
+const only = process.argv.slice(2);
 const rows = [];
 let total = 0;
 for (const slot of media.slots) {
   const src = slot.source;
   if (!slot.file || !src) continue;
-  const url = SOURCES[src.provider]?.(src);
-  if (!url) throw new Error(`No downloader for provider "${src.provider}" (slot ${slot.id})`);
+  if (only.length && !only.includes(slot.id)) continue;
+  const url = src.localFile ? null : SOURCES[src.provider]?.(src);
+  if (!src.localFile && !url) throw new Error(`No downloader for provider "${src.provider}" (slot ${slot.id})`);
 
-  const raw = path.join(cache, `${src.provider.toLowerCase()}-${src.id}.jpg`);
+  const raw = src.localFile ? path.join(root, src.localFile) : path.join(cache, `${src.provider.toLowerCase()}-${src.id}.jpg`);
+  if (src.localFile && !existsSync(raw)) throw new Error(`Supplied original not found for ${slot.id}: ${src.localFile}`);
   if (!existsSync(raw)) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Download failed (${res.status}) for ${slot.id}: ${url}`);
@@ -59,6 +64,8 @@ for (const slot of media.slots) {
   rows.push(slot);
 }
 console.log(`\n${rows.length} photos, ${Math.round(total / 1024)} KB in total (both sizes)`);
+// The register below lists every slot, including those not processed this run
+const listed = media.slots.filter((s) => s.file && s.source);
 
 // ---------- docs/IMAGE-SOURCES.md ----------
 const esc = (s) => String(s ?? "").replace(/\|/g, "\\|");
@@ -80,7 +87,7 @@ const lines = [
   "",
   "| File (public/images/) | Used on | Source | Photographer | Location shown | Licence | Attribution required | Retrieved |",
   "| --- | --- | --- | --- | --- | --- | --- | --- |",
-  ...rows
+  ...listed
     .filter((s) => s.source.provider !== "GAU")
     .map(
       (s) =>
@@ -89,16 +96,17 @@ const lines = [
   "",
   "## GAU's own images",
   "",
-  "Not stock photography: images GAU already publishes on its own sites, downloaded read-only (nothing on those",
-  "sites was changed). GAU's seals are listed in LOGO-SOURCES.md.",
+  "Not stock photography: images GAU publishes on its own sites (downloaded read-only; nothing on those sites was",
+  "changed) or supplies directly (the original is kept in assets/originals/). GAU's seals are listed in",
+  "LOGO-SOURCES.md.",
   "",
-  "| File (public/images/) | Used on | What it is | Found on | Rights | Retrieved |",
+  "| File (public/images/) | Used on | What it is | Found on / supplied as | Rights | Retrieved |",
   "| --- | --- | --- | --- | --- | --- |",
-  ...rows
+  ...listed
     .filter((s) => s.source.provider === "GAU")
     .map(
       (s) =>
-        `| \`${s.file}\` (and \`-900\` size) | ${esc(s.placements.join(", "))} | [${esc(s.source.title)}](${s.source.url}) | ${s.source.pageUrl} | ${esc(s.source.license)} | ${s.source.retrievedOn} |`,
+        `| \`${s.file}\` (and \`-900\` size) | ${esc(s.placements.join(", "))} | ${s.source.url ? `[${esc(s.source.title)}](${s.source.url})` : esc(s.source.title)} | ${s.source.localFile ? `\`${s.source.localFile}\`` : s.source.pageUrl} | ${esc(s.source.license)} | ${s.source.retrievedOn} |`,
     ),
   "",
   "## Slots without a photograph",
@@ -109,9 +117,9 @@ const lines = [
   "",
   "## Approval",
   "",
-  "Every image above has status `supplied`: in place on staging, not yet approved. A production build refuses a",
-  "supplied image until Dr. Davidson approves it and its status is changed to `approved` in `content/media.json`.",
-  "For the founder portrait, the approval also confirms permission to publish it on this site.",
+  "Every image above was approved on 6 Dec 2026 (Zaka, for Dr. Davidson); each approval is recorded in",
+  "`content/media.json`. A production build refuses any image whose status is not `approved`. For the founder",
+  "portrait, the approval also confirms permission to publish it on this site.",
   "",
 ];
 writeFileSync(path.join(root, "docs", "IMAGE-SOURCES.md"), lines.join("\n"));

@@ -30,16 +30,16 @@ selling unaltered copies, or redistributing on other stock platforms.
 | `programs/executive-presentation-meeting.webp` (and `-900` size) | School profile: aacela | [Woman in Black Suit Presenting Graphs in a Meeting](https://www.pexels.com/photo/woman-in-black-suit-presenting-graphs-in-a-meeting-8424459/) (Pexels 8424459) | [Pavel Danilyuk](https://www.pexels.com/@pavel-danilyuk/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `programs/health-professionals-laptop.webp` (and `-900` size) | School profile: guhs | [Healthcare Professionals Working on their Gadgets while Sitting Next to Each Other](https://www.pexels.com/photo/healthcare-professionals-working-on-their-gadgets-while-sitting-next-to-each-other-5327654/) (Pexels 5327654) | [Thirdman](https://www.pexels.com/@thirdman/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `libraries/wooden-library-shelves.webp` (and `-900` size) | School profile: psm | [Cozy Wooden Library with Bookshelves](https://www.pexels.com/photo/cozy-wooden-library-with-bookshelves-28747091/) (Pexels 28747091) | [Alexander Mass](https://www.pexels.com/@rebornfilmes/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
-| `students/students-studying-together.webp` (and `-900` size) | School profile: iupmbs | [College Students Studying Together](https://www.pexels.com/photo/college-students-studying-together-7683734/) (Pexels 7683734) | [RDNE Stock project](https://www.pexels.com/@rdne/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 
 ## GAU's own images
 
-Not stock photography: images GAU already publishes on its own sites, downloaded read-only (nothing on those
-sites was changed). GAU's seals are listed in LOGO-SOURCES.md.
+Not stock photography: images GAU publishes on its own sites (downloaded read-only; nothing on those sites was
+changed) or supplies directly (the original is kept in assets/originals/). GAU's seals are listed in
+LOGO-SOURCES.md.
 
-| File (public/images/) | Used on | What it is | Found on | Rights | Retrieved |
+| File (public/images/) | Used on | What it is | Found on / supplied as | Rights | Retrieved |
 | --- | --- | --- | --- | --- | --- |
-| `founder/founder-portrait.webp` (and `-900` size) | About page | [Founder portrait (as shown on GAU's Thinkific home page)](https://import.cdn.thinkific.com/1254739/custom_site_themes/id/SJUbRNU8TMmfHJcpLYcS_founder-portrait-navy-4x5-headshot.jpg) | https://professor-daniel-s-site.thinkific.com/ | GAU's own image, published on GAU's Thinkific site; permission to use it on this site to be confirmed by Dr. Davidson | 2026-12-04 |
+| `founder/founder-portrait.webp` (and `-900` size) | About page | Founder portrait, supplied by Zaka for Dr. Davidson (6 Dec 2026) | `assets/originals/founder-portrait-2026-12-06.jpg` | GAU's own photograph, supplied for this website by Zaka for Dr. Davidson | 2026-12-06 |
 
 ## Slots without a photograph
 
@@ -47,6 +47,6 @@ None. Every slot has an image.
 
 ## Approval
 
-Every image above has status `supplied`: in place on staging, not yet approved. A production build refuses a
-supplied image until Dr. Davidson approves it and its status is changed to `approved` in `content/media.json`.
-For the founder portrait, the approval also confirms permission to publish it on this site.
+Every image above was approved on 6 Dec 2026 (Zaka, for Dr. Davidson); each approval is recorded in
+`content/media.json`. A production build refuses any image whose status is not `approved`. For the founder
+portrait, the approval also confirms permission to publish it on this site.

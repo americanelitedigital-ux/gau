@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026: new founder portrait
+
+- About page: the founder portrait is replaced with the photo Zaka supplied for Dr. Davidson.
+  - The original is kept in `assets/originals/founder-portrait-2026-12-06.jpg`.
+  - It is cropped to 4:5 and saved as WebP: 1116px (30 KB) and 900px (23 KB).
+- `npm run photos` can now use a supplied local original (`source.localFile` in `content/media.json`), and
+  can process one slot (`npm run photos -- founder-portrait`).
+- The content check accepts a supplied original as an image's source and verifies the file exists.
+
 ## 6 Dec 2026: all content approved, production build ready for the domain
 
 - **Approvals.** Recorded as "Zaka, for Dr. Davidson", 6 Dec 2026, with the basis for each item.
