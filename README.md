@@ -64,14 +64,17 @@ form says so. `npm run preview` runs it locally, also in test mode. See docs/BAC
 
 ## How content is approved
 
-All content lives in `content/`:
+All content lives in `content/`. Staff can also edit most of it in the web editor at `/admin/`; see
+`docs/STAFF-EDITING.md`.
+
+Files:
 
 | File | Holds |
 | --- | --- |
-| `courses.json` | Courses: title, school, price, platform link, review flags, link-check date |
-| `schools.json` | Schools, profile fields, name check, classification |
+| `courses.json` | Courses (under `courses`): title, school, price, platform link, review flags, link-check date |
+| `schools.json` | Schools (under `schools`), profile fields, name check, classification |
 | `institutions.json` | Outside institutions and their documented relationship (if any) |
-| `disclosures.json` | Disclosure wording and proposed level |
+| `disclosures.json` | Disclosure wording (under `disclosures`) and proposed level |
 | `media.json` | Image slots, shot briefs, licences |
 | `logos.json` | GAU's seals: where each was found, the name on it, approval |
 | `site.json` | Brand name, operator line, founder name, contact details, enrollment steps |

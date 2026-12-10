@@ -1,12 +1,14 @@
 // Serves the built /out folder on this computer only (http://localhost:4173), so the build can be checked
 // exactly as plain hosting would serve it. Nothing is uploaded anywhere.
-// /api/contact/ runs the contact form function (server/contact.mjs) as Vercel would. It stays in test mode
+// /api/contact/ runs the contact form function (server/contact.mjs) as Vercel would, and /api/cms-auth/ the staff
+// sign-in (server/cms-auth.mjs), which answers "not set up" unless its GitHub settings are set in this shell. It stays in test mode
 // unless CONTACT_MODE and the Brevo settings are set in this shell, so nothing is sent from here by default.
 
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cmsAuthRoute } from "../server/cms-auth.mjs";
 import { contactRoute } from "../server/contact.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "out");
@@ -25,8 +27,8 @@ const types = {
   ".woff2": "font/woff2",
 };
 
-/** Hands a Node request to the contact function as a standard web Request, and writes its Response back. */
-async function serveContact(req, res) {
+/** Hands a Node request to a function as a standard web Request, and writes its Response back. */
+async function serveFunction(route, req, res) {
   const chunks = [];
   for await (const c of req) chunks.push(c);
   const headers = new Headers();
@@ -37,7 +39,7 @@ async function serveContact(req, res) {
   headers.set("x-forwarded-host", req.headers.host ?? "");
   headers.set("x-forwarded-for", req.socket.remoteAddress ?? "");
   const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
-  const response = await contactRoute(new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers, body }), process.env);
+  const response = await route(new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers, body }), process.env);
   res.writeHead(response.status, Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
 }
@@ -49,9 +51,10 @@ if (!existsSync(root)) {
 
 createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  if (urlPath === "/api/contact" || urlPath === "/api/contact/") {
-    serveContact(req, res).catch((e) => {
-      console.error(`contact function error: ${e instanceof Error ? e.message : e}`);
+  const fn = { "/api/contact": contactRoute, "/api/cms-auth": cmsAuthRoute }[urlPath.replace(/\/$/, "")];
+  if (fn) {
+    serveFunction(fn, req, res).catch((e) => {
+      console.error(`function error: ${e instanceof Error ? e.message : e}`);
       if (!res.headersSent) res.writeHead(500).end();
     });
     return;

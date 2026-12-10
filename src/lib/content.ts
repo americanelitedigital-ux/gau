@@ -171,9 +171,9 @@ export const FLAGS: Record<FlagId, { label: string; ref: string }> = {
   "dual-listing": { label: "Sold at two web addresses", ref: "S4" },
 };
 
-const allCourses = coursesData as unknown as Course[];
-const allSchools = schoolsData as unknown as School[];
-const allDisclosures = disclosuresData as unknown as DisclosureEntry[];
+const allCourses = coursesData.courses as unknown as Course[];
+const allSchools = schoolsData.schools as unknown as School[];
+const allDisclosures = disclosuresData.disclosures as unknown as DisclosureEntry[];
 export const site = siteData;
 
 // ---------- Page text (About, FAQ, legal pages) ----------

@@ -47,7 +47,7 @@ export function SchoolCard({ school, count, featured = false }: { school: School
           </p>
         ) : (
           <p className="font-display text-xl leading-snug text-[var(--accent)]">
-            {school.profile.tagline ?? "Visit the school"}
+            {school.profile.tagline || "Visit the school"}
           </p>
         )}
         <span

@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COURSES_FILE = path.join(root, "content", "courses.json");
-const courses = JSON.parse(readFileSync(COURSES_FILE, "utf8"));
+const courses = JSON.parse(readFileSync(COURSES_FILE, "utf8")).courses;
 const UPDATE = process.argv.includes("--update");
 const today = new Date().toLocaleDateString("en-CA");
 const site = JSON.parse(readFileSync(path.join(root, "content", "site.json"), "utf8"));
@@ -165,7 +165,7 @@ if (UPDATE) {
       ...(m ? {} : { note: "Not found on the live catalog pages." }),
     };
   }
-  writeFileSync(COURSES_FILE, JSON.stringify(courses, null, 2) + "\n");
+  writeFileSync(COURSES_FILE, JSON.stringify({ courses }, null, 2) + "\n");
   const bad = courses.filter((c) => c.linkCheck.listingStatus !== 200 || (c.offerUrl && c.linkCheck.offerStatus !== 200));
   console.log(`\nUpdated content/courses.json: ${courses.length} courses, ${urls.length} links loaded, ${bad.length} not answering 200.`);
   bad.forEach((c) => console.log(`  ! ${c.slug}: listing ${c.linkCheck.listingStatus}${c.offerUrl ? `, offer ${c.linkCheck.offerStatus}` : ""}`));

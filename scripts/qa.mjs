@@ -70,7 +70,7 @@ for (const file of files) {
 // Which build is in /out: staging pages carry a no-index tag, production pages do not
 const STAGING = /<meta name="robots" content="noindex/.test(readFileSync(path.join(out, "index.html"), "utf8"));
 const MODE = STAGING ? "staging" : "production";
-const courseData = JSON.parse(readFileSync(path.join(root, "content", "courses.json"), "utf8"));
+const courseData = JSON.parse(readFileSync(path.join(root, "content", "courses.json"), "utf8")).courses;
 const kajabiCourse = courseData.find((c) => c.slug === "aeu-telehealth-program-operations");
 
 log("# GAU website quality report");

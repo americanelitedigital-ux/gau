@@ -1,0 +1,432 @@
+# Settings for the GAU content editor at /admin/ (Decap CMS, backend phase B3). Guide: docs/STAFF-EDITING.md
+#
+# How changes flow:
+#   1. A staff member edits and clicks Save. The change goes to a draft (its own branch and pull request on
+#      GitHub), never straight to the live site.
+#   2. Vercel builds a private preview of the draft (hidden from search engines); the editor links to it.
+#   3. The reviewer checks the preview, updates the approval record, sets the draft to "Ready" and clicks
+#      Publish. Only then does the change reach globalallieduniversities.com.
+#   4. The build still runs the content check: if anything is wrong or unapproved, the live site keeps the
+#      previous version.
+#
+# Fields not listed here (sources, link checks, review flags, page addresses of existing items) are kept as they
+# are when an entry is saved.
+
+backend:
+  name: github
+  repo: americanelitedigital-ux/gau
+  branch: main
+  base_url: https://globalallieduniversities.com
+  auth_endpoint: api/cms-auth/
+  squash_merges: true
+  commit_messages:
+    create: "Content: add {{collection}} “{{slug}}” (via editor, {{author-login}})"
+    update: "Content: update {{collection}} “{{slug}}” (via editor, {{author-login}})"
+    delete: "Content: delete {{collection}} “{{slug}}” (via editor, {{author-login}})"
+    uploadMedia: "Content: upload “{{path}}” (via editor, {{author-login}})"
+    deleteMedia: "Content: delete “{{path}}” (via editor, {{author-login}})"
+
+# Every save is a draft for review.
+publish_mode: editorial_workflow
+
+# Used only when the editor is opened on this computer (localhost) with "npx decap-server" running.
+local_backend: true
+
+site_url: https://globalallieduniversities.com
+display_url: https://globalallieduniversities.com
+show_preview_links: true
+logo_url: /images/logos/gau.webp
+
+# Photos still go through "npm run photos" (crop, compress, record the licence), so the editor has no photo fields.
+media_folder: assets/cms-uploads
+public_folder: /images/cms-uploads
+
+collections:
+  # ------------------------------------------------------------------ Page text
+  - name: pages
+    label: Page text
+    description: Wording on the main pages. Each page has its own approval record.
+    format: json
+    editor: { preview: false }
+    delete: false
+    files:
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - &status
+            label: Status
+            name: status
+            widget: select
+            options:
+              - { label: "Approved: shows on the live site", value: approved }
+              - { label: "Pending: blocks publishing until approved", value: pending }
+            hint: Keep "Approved" only once Dr. Davidson (or Zaka for him) has approved this wording.
+          - &approval
+            label: Approval record
+            name: approval
+            widget: object
+            collapsed: true
+            hint: Update this when the change is approved.
+            fields:
+              - { label: Approved by, name: by, widget: string, hint: 'For example "Zaka, for Dr. Davidson"' }
+              - label: Approved on
+                name: "on"
+                widget: string
+                pattern: ['^\d{4}-\d{2}-\d{2}$', "Use the form 2026-12-10"]
+              - { label: Basis, name: basis, widget: text, hint: What was approved and on what instruction }
+          - { label: Tagline, name: tagline, widget: string }
+          - label: Headline
+            name: headline
+            widget: object
+            fields:
+              - { label: First part, name: lead, widget: string }
+              - { label: Underlined part, name: emphasis, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - label: Why Global Allied Universities?
+            name: why
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Paragraph, name: paragraph, widget: text }
+              - label: Benefits
+                name: benefits
+                widget: list
+                field: { label: Benefit, name: benefit, widget: string }
+          - { label: Global network paragraph, name: network, widget: text }
+          - { label: Educational philosophy paragraph, name: philosophy, widget: text }
+          - label: Our global mission
+            name: mission
+            widget: object
+            fields:
+              - { label: Small heading, name: eyebrow, widget: string }
+              - { label: Mission statement, name: statement, widget: text }
+              - { label: Closing line, name: closing, widget: text }
+          - label: Learn on the weekend
+            name: weekend
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Highlighted words, name: emphasis, widget: string }
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - { label: Return-on-investment line, name: roi, widget: string }
+          - label: Closing banner
+            name: closing
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Subheading, name: subheading, widget: string }
+          - label: Button labels
+            name: ctas
+            widget: object
+            fields:
+              - { label: Universities button, name: schools, widget: string }
+              - { label: Programs button, name: programs, widget: string }
+              - { label: Start button, name: start, widget: string }
+
+      - name: about
+        label: About page
+        file: content/about.json
+        fields:
+          - *status
+          - *approval
+          - label: Mission
+            name: mission
+            widget: object
+            fields:
+              - { label: Headline, name: headline, widget: string }
+              - { label: Subheading, name: subhead, widget: text }
+              - { label: Statement, name: statement, widget: text }
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - { label: Closing, name: closing, widget: text }
+          - label: Formula
+            name: formula
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - label: Items
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+          - label: Leadership philosophy
+            name: philosophy
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+              - label: Themes
+                name: themes
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+          - label: Founder
+            name: founder
+            widget: object
+            hint: Only wording GAU or Dr. Davidson has supplied. Do not add titles, credentials or affiliations on your own.
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Tagline, name: tagline, widget: text }
+              - label: Biography paragraphs
+                name: bio
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - { label: Training introduction, name: trainingIntro, widget: text }
+              - label: Credentials
+                name: credentials
+                widget: list
+                field: { label: Credential, name: credential, widget: string }
+              - { label: Recognition, name: recognition, widget: text }
+              - { label: Context note, name: contextNote, widget: text }
+              - { label: Quote, name: quote, widget: text }
+          - label: Faculty
+            name: faculty
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+              - { label: Method, name: method, widget: text }
+          - label: Motto
+            name: motto
+            widget: object
+            fields:
+              - { label: Motto, name: text, widget: string }
+              - { label: Note, name: note, widget: text }
+              - { label: Framework, name: framework, widget: text }
+
+      - name: faq
+        label: Frequently asked questions
+        file: content/faq.json
+        fields:
+          - *status
+          - *approval
+          - label: Questions
+            name: items
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+              - label: Link under the answer
+                name: link
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Address, name: href, widget: string, required: false, hint: 'A page on this site, for example "/about/"' }
+                  - { label: Link text, name: label, widget: string, required: false }
+
+      - name: site
+        label: Contact details and enrollment steps
+        file: content/site.json
+        fields:
+          - label: Contact details
+            name: contact
+            widget: object
+            fields:
+              - *status
+              - *approval
+              - { label: Email, name: email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter an email address"] }
+              - { label: Phone (as shown), name: phone, widget: string, hint: "For example +1 (310) 766-6600" }
+              - label: Phone link
+                name: phoneHref
+                widget: string
+                pattern: ['^tel:\+\d+$', "tel:+ followed by the digits only, for example tel:+13107666600"]
+                hint: The same number as digits only, so phones can dial it.
+          - label: How enrollment works
+            name: enrollmentSteps
+            widget: object
+            fields:
+              - *status
+              - *approval
+              - label: Steps
+                name: steps
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+
+      - name: legal
+        label: Policies (Terms, Privacy, Refunds, Accessibility)
+        file: content/legal.json
+        description: Legal wording. Changes should be checked by GAU's legal adviser before they are approved.
+        fields:
+          - *status
+          - *approval
+          - label: Policy pages
+            name: pages
+            widget: object
+            fields:
+              - &policy
+                label: Terms of Use
+                name: terms
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Introduction, name: lead, widget: text }
+                  - { label: Last updated (as shown), name: updated, widget: string, hint: "For example December 10, 2026" }
+                  - label: Sections
+                    name: sections
+                    widget: list
+                    summary: "{{fields.heading}}"
+                    fields:
+                      - { label: Heading, name: heading, widget: string }
+                      - label: Paragraphs
+                        name: body
+                        widget: list
+                        field: { label: Paragraph, name: paragraph, widget: text }
+              - { <<: *policy, label: Privacy Policy, name: privacy }
+              - { <<: *policy, label: Refund Policy, name: refunds }
+              - { <<: *policy, label: Accessibility, name: accessibility }
+
+  # ------------------------------------------------------------------ Courses, schools, notices
+  - name: catalog
+    label: Courses, schools and notices
+    format: json
+    editor: { preview: false }
+    delete: false
+    files:
+      - name: courses
+        label: Courses
+        file: content/courses.json
+        description: >-
+          Titles, prices, descriptions and enroll links. A course shows on the live site only while its review
+          status is "Approved". Prices and links must match the course on Thinkific or Kajabi.
+        fields:
+          - label: Courses
+            name: courses
+            widget: list
+            collapsed: true
+            label_singular: course
+            summary: "{{fields.title}} · ${{fields.priceUsd}}"
+            add_to_top: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - label: Page address
+                name: slug
+                widget: string
+                pattern: ['^[a-z0-9-]+$', "Lowercase letters, digits and dashes only"]
+                hint: Part of the course's web address. Never change it for an existing course; set it once for a new one.
+              - label: School
+                name: schoolSlug
+                widget: select
+                required: false
+                hint: Leave empty for a course offered by Global Allied Universities as a whole.
+                options:
+                  - { label: American Elite University, value: aeu }
+                  - { label: American Elite Innovation and Technology Education Institute, value: aeit }
+                  - { label: Global University of Health Sciences, value: guhs }
+                  - { label: American Academy of Executive Leadership and Administration, value: aacela }
+                  - { label: International University of Leadership and Human Development, value: iulhd }
+                  - { label: American Academy of PsychoSpiritual Medicine, value: psm }
+              - label: Platform
+                name: platform
+                widget: select
+                options: [{ label: Kajabi, value: kajabi }, { label: Thinkific, value: thinkific }]
+              - { label: Price (US dollars), name: priceUsd, widget: number, value_type: float, min: 0 }
+              - { label: Type, name: typeLabel, widget: string, default: Course }
+              - { label: Format, name: format, widget: string, default: Self-paced online course }
+              - { label: Description, name: description, widget: text, required: false }
+              - label: Course page on Thinkific or Kajabi
+                name: listingUrl
+                widget: string
+                pattern: ['^https://', "A full address starting with https://"]
+              - label: Checkout link
+                name: offerUrl
+                widget: string
+                required: false
+                pattern: ['^(https://.*)?$', "A full address starting with https://"]
+              - { label: Featured on the home page, name: featuredOnLiveSite, widget: boolean, default: false, required: false }
+              - label: Review
+                name: review
+                widget: object
+                collapsed: true
+                fields:
+                  - label: Status
+                    name: status
+                    widget: select
+                    default: pending
+                    options:
+                      - { label: "Approved: shows on the live site", value: approved }
+                      - { label: "Pending: hidden on the live site", value: pending }
+                  - { label: Approved by, name: approvedBy, widget: string, required: false }
+                  - label: Approved on
+                    name: approvedOn
+                    widget: string
+                    required: false
+                    pattern: ['^(\d{4}-\d{2}-\d{2})?$', "Use the form 2026-12-10"]
+                  - { label: Basis, name: basis, widget: text, required: false }
+              # Needed by the content check for a new course; kept as they are for existing ones.
+              - { label: Review flags, name: flags, widget: hidden, default: [] }
+              - { label: Facts, name: facts, widget: hidden, default: {} }
+
+      - name: schools
+        label: Universities and schools
+        file: content/schools.json
+        description: Wording on each school's page. Adding or removing a school needs the developer (seal, colours, photos).
+        fields:
+          - label: Schools
+            name: schools
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Audience, name: audience, widget: string }
+              - label: School page
+                name: profile
+                widget: object
+                fields:
+                  - { label: Tagline, name: tagline, widget: string }
+                  - { label: Overview, name: overview, widget: text }
+                  - { label: Mission, name: mission, widget: text, required: false }
+                  - { label: Who it is for (heading), name: whoHeading, widget: string, required: false }
+                  - { label: Who it is for (introduction), name: whoIntro, widget: text, required: false }
+                  - label: Who it is for
+                    name: whoFor
+                    widget: list
+                    required: false
+                    field: { label: Person, name: person, widget: string }
+                  - label: What you will be able to do
+                    name: outcomes
+                    widget: list
+                    required: false
+                    field: { label: Outcome, name: outcome, widget: string }
+                  - { label: Note, name: note, widget: text, required: false }
+                  - { label: Faculty, name: faculty, widget: text }
+              - *status
+              - *approval
+
+      - name: disclosures
+        label: Important notices
+        file: content/disclosures.json
+        description: The notices shown across the site (accreditation, credit, results). Legal wording; check with GAU's adviser before approving a change.
+        fields:
+          - label: Notices
+            name: disclosures
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Title, name: label, widget: string }
+              - { label: Wording, name: text, widget: text }
+              - *status
+              - *approval

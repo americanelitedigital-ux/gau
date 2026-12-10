@@ -1,6 +1,7 @@
 # Backend plan
 
-4 Dec 2026, updated 5 Dec 2026 · Status: **B1 built and running in test mode; B2 to B6 planned**. Effort figures
+4 Dec 2026, updated 10 Dec 2026 · Status: **B1 built and running in test mode; B3 built, waiting for GitHub sign-in
+setup; B2, B4 to B6 planned**. Effort figures
 are estimates.
 
 ## Where things stand
@@ -22,7 +23,7 @@ plan is for non-commercial use; the plan for launch is still to be confirmed.
 |---|---|---|---|---|---|---|
 | B1 | Contact and enquiry form | Visitors send a question; GAU receives it by email; with consent, the person is added to a Brevo list | Form on `/contact/` posting to a Vercel Function (`api/contact.mjs`), which calls the Brevo API | Brevo API key, the inbox that receives enquiries, approved consent wording, a privacy policy | **Built 5 Dec, test mode** | None (Brevo free tier; Vercel plan to confirm) |
 | B2 | Course sync | Pulls current titles, prices and links from Thinkific and Kajabi, and flags any change for review instead of publishing it | A script run on demand or on a schedule that updates `content/courses.json` and lists the differences | Thinkific API key; Kajabi Public API (Pro plan or $25/month add-on) | 2–3 days | Possibly the Kajabi add-on |
-| B3 | Content editing for staff | Staff edit text, courses and approvals in a web form instead of code files | A git-based editor (for example Decap CMS) on a private repository | Private Git hosting (for example GitHub, free) and a decision on who can edit | 1–2 days | None |
+| B3 | Content editing for staff | Staff edit text, courses and approvals in a web form instead of code files | Decap CMS at `/admin/`, saving drafts to GitHub for review; sign-in through a Vercel Function (`api/cms-auth.mjs`) | A GitHub OAuth App and two Vercel settings, editors' GitHub accounts, a decision on who edits and who approves | **Built 10 Dec; see [STAFF-EDITING.md](STAFF-EDITING.md)** | None |
 | B4 | One GAU login and student dashboard | One account for both platforms; one page showing a student's courses and progress | Identity service with single sign-on into Thinkific (and Kajabi if supported), plus a small server and database for the dashboard | Thinkific Plus plan, Kajabi SSO confirmation, server hosting, a privacy and data-protection review | 2–4 weeks | Plan upgrade and hosting; needs budget approval |
 | B5 | Live classes | Scheduled online classes inside courses | Thinkific Live Lessons (Zoom), or Zoom links on Kajabi | A Zoom account, confirmed instructors, a recording-consent policy | 2–3 days to set up | Zoom plan if needed |
 | B6 | AI student assistant | Answers visitors' questions from approved site content only, says it is AI, hands off to a person | Hosted AI API behind a small endpoint, limited to approved content | Budget approval, approved answer sources, a usage policy | 1–2 weeks | AI usage fees |
@@ -113,4 +114,5 @@ Remaining:
 
 - Approve B1 (built; no cost on Brevo's free tier) for live use once the consent wording is approved.
 - Decide whether to pay for the Kajabi API add-on (B2) and the Thinkific Plus plan (B4).
-- Set priorities among B3 to B6.
+- Name the staff editors and the approver for B3, and decide whether the repository should be private.
+- Set priorities among B2 and B4 to B6.

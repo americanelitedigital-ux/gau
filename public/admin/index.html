@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+  GAU content editor (backend phase B3). Staff sign in with GitHub and edit page text, courses, schools and
+  notices. Every change is saved as a draft for review; nothing reaches the live site until someone publishes
+  it. Setup and use: docs/STAFF-EDITING.md. Settings: /admin/config.yml.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>GAU content editor</title>
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+  </head>
+  <body>
+    <noscript>The content editor needs JavaScript.</noscript>
+    <!-- Decap CMS, pinned to one version; the integrity hash makes the browser refuse any other file. -->
+    <script
+      src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
+      integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

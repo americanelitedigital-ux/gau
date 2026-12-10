@@ -1,283 +1,285 @@
-[
-  {
-    "slug": "aeu",
-    "name": "American Elite University",
-    "kind": "flagship",
-    "role": "Flagship",
-    "audience": "Business, healthcare operations and advisory practice",
-    "platform": "kajabi",
-    "liveSchoolPage": "https://americaneliteuniversity.mykajabi.com/",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific header"
-    ],
-    "mappingNote": "Each Kajabi store item names American Elite University.",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": null,
-    "profile": {
-      "tagline": "The flagship of Global Allied Universities.",
-      "overview": "American Elite University is the flagship of Global Allied Universities. Together, the allied schools provide practical, results-driven education that prepares people to earn, lead, and serve.",
-      "mission": "We pursue profit, not prestige, because profit funds our mission: planetary healing, peace, human dignity, and a healthy, balanced ecosystem. We believe in a 360-degree win. Our students must win. Our planet must win. And the industries our students serve must win in order for our enterprises to win.",
-      "whoHeading": null,
-      "whoIntro": null,
-      "whoFor": [],
-      "outcomes": [],
-      "note": null,
-      "faculty": "Every course is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://americaneliteuniversity.mykajabi.com/ (home page, read 2026-12-06)"
+{
+  "schools": [
+    {
+      "slug": "aeu",
+      "name": "American Elite University",
+      "kind": "flagship",
+      "role": "Flagship",
+      "audience": "Business, healthcare operations and advisory practice",
+      "platform": "kajabi",
+      "liveSchoolPage": "https://americaneliteuniversity.mykajabi.com/",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific header"
+      ],
+      "mappingNote": "Each Kajabi store item names American Elite University.",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": null,
+      "profile": {
+        "tagline": "The flagship of Global Allied Universities.",
+        "overview": "American Elite University is the flagship of Global Allied Universities. Together, the allied schools provide practical, results-driven education that prepares people to earn, lead, and serve.",
+        "mission": "We pursue profit, not prestige, because profit funds our mission: planetary healing, peace, human dignity, and a healthy, balanced ecosystem. We believe in a 360-degree win. Our students must win. Our planet must win. And the industries our students serve must win in order for our enterprises to win.",
+        "whoHeading": null,
+        "whoIntro": null,
+        "whoFor": [],
+        "outcomes": [],
+        "note": null,
+        "faculty": "Every course is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://americaneliteuniversity.mykajabi.com/ (home page, read 2026-12-06)"
+      },
+      "art": "campus",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
+      }
     },
-    "art": "campus",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
-    }
-  },
-  {
-    "slug": "iulhd",
-    "name": "International University of Leadership and Human Development",
-    "kind": "school",
-    "role": "School",
-    "audience": "Leaders and teams in any field",
-    "platform": "thinkific",
-    "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-iulhd",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific home page"
-    ],
-    "mappingNote": "Courses matched by the 'iulhd-' web address prefix (inferred).",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": null,
-    "profile": {
-      "tagline": "Grow people. Lead with humanity.",
-      "overview": "Practical courses in coaching, communication, conflict, and people development—methods you apply with real people at work, not theory you leave in a notebook.",
-      "mission": null,
-      "whoHeading": "Built for people who develop other people—and need a method this week.",
-      "whoIntro": "Lion Pride Leadership at this school is for people whose work is other people’s growth, conversations, and follow-through:",
-      "whoFor": [
-        "Managers, team leads, and HR or L&D professionals who coach, onboard, or develop staff",
-        "Facilitators and internal trainers who need a clearer structure for practice, not a license",
-        "People stepping into coaching conversations at work who want an evidence-informed method—and a clear line for when to refer",
-        "Leaders who have to name conflict, keep dignity in the room, and reach an agreement",
-        "Professionals who write, speak, and lead conversations that have to produce a decision",
-        "Consultants and people-development practitioners who want a method they can apply to a real program"
+    {
+      "slug": "iulhd",
+      "name": "International University of Leadership and Human Development",
+      "kind": "school",
+      "role": "School",
+      "audience": "Leaders and teams in any field",
+      "platform": "thinkific",
+      "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-iulhd",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific home page"
       ],
-      "outcomes": [
-        "Hold a coaching conversation with a clear structure, and know when to refer someone to a licensed professional",
-        "Name a conflict, keep dignity in the room, and work toward an agreement",
-        "Write and speak so a busy person can decide, and a message can be acted on"
-      ],
-      "note": null,
-      "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://professor-daniel-s-site.thinkific.com/pages/school-iulhd (read 2026-12-06)"
+      "mappingNote": "Courses matched by the 'iulhd-' web address prefix (inferred).",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": null,
+      "profile": {
+        "tagline": "Grow people. Lead with humanity.",
+        "overview": "Practical courses in coaching, communication, conflict, and people development—methods you apply with real people at work, not theory you leave in a notebook.",
+        "mission": null,
+        "whoHeading": "Built for people who develop other people—and need a method this week.",
+        "whoIntro": "Lion Pride Leadership at this school is for people whose work is other people’s growth, conversations, and follow-through:",
+        "whoFor": [
+          "Managers, team leads, and HR or L&D professionals who coach, onboard, or develop staff",
+          "Facilitators and internal trainers who need a clearer structure for practice, not a license",
+          "People stepping into coaching conversations at work who want an evidence-informed method—and a clear line for when to refer",
+          "Leaders who have to name conflict, keep dignity in the room, and reach an agreement",
+          "Professionals who write, speak, and lead conversations that have to produce a decision",
+          "Consultants and people-development practitioners who want a method they can apply to a real program"
+        ],
+        "outcomes": [
+          "Hold a coaching conversation with a clear structure, and know when to refer someone to a licensed professional",
+          "Name a conflict, keep dignity in the room, and work toward an agreement",
+          "Write and speak so a busy person can decide, and a message can be acted on"
+        ],
+        "note": null,
+        "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://professor-daniel-s-site.thinkific.com/pages/school-iulhd (read 2026-12-06)"
+      },
+      "art": "globe",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
+      }
     },
-    "art": "globe",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
-    }
-  },
-  {
-    "slug": "aeit",
-    "name": "American Elite Innovation and Technology Education Institute",
-    "kind": "school",
-    "role": "School",
-    "audience": "Tech-enabled teams",
-    "platform": "thinkific",
-    "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-aeit",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific home page"
-    ],
-    "mappingNote": "Courses matched by the 'aeit-' web address prefix (inferred).",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": "American Lead Innovation and Technology Education Institute",
-    "profile": {
-      "tagline": "Build what’s next. Measure what matters.",
-      "overview": "Practical courses in workplace methods for operations managers, consultants, product owners, and founders who automate work, use data, or test a new idea.",
-      "mission": null,
-      "whoHeading": "Built for people who automate work, use data, or test a new idea—and need a method this week.",
-      "whoIntro": "The American Elite Innovation and Technology Education Institute is practical education for operations managers, analysts, consultants, product owners, and founders who need a clear method for ownership, decisions, and follow-through in tech-enabled work.",
-      "whoFor": [
-        "Operations managers, office managers, and analysts who need to audit real work and design a measured workflow",
-        "Consultants and team leads in tech-enabled work who need a clear method for ownership, decisions, and follow-through",
-        "Product owners, founders, and innovation leads who must frame a decision and follow it through on evidence",
-        "People who need safer, more usable everyday technology habits in a small organization—shared files, handoffs, and clear owners"
+    {
+      "slug": "aeit",
+      "name": "American Elite Innovation and Technology Education Institute",
+      "kind": "school",
+      "role": "School",
+      "audience": "Tech-enabled teams",
+      "platform": "thinkific",
+      "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-aeit",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific home page"
       ],
-      "outcomes": [
-        "Make it obvious who decides, who is consulted, and who is informed",
-        "Close open loops, or give them a real owner and date",
-        "Design meetings that do shared work, not only shared updates"
-      ],
-      "note": null,
-      "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://professor-daniel-s-site.thinkific.com/pages/school-aeit (read 2026-12-06)"
+      "mappingNote": "Courses matched by the 'aeit-' web address prefix (inferred).",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": "American Lead Innovation and Technology Education Institute",
+      "profile": {
+        "tagline": "Build what’s next. Measure what matters.",
+        "overview": "Practical courses in workplace methods for operations managers, consultants, product owners, and founders who automate work, use data, or test a new idea.",
+        "mission": null,
+        "whoHeading": "Built for people who automate work, use data, or test a new idea—and need a method this week.",
+        "whoIntro": "The American Elite Innovation and Technology Education Institute is practical education for operations managers, analysts, consultants, product owners, and founders who need a clear method for ownership, decisions, and follow-through in tech-enabled work.",
+        "whoFor": [
+          "Operations managers, office managers, and analysts who need to audit real work and design a measured workflow",
+          "Consultants and team leads in tech-enabled work who need a clear method for ownership, decisions, and follow-through",
+          "Product owners, founders, and innovation leads who must frame a decision and follow it through on evidence",
+          "People who need safer, more usable everyday technology habits in a small organization—shared files, handoffs, and clear owners"
+        ],
+        "outcomes": [
+          "Make it obvious who decides, who is consulted, and who is informed",
+          "Close open loops, or give them a real owner and date",
+          "Design meetings that do shared work, not only shared updates"
+        ],
+        "note": null,
+        "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://professor-daniel-s-site.thinkific.com/pages/school-aeit (read 2026-12-06)"
+      },
+      "art": "online",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "nameDecision": "The name used on GAU's live sites is kept. The brief's spelling (\"American Lead Innovation and Technology Education Institute\") is not used.",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording; live-site name kept."
+      }
     },
-    "art": "online",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "nameDecision": "The name used on GAU's live sites is kept. The brief's spelling (\"American Lead Innovation and Technology Education Institute\") is not used.",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording; live-site name kept."
-    }
-  },
-  {
-    "slug": "aacela",
-    "name": "American Academy of Executive Leadership and Administration",
-    "kind": "school",
-    "role": "School",
-    "audience": "Executive administrators",
-    "platform": "thinkific",
-    "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-aacela",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific home page"
-    ],
-    "mappingNote": "Courses matched by the 'aacela-' web address prefix (inferred).",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": null,
-    "profile": {
-      "tagline": "Leadership you can use Monday morning.",
-      "overview": "Practical executive education for managers, directors, administrators, and owners. Decision-making, operations, finance, negotiation, and leading people—taught as tools you apply at work, not theory you leave in a notebook.",
-      "mission": null,
-      "whoHeading": "Built for leaders who already have the job—and need better tools this week.",
-      "whoIntro": "Lion Pride Leadership at this school is for people who run work, not only study it:",
-      "whoFor": [
-        "Managers, directors, and vice presidents who own budgets, teams, and cross-functional results",
-        "Newly promoted leaders making the shift from doing the work to leading other people",
-        "Health administrators and clinic or hospital leaders",
-        "Public-sector administrators and government supervisors",
-        "Owner-operators and founders who still sit in too many decisions",
-        "Nonprofit and education leaders",
-        "Consultants, coaches, and fractional executives",
-        "Global and remote team leaders, and leaders navigating a turnaround or a crisis"
+    {
+      "slug": "aacela",
+      "name": "American Academy of Executive Leadership and Administration",
+      "kind": "school",
+      "role": "School",
+      "audience": "Executive administrators",
+      "platform": "thinkific",
+      "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-aacela",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific home page"
       ],
-      "outcomes": [
-        "Frame a real decision, name who owns it, and choose a next step others can follow",
-        "Build a simple operating rhythm: priorities, meetings that end with owners, and reviews without theater",
-        "Read a budget, a contract, or a briefing and explain it in plain language",
-        "Delegate with clear authority, so work keeps moving when you are not in the room",
-        "Hold accountability conversations with respect—and close open loops",
-        "Write a short plan you can use in the next 90 days, with a baseline and a target you choose"
-      ],
-      "note": null,
-      "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://professor-daniel-s-site.thinkific.com/pages/school-aacela (read 2026-12-06)"
+      "mappingNote": "Courses matched by the 'aacela-' web address prefix (inferred).",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": null,
+      "profile": {
+        "tagline": "Leadership you can use Monday morning.",
+        "overview": "Practical executive education for managers, directors, administrators, and owners. Decision-making, operations, finance, negotiation, and leading people—taught as tools you apply at work, not theory you leave in a notebook.",
+        "mission": null,
+        "whoHeading": "Built for leaders who already have the job—and need better tools this week.",
+        "whoIntro": "Lion Pride Leadership at this school is for people who run work, not only study it:",
+        "whoFor": [
+          "Managers, directors, and vice presidents who own budgets, teams, and cross-functional results",
+          "Newly promoted leaders making the shift from doing the work to leading other people",
+          "Health administrators and clinic or hospital leaders",
+          "Public-sector administrators and government supervisors",
+          "Owner-operators and founders who still sit in too many decisions",
+          "Nonprofit and education leaders",
+          "Consultants, coaches, and fractional executives",
+          "Global and remote team leaders, and leaders navigating a turnaround or a crisis"
+        ],
+        "outcomes": [
+          "Frame a real decision, name who owns it, and choose a next step others can follow",
+          "Build a simple operating rhythm: priorities, meetings that end with owners, and reviews without theater",
+          "Read a budget, a contract, or a briefing and explain it in plain language",
+          "Delegate with clear authority, so work keeps moving when you are not in the room",
+          "Hold accountability conversations with respect—and close open loops",
+          "Write a short plan you can use in the next 90 days, with a baseline and a target you choose"
+        ],
+        "note": null,
+        "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://professor-daniel-s-site.thinkific.com/pages/school-aacela (read 2026-12-06)"
+      },
+      "art": "lecture",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
+      }
     },
-    "art": "lecture",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
-    }
-  },
-  {
-    "slug": "guhs",
-    "name": "Global University of Health Sciences",
-    "kind": "school",
-    "role": "School",
-    "audience": "Health services leaders",
-    "platform": "thinkific",
-    "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-guhs",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific home page"
-    ],
-    "mappingNote": "Course pages name Global University of Health Sciences (verified on 3 pages).",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": "Global University of Psychiatric Sciences",
-    "healthTopic": true,
-    "profile": {
-      "tagline": "Learn health. Lead care. Serve people.",
-      "overview": "Practical, educational courses in care coordination, quality systems, health-services operations, and clinic leadership. Not medical advice. No CE/CME credit. Tools for the systems around care, sold one course at a time.",
-      "mission": null,
-      "whoHeading": "Built for people who run the systems around care—and need better tools this week.",
-      "whoIntro": "Lion Pride Leadership at this school is for health-services professionals whose work is coordination, operations, quality, and leadership—not a substitute for licensed clinical care:",
-      "whoFor": [
-        "Clinic, hospital, and health-services managers and directors",
-        "Nurse managers and clinical leaders who need administrative tools for staffing, safety, and quality systems",
-        "Quality, safety, and improvement staff practicing Lean or PDSA methods as education",
-        "Operations, revenue-integrity, and front-desk-to-claim coordinators",
-        "Administrators who keep policies, procedures, boards, and committees in order",
-        "People running patient-feedback, advisory-council, or language-access programs"
+    {
+      "slug": "guhs",
+      "name": "Global University of Health Sciences",
+      "kind": "school",
+      "role": "School",
+      "audience": "Health services leaders",
+      "platform": "thinkific",
+      "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-guhs",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific home page"
       ],
-      "outcomes": [
-        "Map a care transition or handoff so fewer details are dropped (an educational practice, not a clinical protocol)",
-        "Inventory policies and procedures, name owners, and put the current version where staff can find it",
-        "Run a blame-free review of what happened and write down what will change",
-        "Follow the administrative path from the front desk toward a clean claim, or log what patients tell a clinic"
-      ],
-      "note": null,
-      "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://professor-daniel-s-site.thinkific.com/pages/school-guhs (read 2026-12-06)"
+      "mappingNote": "Course pages name Global University of Health Sciences (verified on 3 pages).",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": "Global University of Psychiatric Sciences",
+      "healthTopic": true,
+      "profile": {
+        "tagline": "Learn health. Lead care. Serve people.",
+        "overview": "Practical, educational courses in care coordination, quality systems, health-services operations, and clinic leadership. Not medical advice. No CE/CME credit. Tools for the systems around care, sold one course at a time.",
+        "mission": null,
+        "whoHeading": "Built for people who run the systems around care—and need better tools this week.",
+        "whoIntro": "Lion Pride Leadership at this school is for health-services professionals whose work is coordination, operations, quality, and leadership—not a substitute for licensed clinical care:",
+        "whoFor": [
+          "Clinic, hospital, and health-services managers and directors",
+          "Nurse managers and clinical leaders who need administrative tools for staffing, safety, and quality systems",
+          "Quality, safety, and improvement staff practicing Lean or PDSA methods as education",
+          "Operations, revenue-integrity, and front-desk-to-claim coordinators",
+          "Administrators who keep policies, procedures, boards, and committees in order",
+          "People running patient-feedback, advisory-council, or language-access programs"
+        ],
+        "outcomes": [
+          "Map a care transition or handoff so fewer details are dropped (an educational practice, not a clinical protocol)",
+          "Inventory policies and procedures, name owners, and put the current version where staff can find it",
+          "Run a blame-free review of what happened and write down what will change",
+          "Follow the administrative path from the front desk toward a clean claim, or log what patients tell a clinic"
+        ],
+        "note": null,
+        "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://professor-daniel-s-site.thinkific.com/pages/school-guhs (read 2026-12-06)"
+      },
+      "art": "study",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "nameDecision": "The name used on GAU's live sites is kept. The brief's spelling (\"Global University of Psychiatric Sciences\") is not used.",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording; live-site name kept."
+      }
     },
-    "art": "study",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "nameDecision": "The name used on GAU's live sites is kept. The brief's spelling (\"Global University of Psychiatric Sciences\") is not used.",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording; live-site name kept."
-    }
-  },
-  {
-    "slug": "psm",
-    "name": "American Academy of PsychoSpiritual Medicine",
-    "kind": "school",
-    "role": "School",
-    "audience": "Individuals and helping professionals of any belief, or none",
-    "platform": "thinkific",
-    "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-psm",
-    "listedOn": [
-      "Kajabi home page",
-      "Thinkific home page"
-    ],
-    "mappingNote": "No courses with a matching prefix were found in the catalog.",
-    "nameStatus": "matches-live-sites",
-    "nameInBrief": null,
-    "healthTopic": true,
-    "profile": {
-      "tagline": "Meaning. Practice. Renewal.",
-      "overview": "Educational and reflective courses in meaning, values, workplace reflection, and the administrative work of inclusive spiritual-care programs. Not medical or psychological treatment. The word “Medicine” in the school name is a namesake only.",
-      "mission": null,
-      "whoHeading": "Built for people who work with meaning, reflection, and inclusive support programs.",
-      "whoIntro": "Lion Pride Leadership at this school is educational and reflective. It is for individuals and helping professionals of any belief, or none. It is not medical or psychological treatment. The word “Medicine” in the school name is a namesake only.",
-      "whoFor": [
-        "Busy professionals who want a non-clinical reflective writing practice",
-        "People who facilitate respectful, non-sectarian conversations on meaning and purpose, and need clear limits",
-        "Administrators designing inclusive quiet rooms or reflection practices at work",
-        "Administrators and coordinators who organize interfaith support services—directories, requests, calendars—in health or community organizations",
-        "People who plan milestone, farewell, or remembrance gatherings for workplaces and communities",
-        "Helping professionals who want a practicum on meaning, values, and inner resilience as education, not as therapy"
+    {
+      "slug": "psm",
+      "name": "American Academy of PsychoSpiritual Medicine",
+      "kind": "school",
+      "role": "School",
+      "audience": "Individuals and helping professionals of any belief, or none",
+      "platform": "thinkific",
+      "liveSchoolPage": "https://professor-daniel-s-site.thinkific.com/pages/school-psm",
+      "listedOn": [
+        "Kajabi home page",
+        "Thinkific home page"
       ],
-      "outcomes": [
-        "Keep a non-clinical reflective writing practice you can actually maintain",
-        "Facilitate a respectful, non-sectarian reflection conversation, with clear limits",
-        "Design inclusive workplace reflection spaces",
-        "Coordinate the administrative side of an interfaith support program—a directory, a request path, a calendar—without providing clinical or pastoral treatment",
-        "Plan a milestone, farewell, or remembrance gathering in an inclusive way"
-      ],
-      "note": "If you are in crisis in the United States, call or text 988 or call 911. These courses do not provide treatment. Every course is sold singly.",
-      "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "source": "https://professor-daniel-s-site.thinkific.com/pages/school-psm (read 2026-12-06)"
-    },
-    "art": "library",
-    "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
-    "status": "approved",
-    "approval": {
-      "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
+      "mappingNote": "No courses with a matching prefix were found in the catalog.",
+      "nameStatus": "matches-live-sites",
+      "nameInBrief": null,
+      "healthTopic": true,
+      "profile": {
+        "tagline": "Meaning. Practice. Renewal.",
+        "overview": "Educational and reflective courses in meaning, values, workplace reflection, and the administrative work of inclusive spiritual-care programs. Not medical or psychological treatment. The word “Medicine” in the school name is a namesake only.",
+        "mission": null,
+        "whoHeading": "Built for people who work with meaning, reflection, and inclusive support programs.",
+        "whoIntro": "Lion Pride Leadership at this school is educational and reflective. It is for individuals and helping professionals of any belief, or none. It is not medical or psychological treatment. The word “Medicine” in the school name is a namesake only.",
+        "whoFor": [
+          "Busy professionals who want a non-clinical reflective writing practice",
+          "People who facilitate respectful, non-sectarian conversations on meaning and purpose, and need clear limits",
+          "Administrators designing inclusive quiet rooms or reflection practices at work",
+          "Administrators and coordinators who organize interfaith support services—directories, requests, calendars—in health or community organizations",
+          "People who plan milestone, farewell, or remembrance gatherings for workplaces and communities",
+          "Helping professionals who want a practicum on meaning, values, and inner resilience as education, not as therapy"
+        ],
+        "outcomes": [
+          "Keep a non-clinical reflective writing practice you can actually maintain",
+          "Facilitate a respectful, non-sectarian reflection conversation, with clear limits",
+          "Design inclusive workplace reflection spaces",
+          "Coordinate the administrative side of an interfaith support program—a directory, a request path, a calendar—without providing clinical or pastoral treatment",
+          "Plan a milestone, farewell, or remembrance gathering in an inclusive way"
+        ],
+        "note": "If you are in crisis in the United States, call or text 988 or call 911. These courses do not provide treatment. Every course is sold singly.",
+        "faculty": "Every course in this school is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+        "source": "https://professor-daniel-s-site.thinkific.com/pages/school-psm (read 2026-12-06)"
+      },
+      "art": "library",
+      "classification": "Namesake school of Global Allied Universities. Offers online, non-degree, non-credit professional certificate courses. Not an accredited or degree-granting institution.",
+      "status": "approved",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-06",
+        "basis": "Approved on Zaka's instruction for Dr. Davidson. Name, overview and lists are GAU's own published wording."
+      }
     }
-  }
-]
+  ]
+}

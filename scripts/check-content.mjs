@@ -13,9 +13,9 @@ const load = (f) => JSON.parse(readFileSync(path.join(root, "content", f), "utf8
 const MAX_LINK_CHECK_AGE_DAYS = 14;
 
 export function checkContent({ production = false, today = new Date() } = {}) {
-  const courses = load("courses.json");
-  const schools = load("schools.json");
-  const disclosures = load("disclosures.json");
+  const { courses } = load("courses.json");
+  const { schools } = load("schools.json");
+  const { disclosures } = load("disclosures.json");
   const site = load("site.json");
   const errors = []; // data problems: always fail
   const blockers = []; // unapproved items: fail only for production

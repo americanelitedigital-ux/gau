@@ -138,12 +138,12 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
         </section>
 
         {/* Who it is for, and outcomes (GAU's school page) */}
-        {p.whoFor.length || p.outcomes.length ? (
+        {p.whoFor?.length || p.outcomes?.length ? (
           <section aria-labelledby="who-h" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {p.whoFor.length ? (
+            {p.whoFor?.length ? (
               <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
                 <h2 id="who-h" className="text-3xl text-ink">
-                  {p.whoHeading ?? "Who it is for"}
+                  {p.whoHeading || "Who it is for"}
                 </h2>
                 {p.whoIntro ? <p className="mt-3 text-ink-muted">{p.whoIntro}</p> : null}
                 <ul className="mt-5 space-y-2.5">
@@ -157,7 +157,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
                 {p.note ? <p className="mt-5 rounded-xl bg-paper-deep p-4 text-sm font-medium text-ink">{p.note}</p> : null}
               </div>
             ) : null}
-            {p.outcomes.length ? (
+            {p.outcomes?.length ? (
               <div className="rounded-2xl bg-paper-deep p-6 sm:p-8">
                 <h2 className="text-3xl text-ink">Outcomes you can take back to work</h2>
                 <p className="mt-3 text-ink-muted">These are skills and work products, not promised promotions, raises, revenue, licenses, or clinical results. Results vary.</p>

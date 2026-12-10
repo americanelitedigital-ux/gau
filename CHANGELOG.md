@@ -1,5 +1,17 @@
 # Changelog
 
+## 10 Dec 2026: staff content editor (backend B3)
+
+- New editor at `/admin/` (Decap CMS): staff can edit page text, policies, contact details, courses, school pages
+  and notices in a web form. Each save is a draft with a preview link; it goes live only when published, and the
+  content check still runs before every live build. Guide and setup: `docs/STAFF-EDITING.md`.
+- Staff sign-in through GitHub (`api/cms-auth.mjs`, `server/cms-auth.mjs`): one-time state cookie, only accounts
+  with write access to the repository are let in, and the token goes only to this site's editor window. 13 new tests.
+- `courses.json`, `schools.json` and `disclosures.json` now hold their list under a name, because the editor cannot
+  edit a file that is only a list. All scripts read the new form.
+- School pages: a blank optional heading or tagline now falls back to the default wording.
+- The editor is hidden from search engines. Not live for staff until the GitHub sign-in app is set up.
+
 ## 10 Dec 2026: all ten campus illustrations in use, smaller tag
 
 - The other five supplied campus illustrations are now used: the headers of the Schools page, the Course
