@@ -56,7 +56,8 @@ for (const slot of media.slots) {
       // cropPosition in media.json (e.g. "south") overrides the automatic choice, for example to keep lettering
       // that would identify a real building out of frame
       .resize(w, Math.round((w * rh) / rw), { fit: "cover", position: src.cropPosition ?? sharp.strategy.attention })
-      .webp({ quality: 72, effort: 6 })
+      // quality in media.json (e.g. 60) overrides the default, for very detailed pictures such as the illustrations
+      .webp({ quality: src.quality ?? 72, effort: 6 })
       .toFile(file);
     total += statSync(file).size;
   }
@@ -98,7 +99,9 @@ const lines = [
   "",
   "Not stock photography: images GAU publishes on its own sites (downloaded read-only; nothing on those sites was",
   "changed) or supplies directly (the original is kept in assets/originals/). GAU's seals are listed in",
-  "LOGO-SOURCES.md.",
+  "LOGO-SOURCES.md. Rows marked **AI illustration** are AI-generated pictures of an imagined campus, not a real",
+  "place: GAU teaches online. The site shows each with a visible tag (“Illustration · GAU courses are taught",
+  "online”) and alt text that starts with “Illustration”; the content check refuses one without them.",
   "",
   "| File (public/images/) | Used on | What it is | Found on / supplied as | Rights | Retrieved |",
   "| --- | --- | --- | --- | --- | --- |",
@@ -106,7 +109,7 @@ const lines = [
     .filter((s) => s.source.provider === "GAU")
     .map(
       (s) =>
-        `| \`${s.file}\` (and \`-900\` size) | ${esc(s.placements.join(", "))} | ${s.source.url ? `[${esc(s.source.title)}](${s.source.url})` : esc(s.source.title)} | ${s.source.localFile ? `\`${s.source.localFile}\`` : s.source.pageUrl} | ${esc(s.source.license)} | ${s.source.retrievedOn} |`,
+        `| \`${s.file}\` (and \`-900\` size) | ${esc(s.placements.join(", "))} | ${s.source.aiGenerated ? "**AI illustration**: " : ""}${s.source.url ? `[${esc(s.source.title)}](${s.source.url})` : esc(s.source.title)} | ${s.source.localFile ? `\`${s.source.localFile}\`` : s.source.pageUrl} | ${esc(s.source.license)} | ${s.source.retrievedOn} |`,
     ),
   "",
   "## Slots without a photograph",
@@ -117,9 +120,9 @@ const lines = [
   "",
   "## Approval",
   "",
-  "Every image above was approved on 6 Dec 2026 (Zaka, for Dr. Davidson); each approval is recorded in",
-  "`content/media.json`. A production build refuses any image whose status is not `approved`. For the founder",
-  "portrait, the approval also confirms permission to publish it on this site.",
+  "Every image above was approved on 6 Dec 2026, and the campus illustrations on 10 Dec 2026 (Zaka, for Dr.",
+  "Davidson); each approval is recorded in `content/media.json`. A production build refuses any image whose status",
+  "is not `approved`. For the founder portrait, the approval also confirms permission to publish it on this site.",
   "",
 ];
 writeFileSync(path.join(root, "docs", "IMAGE-SOURCES.md"), lines.join("\n"));

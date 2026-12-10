@@ -1,6 +1,7 @@
 // A place on the page for a photograph, driven by content/media.json.
 //  - Photo supplied or approved -> responsive WebP photo, shown clean: no text is drawn over photos (developer's
-//    decision of 4 Dec 2026; credits and approval status are kept in docs/IMAGE-SOURCES.md and on /review/).
+//    decision of 4 Dec 2026; credits and approval status are kept in docs/IMAGE-SOURCES.md and on /review/),
+//    except an image with a "label" in media.json (AI-generated illustrations), which shows that label.
 //  - No photo yet -> an honest placeholder (and, where one exists, an original illustration).
 // A production build refuses a photo that is supplied but not yet approved.
 
@@ -51,6 +52,16 @@ export function ImageSlot({
           className="absolute inset-0 size-full object-cover"
           style={{ objectPosition: position }}
         />
+        {/* The one exception to "no text over photos": AI-generated campus illustrations always carry their tag, so
+            nobody takes them for a real GAU campus (decision of 10 Dec 2026). The alt text says the same. */}
+        {slot.label ? (
+          <span
+            aria-hidden="true"
+            className="absolute top-3 right-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full bg-black/70 px-2.5 py-1 text-[11px] leading-tight font-medium text-white backdrop-blur sm:text-xs"
+          >
+            {slot.label}
+          </span>
+        ) : null}
       </div>
     );
   }

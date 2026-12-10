@@ -1,5 +1,30 @@
 # Changelog
 
+## 10 Dec 2026: new homepage and campus illustrations
+
+- **Homepage rewritten with GAU's copy** (`content/home.json`, approved, word for word).
+  - The top third leads with the offerings and benefits: the headline "Learn Today. Lead Tomorrow. Prosper for a
+    Lifetime.", GAU's tagline and introduction, three calls to action (Start Learning Today, Explore Our
+    Universities, Discover Our Programs), course search, and the figures (143 courses, 6 universities and
+    schools, 30 core topics, prices).
+  - New sections: Why Global Allied Universities? (8 benefits), Learn on the weekend (with the enrollment
+    steps), Our global mission, and Your future begins here.
+  - The disclaimers move from the top to an "Important information" section at the bottom (namesake, no credit,
+    results vary), linked from the top of the page.
+- **Six universities and schools.** The home page said "143 courses across 5 schools" and "the flagship and six
+  named schools". Both now say six: American Elite University (the flagship) and five schools. The Schools page
+  says the same.
+- A school with no course listed yet shows its tagline instead of "0 courses". Courses without a school show
+  "Global Allied Universities" instead of "School not yet assigned".
+- **Campus illustrations.** Five AI-generated campus pictures, supplied on 10 Dec, replace stock photos on the
+  Home page (opening card and closing banner), About, Admissions and Programs.
+  - Each shows a visible tag, "Illustration · GAU courses are taught online", and its alt text starts with
+    "Illustration". This is because GAU teaches online and has no campus like this.
+  - The content check refuses an AI-generated image without its tag (`source.aiGenerated` and `label` in
+    `content/media.json`).
+  - The originals are in `assets/originals/`. The five stock photos they replace were removed.
+  - `npm run photos` accepts a per-image `quality`.
+
 ## 6 Dec 2026: new founder portrait
 
 - About page: the founder portrait is replaced with the photo Zaka supplied for Dr. Davidson.

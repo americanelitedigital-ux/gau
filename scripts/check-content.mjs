@@ -61,7 +61,7 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     if (d.status !== "approved") blockers.push(`Disclosure "${d.id}" (Level ${d.level}) pending: ${d.reviewRef}`);
   for (const key of ["brand", "operator", "founder", "contact", "enrollmentSteps"])
     if (site[key]?.status !== "approved") blockers.push(`Site wording "${key}" pending: ${site[key]?.reviewRef ?? "S7"}`);
-  for (const f of ["about.json", "faq.json", "legal.json"])
+  for (const f of ["home.json", "about.json", "faq.json", "legal.json"])
     if (load(f).status !== "approved") blockers.push(`Page text content/${f} is not approved`);
   for (const s of schools) {
     if (s.status === "approved" && !s.classification) blockers.push(`School ${s.slug} approved without a classification (Q2)`);
@@ -87,6 +87,9 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     // The source is a web page, or for a photo GAU supplied directly, the original kept in assets/originals/
     if (inUse && (!m.file || !m.alt || !m.source?.license || !(m.source?.pageUrl || m.source?.localFile)))
       errors.push(`Image ${m.id} is in use but is missing its file, alt text, licence or source`);
+    // An AI-generated picture must carry a visible tag, so it is never taken for a real GAU place
+    if (inUse && m.source?.aiGenerated && (!m.label || !/^illustration/i.test(m.alt)))
+      errors.push(`Image ${m.id} is AI-generated but has no visible label, or its alt text does not start with "Illustration"`);
     if (inUse && m.source?.localFile && !existsSync(path.join(root, m.source.localFile)))
       errors.push(`Image ${m.id}: supplied original ${m.source.localFile} not found`);
     if (inUse && m.file && !existsSync(path.join(root, "public", "images", m.file)))

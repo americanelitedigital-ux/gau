@@ -7,7 +7,7 @@ import { coursesForSchool, getSchools } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our schools",
-  description: "The schools that offer courses, and the audience each one serves.",
+  description: "The six universities and schools of Global Allied Universities, and the audience each one serves.",
 };
 
 export default function SchoolsPage() {
@@ -16,13 +16,14 @@ export default function SchoolsPage() {
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Schools" }]}
-        eyebrow="Our schools"
+        eyebrow="Our universities and schools"
         title={
           <>
-            Schools for <em>different audiences</em>
+            {["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][schools.length] ?? schools.length} universities and schools,{" "}
+            <em>one alliance</em>
           </>
         }
-        lead={`The flagship and ${schools.filter(({ school }) => school.kind === "school").length} schools, each applying the same practical method to its own field. Choose the school closest to your work.`}
+        lead={`${schools.find(({ school }) => school.kind === "flagship")?.school.name ?? "The flagship"}, the flagship, and ${schools.filter(({ school }) => school.kind === "school").length} schools, each applying the same practical method to its own field. Choose the school closest to your work.`}
         aside={
           schools.some(({ school }) => school.status !== "approved") ? (
             <ReviewTag label="Pending classification by Prof. Davidson" reviewRef="Q2; S2 register" />

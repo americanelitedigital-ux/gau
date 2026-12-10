@@ -22,21 +22,34 @@ export function SchoolCard({ school, count, featured = false }: { school: School
       />
       <div className="relative flex items-start justify-between gap-4">
         <Monogram slug={school.slug} size={featured ? "lg" : "md"} />
-        <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{school.role}</span>
+        <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">
+          {school.role}
+        </span>
       </div>
-      <h3 className={`relative mt-6 font-display text-ink ${featured ? "text-3xl sm:text-4xl" : "text-xl leading-snug"}`}>
+      <h3
+        className={`relative mt-6 font-display text-ink ${featured ? "text-3xl sm:text-4xl" : "text-xl leading-snug"}`}
+      >
         <Link href={`/schools/${school.slug}/`} className="no-underline after:absolute after:inset-0 after:rounded-2xl">
           {school.name}
         </Link>
       </h3>
       {school.audience ? <p className="relative mt-3 text-ink-muted">For {school.audience.toLowerCase()}</p> : null}
       <div className="relative mt-auto flex items-end justify-between pt-8">
-        <p>
-          <span className={`block font-display leading-none text-[var(--accent)] ${featured ? "text-6xl" : "text-5xl"}`}>
-            <CountUp value={count} duration={1100} />
-          </span>
-          <span className="mt-1 block text-sm text-ink-muted">{count === 1 ? "course" : "courses"}</span>
-        </p>
+        {/* A school with no course listed yet shows its tagline rather than "0 courses" */}
+        {count > 0 ? (
+          <p>
+            <span
+              className={`block font-display leading-none text-[var(--accent)] ${featured ? "text-6xl" : "text-5xl"}`}
+            >
+              <CountUp value={count} duration={1100} />
+            </span>
+            <span className="mt-1 block text-sm text-ink-muted">{count === 1 ? "course" : "courses"}</span>
+          </p>
+        ) : (
+          <p className="font-display text-xl leading-snug text-[var(--accent)]">
+            {school.profile.tagline ?? "Visit the school"}
+          </p>
+        )}
         <span
           aria-hidden="true"
           className="grid size-11 place-items-center rounded-full border border-line text-ink transition group-hover:border-transparent group-hover:bg-[var(--accent)] group-hover:text-white"

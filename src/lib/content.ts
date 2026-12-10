@@ -11,6 +11,7 @@ import institutionsData from "../../content/institutions.json";
 import aboutData from "../../content/about.json";
 import faqData from "../../content/faq.json";
 import legalData from "../../content/legal.json";
+import homeData from "../../content/home.json";
 import { assertPublishable, isProduction } from "./site-mode";
 
 export type ReviewStatus = "pending" | "approved";
@@ -112,6 +113,8 @@ export interface MediaSlot {
   required: boolean;
   file: string | null;
   alt: string;
+  /** Visible tag drawn on the image; required for AI-generated illustrations */
+  label?: string;
   status: "needed" | "supplied" | "approved";
   source: {
     provider: string;
@@ -120,6 +123,9 @@ export interface MediaSlot {
     pageUrl: string | null;
     /** A photo GAU supplied directly: the original, kept in assets/originals/ */
     localFile?: string;
+    /** Made with an AI image tool: not a photograph of a real place */
+    aiGenerated?: boolean;
+    replaces?: string;
     photographer: string;
     photographerUrl: string | null;
     location: string;
@@ -178,6 +184,7 @@ function approvedText<T extends { status: string }>(data: T, name: string): T {
 }
 export const about = () => approvedText(aboutData, "about");
 export const faq = () => approvedText(faqData, "faq");
+export const home = () => approvedText(homeData, "home");
 
 export type LegalPageId = keyof typeof legalData.pages;
 export interface LegalPage {

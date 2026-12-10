@@ -39,7 +39,7 @@ export function CourseCard({ course, headingLevel = 3 }: { course: CourseSummary
       <div className="flex flex-1 flex-col p-5">
         <p className="flex items-center gap-2 text-xs font-medium text-ink-muted">
           <span className="size-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-          <span className="line-clamp-1">{course.schoolName ?? "School not yet assigned"}</span>
+          <span className="line-clamp-1">{course.schoolName ?? "Global Allied Universities"}</span>
         </p>
         <H className="mt-3 font-sans text-[1.02rem] leading-snug font-semibold text-ink">
           <Link href={`/courses/${course.slug}/`} className="no-underline after:absolute after:inset-0 after:rounded-2xl">

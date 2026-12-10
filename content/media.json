@@ -4,34 +4,39 @@
     {
       "id": "home-hero",
       "title": "Home: main image",
-      "brief": "Academic heritage: a historic library or reading room.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "Home page, opening section"
       ],
       "aspect": "16/10",
       "art": "library",
       "required": true,
-      "file": "libraries/historic-library-reading-room.webp",
-      "alt": "Historic library room with tall wooden bookshelves, framed paintings and a reading desk",
+      "file": "illustrations/gau-campus-domed-courtyard.webp",
+      "alt": "Illustration of an imagined campus: a domed classical building marked “Global Allied Universities” above a garden courtyard. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 38545699,
-        "title": "Cozy Vintage Library with Wooden Bookshelves",
-        "pageUrl": "https://www.pexels.com/photo/cozy-vintage-library-with-wooden-bookshelves-38545699/",
-        "photographer": "Brett A",
-        "photographerUrl": "https://www.pexels.com/@brett-a-2161021813/",
-        "location": "Not stated",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
-        "crop": "3/2"
+        "provider": "GAU",
+        "id": "campus-illustration-domed-courtyard",
+        "title": "AI-generated campus illustration (domed courtyard), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-domed-courtyard.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.06 AM (1)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "16/10",
+        "replaces": "Pexels 38545699 (“Cozy Vintage Library with Wooden Bookshelves”), used until 10 Dec 2026",
+        "quality": 58
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration · GAU courses are taught online"
     },
     {
       "id": "home-online",
@@ -100,67 +105,76 @@
     {
       "id": "home-cta",
       "title": "Home: closing banner",
-      "brief": "Wide academic exterior for the banner behind the closing call to action.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "Home page, closing banner"
       ],
       "aspect": "21/9",
       "art": "campus",
       "required": false,
-      "file": "campus/ivy-covered-academic-facade.webp",
-      "alt": "Brick academic building with ivy growing around its windows",
+      "file": "illustrations/gau-campus-aerial.webp",
+      "alt": "Illustration of an imagined campus seen from above, with a domed hall, gardens and a gate marked “Global Allied Universities”. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 33608861,
-        "title": "Historic University Building with Ivy Facade",
-        "pageUrl": "https://www.pexels.com/photo/historic-university-building-with-ivy-facade-33608861/",
-        "photographer": "Dang Dao",
-        "photographerUrl": "https://www.pexels.com/@hyggeligtstudiox/",
-        "location": "Lund, Sweden (not a GAU building)",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
+        "provider": "GAU",
+        "id": "campus-illustration-aerial",
+        "title": "AI-generated campus illustration (aerial), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-aerial.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (7)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
         "crop": "2/1",
-        "cropPosition": "centre"
+        "replaces": "Pexels 33608861 (“Historic University Building with Ivy Facade”), used until 10 Dec 2026",
+        "quality": 58
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration · GAU courses are taught online"
     },
     {
       "id": "about-hero",
       "title": "About: main image",
-      "brief": "A prestigious academic building, used as illustration only.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "About page, GAU at a glance"
       ],
       "aspect": "16/11",
       "art": "campus",
       "required": true,
-      "file": "campus/columned-academic-building-lawn.webp",
-      "alt": "Columned brick academic building behind a wide green lawn and trees",
+      "file": "illustrations/gau-campus-fountain.webp",
+      "alt": "Illustration of an imagined campus: a stone building marked “Global Allied Universities” behind a fountain. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 17792676,
-        "title": "A large building with columns and a green lawn",
-        "pageUrl": "https://www.pexels.com/photo/a-large-building-with-columns-and-a-green-lawn-17792676/",
-        "photographer": "Kalei Winfield",
-        "photographerUrl": "https://www.pexels.com/@kalei-winfield-501837032/",
-        "location": "Burlington, Vermont, United States (not a GAU building)",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
-        "crop": "3/2"
+        "provider": "GAU",
+        "id": "campus-illustration-fountain",
+        "title": "AI-generated campus illustration (fountain), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-fountain.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (10)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "16/11",
+        "replaces": "Pexels 17792676 (“A large building with columns and a green lawn”), used until 10 Dec 2026",
+        "quality": 58
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration · GAU courses are taught online"
     },
     {
       "id": "founder-portrait",
@@ -199,34 +213,39 @@
     {
       "id": "admissions-hero",
       "title": "Admissions: main image",
-      "brief": "Learners arriving or enrolling.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "Admissions page"
       ],
       "aspect": "4/3",
       "art": "study",
       "required": false,
-      "file": "campus/students-entering-columned-building.webp",
-      "alt": "Two students with backpacks walking towards a columned building entrance",
+      "file": "illustrations/gau-campus-archway.webp",
+      "alt": "Illustration of an imagined campus: an archway gate marked “Global Allied Universities” opening onto a lawn. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 7252752,
-        "title": "A Man and a Woman Walking Towards a Building Entrance",
-        "pageUrl": "https://www.pexels.com/photo/a-man-and-a-woman-walking-towards-a-building-entrance-7252752/",
-        "photographer": "MART PRODUCTION",
-        "photographerUrl": "https://www.pexels.com/@mart-production/",
-        "location": "Not stated",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
-        "crop": "4/3"
+        "provider": "GAU",
+        "id": "campus-illustration-archway",
+        "title": "AI-generated campus illustration (archway), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-archway.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (8)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3",
+        "replaces": "Pexels 7252752 (“A Man and a Woman Walking Towards a Building Entrance”), used until 10 Dec 2026",
+        "quality": 58
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration · GAU courses are taught online"
     },
     {
       "id": "online-learning-hero",
@@ -263,34 +282,39 @@
     {
       "id": "programs-hero",
       "title": "Programs: main image",
-      "brief": "Books, notes and a laptop on a study desk.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "Programs page"
       ],
       "aspect": "4/3",
       "art": "lecture",
       "required": false,
-      "file": "programs/study-desk-book-notes-laptop.webp",
-      "alt": "Open book with handwritten study notes and pens beside a laptop",
+      "file": "illustrations/gau-campus-portico.webp",
+      "alt": "Illustration of an imagined campus: a columned portico with the GAU seal above wide steps. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 33936499,
-        "title": "Open book with study notes and laptop",
-        "pageUrl": "https://www.pexels.com/photo/open-book-with-study-notes-and-laptop-33936499/",
-        "photographer": "Nishino Minase",
-        "photographerUrl": "https://www.pexels.com/@minasenishino/",
-        "location": "Not stated",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
-        "crop": "4/3"
+        "provider": "GAU",
+        "id": "campus-illustration-portico",
+        "title": "AI-generated campus illustration (portico), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-portico.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (9)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3",
+        "replaces": "Pexels 33936499 (“Open book with study notes and laptop”), used until 10 Dec 2026",
+        "quality": 58
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration · GAU courses are taught online"
     },
     {
       "id": "institutions-hero",

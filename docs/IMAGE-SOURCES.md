@@ -15,14 +15,9 @@ selling unaltered copies, or redistributing on other stock platforms.
 
 | File (public/images/) | Used on | Source | Photographer | Location shown | Licence | Attribution required | Retrieved |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `libraries/historic-library-reading-room.webp` (and `-900` size) | Home page, opening section | [Cozy Vintage Library with Wooden Bookshelves](https://www.pexels.com/photo/cozy-vintage-library-with-wooden-bookshelves-38545699/) (Pexels 38545699) | [Brett A](https://www.pexels.com/@brett-a-2161021813/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `students/online-webinar-student.webp` (and `-900` size) | Home page, feature card | [Focused woman using laptop while attending online webinar](https://www.pexels.com/photo/focused-woman-using-laptop-while-attending-online-webinar-4492189/) (Pexels 4492189) | [Artem Podrez](https://www.pexels.com/@artempodrez/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `faculty/university-lecture-hall.webp` (and `-900` size) | Home page, feature card | [Lecture at the University](https://www.pexels.com/photo/lecture-at-the-university-8197534/) (Pexels 8197534) | [Yan Krukau](https://www.pexels.com/@yankrukov/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
-| `campus/ivy-covered-academic-facade.webp` (and `-900` size) | Home page, closing banner | [Historic University Building with Ivy Facade](https://www.pexels.com/photo/historic-university-building-with-ivy-facade-33608861/) (Pexels 33608861) | [Dang Dao](https://www.pexels.com/@hyggeligtstudiox/) | Lund, Sweden (not a GAU building) | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
-| `campus/columned-academic-building-lawn.webp` (and `-900` size) | About page, GAU at a glance | [A large building with columns and a green lawn](https://www.pexels.com/photo/a-large-building-with-columns-and-a-green-lawn-17792676/) (Pexels 17792676) | [Kalei Winfield](https://www.pexels.com/@kalei-winfield-501837032/) | Burlington, Vermont, United States (not a GAU building) | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
-| `campus/students-entering-columned-building.webp` (and `-900` size) | Admissions page | [A Man and a Woman Walking Towards a Building Entrance](https://www.pexels.com/photo/a-man-and-a-woman-walking-towards-a-building-entrance-7252752/) (Pexels 7252752) | [MART PRODUCTION](https://www.pexels.com/@mart-production/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `online-learning/video-lesson-instructor-on-screen.webp` (and `-900` size) | Online learning page | [A Girl Attending an Online Class](https://www.pexels.com/photo/a-girl-attending-an-online-class-8055848/) (Pexels 8055848) | [Annushka Ahuja](https://www.pexels.com/@annushka-ahuja/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
-| `programs/study-desk-book-notes-laptop.webp` (and `-900` size) | Programs page | [Open book with study notes and laptop](https://www.pexels.com/photo/open-book-with-study-notes-and-laptop-33936499/) (Pexels 33936499) | [Nishino Minase](https://www.pexels.com/@minasenishino/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `institutions/international-team-discussion.webp` (and `-900` size) | Institutions page | [Group of People Having a Discussion](https://www.pexels.com/photo/group-of-people-having-a-discussion-7869128/) (Pexels 7869128) | [Pavel Danilyuk](https://www.pexels.com/@pavel-danilyuk/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `programs/business-conference-presentation.webp` (and `-900` size) | School profile: aeu | [A Woman Talking in front of an Audience at a Business Conference](https://www.pexels.com/photo/a-woman-talking-in-front-of-an-audience-at-a-business-conference-7648050/) (Pexels 7648050) | [RDNE Stock project](https://www.pexels.com/@rdne/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
 | `programs/leadership-workshop-board.webp` (and `-900` size) | School profile: iulhd | [A Woman Near a Board with Post Its Discussing with a Group of People](https://www.pexels.com/photo/a-woman-near-a-board-with-post-its-discussing-with-a-group-of-people-7710044/) (Pexels 7710044) | [Alena Darmel](https://www.pexels.com/@a-darmel/) | Not stated | [Pexels License](https://www.pexels.com/license/) | No (credited here, not on the site) | 2026-11-27 |
@@ -35,11 +30,18 @@ selling unaltered copies, or redistributing on other stock platforms.
 
 Not stock photography: images GAU publishes on its own sites (downloaded read-only; nothing on those sites was
 changed) or supplies directly (the original is kept in assets/originals/). GAU's seals are listed in
-LOGO-SOURCES.md.
+LOGO-SOURCES.md. Rows marked **AI illustration** are AI-generated pictures of an imagined campus, not a real
+place: GAU teaches online. The site shows each with a visible tag (“Illustration · GAU courses are taught
+online”) and alt text that starts with “Illustration”; the content check refuses one without them.
 
 | File (public/images/) | Used on | What it is | Found on / supplied as | Rights | Retrieved |
 | --- | --- | --- | --- | --- | --- |
+| `illustrations/gau-campus-domed-courtyard.webp` (and `-900` size) | Home page, opening section | **AI illustration**: AI-generated campus illustration (domed courtyard), supplied for the website | `assets/originals/gau-campus-illustration-domed-courtyard.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.06 AM (1)); creator and AI tool not stated | 2026-12-10 |
+| `illustrations/gau-campus-aerial.webp` (and `-900` size) | Home page, closing banner | **AI illustration**: AI-generated campus illustration (aerial), supplied for the website | `assets/originals/gau-campus-illustration-aerial.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (7)); creator and AI tool not stated | 2026-12-10 |
+| `illustrations/gau-campus-fountain.webp` (and `-900` size) | About page, GAU at a glance | **AI illustration**: AI-generated campus illustration (fountain), supplied for the website | `assets/originals/gau-campus-illustration-fountain.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (10)); creator and AI tool not stated | 2026-12-10 |
 | `founder/founder-portrait.webp` (and `-900` size) | About page | Founder portrait, supplied by Zaka for Dr. Davidson (6 Dec 2026) | `assets/originals/founder-portrait-2026-12-06.jpg` | GAU's own photograph, supplied for this website by Zaka for Dr. Davidson | 2026-12-06 |
+| `illustrations/gau-campus-archway.webp` (and `-900` size) | Admissions page | **AI illustration**: AI-generated campus illustration (archway), supplied for the website | `assets/originals/gau-campus-illustration-archway.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (8)); creator and AI tool not stated | 2026-12-10 |
+| `illustrations/gau-campus-portico.webp` (and `-900` size) | Programs page | **AI illustration**: AI-generated campus illustration (portico), supplied for the website | `assets/originals/gau-campus-illustration-portico.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (9)); creator and AI tool not stated | 2026-12-10 |
 
 ## Slots without a photograph
 
@@ -47,6 +49,6 @@ None. Every slot has an image.
 
 ## Approval
 
-Every image above was approved on 6 Dec 2026 (Zaka, for Dr. Davidson); each approval is recorded in
-`content/media.json`. A production build refuses any image whose status is not `approved`. For the founder
-portrait, the approval also confirms permission to publish it on this site.
+Every image above was approved on 6 Dec 2026, and the campus illustrations on 10 Dec 2026 (Zaka, for Dr.
+Davidson); each approval is recorded in `content/media.json`. A production build refuses any image whose status
+is not `approved`. For the founder portrait, the approval also confirms permission to publish it on this site.

@@ -1,0 +1,54 @@
+{
+  "status": "approved",
+  "approval": {
+    "by": "Zaka, for Dr. Davidson",
+    "on": "2026-12-10",
+    "basis": "Homepage copy supplied by GAU on 10 Dec 2026 with the instruction to revise the homepage: lead with the educational offerings and benefits, put the disclaimers at the bottom while keeping them accessible, and show six universities and schools."
+  },
+  "source": "GAU's homepage copy, supplied 10 Dec 2026. Used word for word; only the capitalisation of headings is adapted to the site's style.",
+  "tagline": "Transforming Education. Empowering Humanity. Shaping the Future.",
+  "headline": {
+    "lead": "Learn Today. Lead Tomorrow.",
+    "emphasis": "Prosper for a Lifetime."
+  },
+  "intro": "Global Allied Universities (GAU) represents a new generation of global education—where knowledge is transformed into practical skills, professional excellence, entrepreneurial success and meaningful contributions to humanity.",
+  "why": {
+    "heading": "Why Global Allied Universities?",
+    "paragraph": "We believe education should be more than a diploma on the wall. It should be a powerful investment in your future, empowering you to advance your career, build successful enterprises, increase your earning potential and become an exceptional leader in an increasingly competitive world.",
+    "benefits": [
+      "Practical education designed for real-world success.",
+      "Accessible online learning without geographical boundaries.",
+      "Career advancement and entrepreneurial development.",
+      "Executive leadership and professional development programs.",
+      "Artificial intelligence and emerging technology education.",
+      "Specialized healthcare and business education.",
+      "Flexible, accelerated learning opportunities.",
+      "Education designed with a meaningful return on investment."
+    ]
+  },
+  "network": "Through our global network of online educational institutions, innovative professional development programs, executive leadership academies and specialized learning opportunities, we are redefining the relationship between education and real-world success.",
+  "philosophy": "Our educational philosophy combines academic knowledge with practical application, technological innovation, artificial intelligence, business intelligence, healthcare innovation and transformational leadership.",
+  "mission": {
+    "eyebrow": "Our global mission",
+    "statement": "To empower individuals, strengthen communities and develop responsible global leaders committed to human prosperity, improved healthcare delivery, tolerance, world peace and a healthy, balanced planetary ecosystem.",
+    "closing": "We educate not merely to enhance individual success, but to inspire individuals to lead beyond themselves and contribute to a better world for generations to come."
+  },
+  "weekend": {
+    "heading": "Learn on the weekend. Put it to work on Monday.",
+    "emphasis": "Enhance your future!",
+    "paragraphs": [
+      "Your future should not have to wait years for your education to become valuable.",
+      "Discover accelerated educational programs designed to help you acquire actionable knowledge and apply it immediately to your professional and entrepreneurial endeavors."
+    ],
+    "roi": "Practical Education with ROI — Not Just a Diploma on the Wall."
+  },
+  "closing": {
+    "heading": "Your future begins here",
+    "subheading": "One Global Alliance. Unlimited Possibilities."
+  },
+  "ctas": {
+    "schools": "Explore Our Universities",
+    "programs": "Discover Our Programs",
+    "start": "Start Learning Today"
+  }
+}
