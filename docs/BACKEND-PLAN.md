@@ -1,8 +1,7 @@
 # Backend plan
 
-4 Dec 2026, updated 10 Dec 2026 · Status: **B1 built and running in test mode; B3 built, waiting for GitHub sign-in
-setup; B2, B4 to B6 planned**. Effort figures
-are estimates.
+4 Dec 2026, updated 11 Dec 2026 · Status: **B1 built, test mode (waiting for Brevo); B2 built (weekly, free);
+B3 built (waiting for GitHub sign-in setup); B4 to B6 planned**. Effort figures are estimates.
 
 ## Where things stand
 
@@ -22,11 +21,40 @@ plan is for non-commercial use; the plan for launch is still to be confirmed.
 | # | Piece | What it does | How | Needs | Effort (estimate) | Cost |
 |---|---|---|---|---|---|---|
 | B1 | Contact and enquiry form | Visitors send a question; GAU receives it by email; with consent, the person is added to a Brevo list | Form on `/contact/` posting to a Vercel Function (`api/contact.mjs`), which calls the Brevo API | Brevo API key, the inbox that receives enquiries, approved consent wording, a privacy policy | **Built 5 Dec, test mode** | None (Brevo free tier; Vercel plan to confirm) |
-| B2 | Course sync | Pulls current titles, prices and links from Thinkific and Kajabi, and flags any change for review instead of publishing it | A script run on demand or on a schedule that updates `content/courses.json` and lists the differences | Thinkific API key; Kajabi Public API (Pro plan or $25/month add-on) | 2–3 days | Possibly the Kajabi add-on |
+| B2 | Course sync | Pulls current titles, prices and links from Thinkific and Kajabi, and flags any change for review instead of publishing it | Weekly GitHub Actions job (`.github/workflows/catalog-sync.yml`) running `npm run catalog:check -- --update` on the public catalog pages; opens one pull request to review | Nothing (public pages; no API key or add-on) | **Built 11 Dec** | None |
 | B3 | Content editing for staff | Staff edit text, courses and approvals in a web form instead of code files | Decap CMS at `/admin/`, saving drafts to GitHub for review; sign-in through a Vercel Function (`api/cms-auth.mjs`) | A GitHub OAuth App, Vercel settings naming the super admins and admins, their GitHub accounts | **Built 10 Dec; see [STAFF-EDITING.md](STAFF-EDITING.md)** | None |
 | B4 | One GAU login and student dashboard | One account for both platforms; one page showing a student's courses and progress | Identity service with single sign-on into Thinkific (and Kajabi if supported), plus a small server and database for the dashboard | Thinkific Plus plan, Kajabi SSO confirmation, server hosting, a privacy and data-protection review | 2–4 weeks | Plan upgrade and hosting; needs budget approval |
 | B5 | Live classes | Scheduled online classes inside courses | Thinkific Live Lessons (Zoom), or Zoom links on Kajabi | A Zoom account, confirmed instructors, a recording-consent policy | 2–3 days to set up | Zoom plan if needed |
 | B6 | AI student assistant | Answers visitors' questions from approved site content only, says it is AI, hands off to a person | Hosted AI API behind a small endpoint, limited to approved content | Budget approval, approved answer sources, a usage policy | 1–2 weeks | AI usage fees |
+
+## B2 in detail: weekly course sync (built 11 Dec 2026)
+
+**Decision:** the sync reads GAU's **public** catalog pages (Thinkific `/collections`, the Kajabi store and each
+checkout link) instead of the platforms' APIs. It needs no API key and avoids the Kajabi API add-on (about
+$25/month). It is read-only on both platforms. The APIs are only worth adding if GAU wants data the public pages do
+not show (enrollments, sales).
+
+**How it works**
+
+1. Every Monday at 05:00 UTC (and on GitHub → Actions → Catalog sync → **Run workflow**), the job runs
+   `node scripts/catalog-check.mjs --update`.
+2. It compares every course's price, description and checkout link with the live pages, loads every listing and
+   checkout link (3 at a time; a refusal is retried after a pause, because Kajabi briefly refuses fast requests),
+   and lists courses that are new on the live sites or missing from them.
+3. If anything differs, it opens **one** pull request (branch `bot/catalog-sync`, updated each week while open)
+   with the changes to `content/courses.json` and the full report. Vercel builds a preview of it.
+4. A super admin reviews and merges it to publish, or closes it. Nothing goes live on its own. New courses are
+   never added automatically: each needs a school and approval (add them in the editor).
+5. If the organization does not allow GitHub Actions to open pull requests, the job opens an issue instead and
+   says how to allow it (Settings → Actions → General).
+
+**First run (11 Dec 2026, on this computer):** 115 Thinkific and 34 Kajabi cards; no price or title differences;
+one checkout link broken on Kajabi (*Purpose, Peace, and the Lion Leader Life*, 404); one description updated on
+Thinkific (*Lion Pride Leadership Certification*, "10 lessons"); six courses on Thinkific that the website does
+not list.
+
+**Note:** GitHub pauses scheduled jobs in a public repository after 60 days without any commits. Run it by hand
+to restart.
 
 ## B1 in detail: the contact form (built, test mode)
 
@@ -113,7 +141,7 @@ Remaining:
 ## Decisions for Dr. Davidson
 
 - Approve B1 (built; no cost on Brevo's free tier) for live use once the consent wording is approved.
-- Decide whether to pay for the Kajabi API add-on (B2) and the Thinkific Plus plan (B4).
+- Decide whether to pay for the Thinkific Plus plan (B4). B2 no longer needs the Kajabi API add-on.
 - B3: only super admins and admins may edit (decided 11 Dec 2026). Name them (GitHub usernames), and decide whether
   the repository should be private.
 - Set priorities among B2 and B4 to B6.

@@ -7,14 +7,18 @@
 // Kajabi: the American Elite University store page (each card pairs a course title with its checkout offer).
 // Report: qa-report/catalog/CATALOG.md and catalog.json (the raw live listing).
 // Courses that are new on the live sites are reported, never added automatically (each needs a school and approval).
+// Backend phase B2: .github/workflows/catalog-sync.yml runs this with --update every week and, when something
+// changed, opens a pull request for a super admin to review. With --update it also lists what it changed, and on
+// GitHub Actions writes review=true|false and the counts to $GITHUB_OUTPUT.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COURSES_FILE = path.join(root, "content", "courses.json");
 const courses = JSON.parse(readFileSync(COURSES_FILE, "utf8")).courses;
+const before = new Map(courses.map((c) => [c.slug, structuredClone(c)]));
 const UPDATE = process.argv.includes("--update");
 const today = new Date().toLocaleDateString("en-CA");
 const site = JSON.parse(readFileSync(path.join(root, "content", "site.json"), "utf8"));
@@ -129,23 +133,32 @@ console.log("\n" + md.join("\n"));
 
 // ---- --update: write what the live sites show into courses.json ----
 if (UPDATE) {
-  // Load every listing page and Kajabi offer page once, a few at a time, and keep the HTTP status
+  // Load every listing page and Kajabi offer page once, a few at a time, and keep the HTTP status. Kajabi briefly
+  // refuses (403) when asked too quickly, so a refusal or server error is retried after a pause before it counts.
+  const RETRY = new Set([403, 429, 500, 502, 503, 504]);
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function statusOf(u) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const res = await fetch(u, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(20000) });
+        await res.body?.cancel();
+        if (!RETRY.has(res.status) || attempt === 3) return res.status;
+      } catch {
+        if (attempt === 3) return null;
+      }
+      await pause(5000 * attempt);
+    }
+  }
   const urls = [...new Set(courses.flatMap((c) => [c.listingUrl, matchOf.get(c)?.platform === "kajabi" ? matchOf.get(c).url : null]).filter(Boolean))];
   const status = new Map();
   let next = 0;
   const worker = async () => {
     while (next < urls.length) {
       const u = urls[next++];
-      try {
-        const res = await fetch(u, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(20000) });
-        status.set(u, res.status);
-        await res.body?.cancel();
-      } catch {
-        status.set(u, null);
-      }
+      status.set(u, await statusOf(u));
     }
   };
-  await Promise.all(Array.from({ length: 6 }, worker));
+  await Promise.all(Array.from({ length: 3 }, worker));
 
   for (const c of courses) {
     const m = matchOf.get(c);
@@ -169,4 +182,39 @@ if (UPDATE) {
   const bad = courses.filter((c) => c.linkCheck.listingStatus !== 200 || (c.offerUrl && c.linkCheck.offerStatus !== 200));
   console.log(`\nUpdated content/courses.json: ${courses.length} courses, ${urls.length} links loaded, ${bad.length} not answering 200.`);
   bad.forEach((c) => console.log(`  ! ${c.slug}: listing ${c.linkCheck.listingStatus}${c.offerUrl ? `, offer ${c.linkCheck.offerStatus}` : ""}`));
+
+  // What actually changed (check dates alone do not count)
+  const short = (v) => (v == null ? "none" : JSON.stringify(v).length > 90 ? JSON.stringify(v).slice(0, 87) + "…\"" : JSON.stringify(v));
+  const changes = [];
+  for (const c of courses) {
+    const o = before.get(c.slug);
+    for (const [label, get] of [
+      ["price", (x) => x.priceUsd],
+      ["description", (x) => x.description],
+      ["checkout link", (x) => x.offerUrl],
+      ["listing link status", (x) => x.linkCheck?.listingStatus],
+      ["checkout link status", (x) => x.linkCheck?.offerStatus],
+    ]) {
+      if (JSON.stringify(get(o)) !== JSON.stringify(get(c))) changes.push(`- ${c.title}: ${label} ${short(get(o))} → ${short(get(c))}`);
+    }
+  }
+  const extra = [
+    `## Changes written to content/courses.json (${changes.length})`,
+    ...changes,
+    "",
+    `## Links not answering 200 (${bad.length})`,
+    ...bad.map((c) => `- ${c.title}: listing ${c.linkCheck.listingStatus}${c.offerUrl ? `, checkout ${c.linkCheck.offerStatus}` : ""}`),
+    "",
+  ];
+  writeFileSync(path.join(dir, "CATALOG.md"), [...md, ...extra].join("\n"));
+  console.log("\n" + extra.join("\n"));
+
+  const review = changes.length + bad.length + rows.added.length + rows.gone.length + rows.titleChanged.length > 0;
+  if (process.env.GITHUB_OUTPUT) {
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      [`review=${review}`, `changes=${changes.length}`, `broken=${bad.length}`, `added=${rows.added.length}`, `gone=${rows.gone.length}`].join("\n") + "\n",
+    );
+  }
+  console.log(review ? "\nSomething needs review." : "\nNothing changed.");
 }

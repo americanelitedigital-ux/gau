@@ -1,0 +1,86 @@
+# Backend phase B2: weekly course sync. Compares the website's course list with GAU's public Thinkific and Kajabi
+# pages (read-only: it only loads public pages, never changes anything there). When something differs, it opens
+# or updates one pull request with the changes for a super admin to review. Nothing goes live until it is merged.
+# Details: docs/BACKEND-PLAN.md (B2).
+
+name: Catalog sync
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays 05:00 UTC
+  workflow_dispatch: # "Run workflow" button on GitHub → Actions → Catalog sync
+  push:
+    branches: [main]
+    paths: [".github/workflows/catalog-sync.yml", "scripts/catalog-check.mjs"]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with the live course sites (read-only)
+        id: check
+        run: node scripts/catalog-check.mjs --update
+
+      - name: Summary
+        if: always()
+        run: test -f qa-report/catalog/CATALOG.md && cat qa-report/catalog/CATALOG.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Open or update the review
+        if: steps.check.outputs.review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: bot/catalog-sync
+          TITLE: "Catalog sync: review changes from Thinkific and Kajabi"
+          ISSUE_TITLE: "Catalog check: needs review"
+        run: |
+          {
+            echo "The weekly course sync found differences between the website and GAU's Thinkific and Kajabi sites."
+            echo
+            echo "- **Price, description and link changes** are in this pull request. Check the Vercel preview, then"
+            echo "  merge to publish them, or close it to ignore them."
+            echo "- **Courses new on the live sites** are not added automatically: each needs a school and approval."
+            echo "  Add them in the editor (/admin/ → Courses → Add course) if they should appear on the website."
+            echo "- **Broken links** must be fixed on Kajabi or Thinkific; until then, consider setting the course to"
+            echo "  Pending in the editor so the website hides it."
+            echo
+            cat qa-report/catalog/CATALOG.md
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet -- content/courses.json; then
+            git checkout -B "$BRANCH"
+            git add content/courses.json
+            git commit -m "Catalog sync: changes found on Thinkific and Kajabi"
+            git push --force origin "$BRANCH"
+            if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+              gh pr edit "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+              exit 0
+            fi
+            if gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"; then
+              exit 0
+            fi
+            echo "::warning::Could not open a pull request. Allow it in Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'. Reporting in an issue instead; the changes are on branch $BRANCH."
+            printf '\n\nThe changes are on branch `%s`; open a pull request from it to review them.\n' "$BRANCH" >> "$RUNNER_TEMP/body.md"
+          fi
+
+          # Nothing to merge (only new or missing courses to report), or no pull request allowed: use one issue.
+          number="$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number -q '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi

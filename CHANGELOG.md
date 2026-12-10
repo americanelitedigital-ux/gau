@@ -1,5 +1,13 @@
 # Changelog
 
+## 11 Dec 2026: weekly course sync (backend B2)
+
+- New GitHub Actions job `.github/workflows/catalog-sync.yml`: every Monday it compares the website's courses with
+  GAU's public Thinkific and Kajabi pages (read-only) and, when anything differs, opens one pull request with the
+  changes and a report for a super admin to review. No API key or paid add-on needed.
+- `catalog-check --update` now lists exactly what it changed, checks links 3 at a time and retries a refusal
+  after a pause (Kajabi briefly refuses fast requests, which had looked like broken links).
+
 ## 11 Dec 2026: only super admins and admins can edit
 
 - The editor at `/admin/` now lets in only GitHub accounts named as super admins (`CMS_SUPER_ADMINS`) or admins
