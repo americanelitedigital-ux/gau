@@ -1,5 +1,13 @@
 # Changelog
 
+## 11 Dec 2026: only super admins and admins can edit
+
+- The editor at `/admin/` now lets in only GitHub accounts named as super admins (`CMS_SUPER_ADMINS`) or admins
+  (`CMS_ADMINS`) in Vercel, and only if GitHub also lets that account write to the repository. Other people with
+  repository access are turned away. With no super admin named, sign-in stays off.
+- Super admins can publish directly; with the recommended GitHub rule, an admin's change needs a super admin's
+  approval. Setup: `docs/STAFF-EDITING.md`. 3 new tests (16 for sign-in).
+
 ## 10 Dec 2026: staff content editor (backend B3)
 
 - New editor at `/admin/` (Decap CMS): staff can edit page text, policies, contact details, courses, school pages

@@ -3,17 +3,22 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cmsAuthRoute, isConfigured } from "./cms-auth.mjs";
+import { cmsAuthRoute, isConfigured, roleOf } from "./cms-auth.mjs";
 
 const SITE = "https://globalallieduniversities.com";
-const ENV = { CMS_GITHUB_CLIENT_ID: "client-id", CMS_GITHUB_CLIENT_SECRET: "client-secret" };
+const ENV = {
+  CMS_GITHUB_CLIENT_ID: "client-id",
+  CMS_GITHUB_CLIENT_SECRET: "client-secret",
+  CMS_SUPER_ADMINS: "Owner-One, @owner-two",
+  CMS_ADMINS: "editor-a editor-b",
+};
 
 function get(query = "", cookie) {
   return new Request(`${SITE}/api/cms-auth/${query}`, { headers: cookie ? { cookie } : {} });
 }
 
-/** Stand-in for GitHub: answers the token exchange, then the repository permission check. */
-function fakeGitHub({ token = "gho_test", push = true, tokenStatus = 200, repoStatus = 200 } = {}) {
+/** Stand-in for GitHub: answers the token exchange, the account lookup, then the repository permission check. */
+function fakeGitHub({ token = "gho_test", login = "owner-one", push = true, tokenStatus = 200, userStatus = 200, repoStatus = 200 } = {}) {
   const calls = [];
   const fn = async (url, init = {}) => {
     calls.push({ url, init });
@@ -22,6 +27,7 @@ function fakeGitHub({ token = "gho_test", push = true, tokenStatus = 200, repoSt
         status: tokenStatus,
       });
     }
+    if (url === "https://api.github.com/user") return new Response(JSON.stringify({ login }), { status: userStatus });
     return new Response(JSON.stringify({ permissions: { push } }), { status: repoStatus });
   };
   fn.calls = calls;
@@ -35,10 +41,14 @@ async function startSignIn(env = ENV) {
 }
 
 describe("staff sign-in", () => {
-  it("is off until both GitHub settings exist", async () => {
+  it("is off until both GitHub settings and at least one super admin exist", async () => {
     assert.equal(isConfigured({}), false);
     assert.equal(isConfigured({ CMS_GITHUB_CLIENT_ID: "x" }), false);
+    assert.equal(isConfigured({ ...ENV, CMS_SUPER_ADMINS: "" }), false);
+    assert.equal(isConfigured({ ...ENV, CMS_SUPER_ADMINS: " , " }), false);
+    assert.equal(isConfigured({ ...ENV, CMS_ADMINS: undefined }), true);
     assert.equal(isConfigured(ENV), true);
+    assert.equal((await cmsAuthRoute(get("?provider=github"), { ...ENV, CMS_SUPER_ADMINS: "" })).status, 503);
     const res = await cmsAuthRoute(get("?provider=github"), {});
     assert.equal(res.status, 503);
     assert.match(await res.text(), /not set up yet/);
@@ -102,8 +112,10 @@ describe("staff sign-in", () => {
       code: "abc",
       redirect_uri: `${SITE}/api/cms-auth/`,
     });
-    assert.equal(github.calls[1].url, "https://api.github.com/repos/americanelitedigital-ux/gau");
-    assert.equal(github.calls[1].init.headers.authorization, "Bearer gho_test");
+    assert.equal(github.calls[1].url, "https://api.github.com/user");
+    assert.equal(github.calls[2].url, "https://api.github.com/repos/americanelitedigital-ux/gau");
+    assert.equal(github.calls[2].init.headers.authorization, "Bearer gho_test");
+    assert.match(html, /Signed in as super admin/);
   });
 
   it("only posts the token to this same site, and only to the window that answers", async () => {
@@ -128,6 +140,37 @@ describe("staff sign-in", () => {
     assert.equal(html.match(/<\/script>/g).length, 1);
   });
 
+  it("knows the two roles, ignoring case, spaces and a leading @", () => {
+    assert.equal(roleOf("owner-one", ENV), "super admin");
+    assert.equal(roleOf("OWNER-TWO", ENV), "super admin");
+    assert.equal(roleOf("Editor-B", ENV), "admin");
+    assert.equal(roleOf("someone-else", ENV), null);
+    assert.equal(roleOf("", ENV), null);
+    assert.equal(roleOf(undefined, ENV), null);
+    assert.equal(roleOf("owner", ENV), null, "no partial matches");
+    assert.equal(roleOf("editor-a", { ...ENV, CMS_SUPER_ADMINS: "editor-a" }), "super admin", "super admin wins");
+  });
+
+  it("lets an admin in", async () => {
+    const { state, cookie } = await startSignIn();
+    const res = await cmsAuthRoute(get(`?code=abc&state=${state}`, cookie), ENV, { fetchImpl: fakeGitHub({ login: "editor-a" }) });
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.match(html, /Signed in as admin/);
+    assert.ok(html.includes("gho_test"));
+  });
+
+  it("refuses anyone who is not a super admin or admin, even with write access to the repository", async () => {
+    const { state, cookie } = await startSignIn();
+    const github = fakeGitHub({ login: "other-collaborator", push: true });
+    const res = await cmsAuthRoute(get(`?code=abc&state=${state}`, cookie), ENV, { fetchImpl: github });
+    assert.equal(res.status, 403);
+    const html = await res.text();
+    assert.match(html, /Only the website(&#39;|')s super admins and admins/);
+    assert.ok(!html.includes("gho_test"), "token is not handed over");
+    assert.equal(github.calls.length, 2, "stops before asking about the repository");
+  });
+
   it("refuses an account that cannot write to the repository", async () => {
     const { state, cookie } = await startSignIn();
     const res = await cmsAuthRoute(get(`?code=abc&state=${state}`, cookie), ENV, {
@@ -135,7 +178,7 @@ describe("staff sign-in", () => {
     });
     assert.equal(res.status, 403);
     const html = await res.text();
-    assert.match(html, /does not have permission/);
+    assert.match(html, /Only the website/);
     assert.ok(!html.includes("gho_test"), "token is not handed over");
     assert.ok(html.includes("authorization:github:error:"));
   });
@@ -169,6 +212,8 @@ describe("staff sign-in", () => {
         fakeGitHub({ token: null }),
         fakeGitHub({ tokenStatus: 500 }),
         fakeGitHub({ repoStatus: 404 }),
+        fakeGitHub({ userStatus: 401 }),
+        fakeGitHub({ login: null }),
         async () => {
           throw new TypeError("network down");
         },

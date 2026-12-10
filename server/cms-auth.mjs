@@ -5,12 +5,20 @@
 //   1. /admin/ opens a pop-up at /api/cms-auth/?provider=github. This sends the person to GitHub to sign in,
 //      with a one-time "state" value kept in a short-lived cookie to block forged sign-ins.
 //   2. GitHub sends them back to /api/cms-auth/?code=…&state=…. The code is swapped for an access token, and the
-//      token is only accepted if that GitHub account may write to the website's repository.
+//      token is only accepted if the GitHub account is named as a super admin or admin below AND may write to
+//      the website's repository. Everyone else is turned away, even other people with access to the repository.
 //   3. The pop-up hands the token to the /admin/ window (same site only) and closes.
+//
+// Roles (decided 11 Dec 2026: only super admins and admins may edit):
+//   super admin  edits and publishes; manages who is an admin (these lists in Vercel, and GitHub access)
+//   admin        edits and publishes; with the recommended GitHub rule (docs/STAFF-EDITING.md) an admin's
+//                change needs a super admin's approval before it goes live
 //
 // Settings: Vercel project environment variables. Never put them in code or git.
 //   CMS_GITHUB_CLIENT_ID      } from the GitHub OAuth App created for the editor; its callback URL must be
 //   CMS_GITHUB_CLIENT_SECRET  } https://globalallieduniversities.com/api/cms-auth/
+//   CMS_SUPER_ADMINS          GitHub usernames of the super admins, comma-separated (at least one, or sign-in is off)
+//   CMS_ADMINS                GitHub usernames of the admins, comma-separated (may be empty)
 //   CMS_GITHUB_REPO           optional, default americanelitedigital-ux/gau
 //   CMS_GITHUB_SCOPE          optional, default public_repo; set to "repo" if the repository is made private
 //
@@ -21,11 +29,31 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 const STATE_COOKIE = "gau_cms_state";
 const DEFAULT_REPO = "americanelitedigital-ux/gau";
 const NO_ACCESS =
-  "This GitHub account does not have permission to edit the website. Ask the site administrator to add it.";
+  "Only the website's super admins and admins can use the editor. Ask a super admin to add this GitHub account.";
 const FAILED = "Sign-in did not complete. Close this window and try again.";
 
+/** A comma- or space-separated list of GitHub usernames, compared without case and without a leading "@". */
+function names(value) {
+  return new Set(
+    String(value ?? "")
+      .split(/[\s,]+/)
+      .map((n) => n.trim().replace(/^@/, "").toLowerCase())
+      .filter(Boolean),
+  );
+}
+
+/** "super admin", "admin", or null for anyone else. */
+export function roleOf(login, env) {
+  const who = String(login ?? "").toLowerCase();
+  if (!who) return null;
+  if (names(env.CMS_SUPER_ADMINS).has(who)) return "super admin";
+  if (names(env.CMS_ADMINS).has(who)) return "admin";
+  return null;
+}
+
+/** Sign-in is on only with the GitHub app settings and at least one super admin. */
 export function isConfigured(env) {
-  return Boolean(env.CMS_GITHUB_CLIENT_ID && env.CMS_GITHUB_CLIENT_SECRET);
+  return Boolean(env.CMS_GITHUB_CLIENT_ID && env.CMS_GITHUB_CLIENT_SECRET && names(env.CMS_SUPER_ADMINS).size > 0);
 }
 
 function readCookie(request, name) {
@@ -68,13 +96,13 @@ function page(status, title, body, { script = "", headers = {} } = {}) {
  * opened it, waits for that window to answer, then sends the result. Both directions are limited to this site's
  * own address, so no other site can receive the token.
  */
-function handOff(status, content) {
+function handOff(status, content, role) {
   const message = `authorization:github:${status}:${JSON.stringify(content)}`;
   const script =
     `(function(){var o=location.origin,m=${JSON.stringify(message).replace(/</g, "\\u003c")};` +
     `function r(e){if(e.origin!==o)return;window.removeEventListener("message",r);e.source.postMessage(m,o);}` +
     `window.addEventListener("message",r);if(window.opener){window.opener.postMessage("authorizing:github",o);}})();`;
-  const text = status === "success" ? "Signed in. This window will close." : content.message;
+  const text = status === "success" ? `Signed in as ${role}. This window will close.` : content.message;
   return page(status === "success" ? 200 : 403, "Staff sign-in", text, { script, headers: { "set-cookie": clearCookie } });
 }
 
@@ -129,20 +157,27 @@ export async function cmsAuthRoute(request, env, { fetchImpl = fetch } = {}) {
       return handOff("error", { message: FAILED });
     }
 
-    // Only people who may write to the repository get into the editor.
-    const repo = env.CMS_GITHUB_REPO || DEFAULT_REPO;
-    const repoResponse = await fetchImpl(`https://api.github.com/repos/${repo}`, {
+    const github = {
       headers: {
         accept: "application/vnd.github+json",
         authorization: `Bearer ${token}`,
         "user-agent": "gau-website-cms",
         "x-github-api-version": "2022-11-28",
       },
-    });
+    };
+
+    // Only the named super admins and admins get into the editor...
+    const userResponse = await fetchImpl("https://api.github.com/user", github);
+    const role = userResponse.ok ? roleOf((await userResponse.json()).login, env) : null;
+    if (!role) return handOff("error", { message: NO_ACCESS });
+
+    // ...and only if GitHub also lets that account write to the repository (needed to save changes).
+    const repo = env.CMS_GITHUB_REPO || DEFAULT_REPO;
+    const repoResponse = await fetchImpl(`https://api.github.com/repos/${repo}`, github);
     const canWrite = repoResponse.ok && (await repoResponse.json()).permissions?.push === true;
     if (!canWrite) return handOff("error", { message: NO_ACCESS });
 
-    return handOff("success", { token, provider: "github" });
+    return handOff("success", { token, provider: "github" }, role);
   } catch (e) {
     console.error(`cms-auth: ${e instanceof Error ? e.name : "error"}`);
     return handOff("error", { message: FAILED });
