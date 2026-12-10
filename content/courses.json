@@ -1133,14 +1133,19 @@
       "facts": {},
       "flags": [],
       "review": {
-        "status": "approved",
+        "status": "pending",
         "approvedBy": "Zaka, for Dr. Davidson",
         "approvedOn": "2026-12-06",
         "basis": "Approved on Zaka's instruction for Dr. Davidson. Title, price and link match GAU's live listing; the flagged items are accepted as GAU publishes them.",
         "acceptedFlags": [
           "no-description"
         ],
-        "checkoutVerifiedOn": null
+        "checkoutVerifiedOn": null,
+        "onHold": {
+          "since": "2026-12-11",
+          "by": "Zaka, for Dr. Davidson",
+          "reason": "Hidden from the live site because its Kajabi checkout (offers/CZxsQd9c) returns 404 'not found'. Set the status back to approved once GAU fixes the offer in Kajabi and the Enroll button works."
+        }
       },
       "source": {
         "checkedOn": "2026-12-06",

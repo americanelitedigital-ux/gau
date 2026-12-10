@@ -1,5 +1,11 @@
 # Changelog
 
+## 11 Dec 2026: course hidden until its Kajabi checkout is fixed
+
+- *Purpose, Peace, and the Lion Leader Life* ($49) is hidden from the live site (status set to pending, with an
+  `onHold` note in `content/courses.json`): its Enroll button led to Kajabi's "not found" page. Set the status
+  back to approved once GAU fixes the offer in Kajabi. The catalog now shows 142 courses.
+
 ## 11 Dec 2026: weekly course sync (backend B2)
 
 - New GitHub Actions job `.github/workflows/catalog-sync.yml`: every Monday it compares the website's courses with

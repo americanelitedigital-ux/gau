@@ -49,7 +49,7 @@ not show (enrollments, sales).
    says how to allow it (Settings → Actions → General).
 
 **First run (11 Dec 2026, on this computer):** 115 Thinkific and 34 Kajabi cards; no price or title differences;
-one checkout link broken on Kajabi (*Purpose, Peace, and the Lion Leader Life*, 404); one description updated on
+one checkout link broken on Kajabi (*Purpose, Peace, and the Lion Leader Life*, 404; hidden on the website the same day until GAU fixes it); one description updated on
 Thinkific (*Lion Pride Leadership Certification*, "10 lessons"); six courses on Thinkific that the website does
 not list.
 
