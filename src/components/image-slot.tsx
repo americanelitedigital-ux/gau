@@ -57,7 +57,7 @@ export function ImageSlot({
         {slot.label ? (
           <span
             aria-hidden="true"
-            className="absolute top-3 right-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full bg-black/70 px-2.5 py-1 text-[11px] leading-tight font-medium text-white backdrop-blur sm:text-xs"
+            className="absolute top-2 right-2 z-10 rounded bg-black/50 px-1.5 py-0.5 text-[10px] leading-tight font-medium tracking-wide text-white/90 uppercase backdrop-blur-sm"
           >
             {slot.label}
           </span>

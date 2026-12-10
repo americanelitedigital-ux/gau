@@ -36,7 +36,7 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       },
-      "label": "Illustration · GAU courses are taught online"
+      "label": "Illustration"
     },
     {
       "id": "home-online",
@@ -137,7 +137,7 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       },
-      "label": "Illustration · GAU courses are taught online"
+      "label": "Illustration"
     },
     {
       "id": "about-hero",
@@ -174,7 +174,7 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       },
-      "label": "Illustration · GAU courses are taught online"
+      "label": "Illustration"
     },
     {
       "id": "founder-portrait",
@@ -245,7 +245,7 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       },
-      "label": "Illustration · GAU courses are taught online"
+      "label": "Illustration"
     },
     {
       "id": "online-learning-hero",
@@ -314,7 +314,7 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown labelled as an illustration because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       },
-      "label": "Illustration · GAU courses are taught online"
+      "label": "Illustration"
     },
     {
       "id": "institutions-hero",
@@ -351,34 +351,39 @@
     {
       "id": "school-aeu",
       "title": "American Elite University: profile image",
-      "brief": "Professional and executive education.",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
         "School profile: aeu"
       ],
       "aspect": "16/10",
       "art": "campus",
       "required": false,
-      "file": "programs/business-conference-presentation.webp",
-      "alt": "Speaker presenting to an audience at a professional conference",
+      "file": "illustrations/gau-campus-grand-courtyard.webp",
+      "alt": "Illustration of an imagined campus: a domed hall with the GAU seal above a garden courtyard. GAU courses are taught online.",
       "status": "approved",
       "source": {
-        "provider": "Pexels",
-        "id": 7648050,
-        "title": "A Woman Talking in front of an Audience at a Business Conference",
-        "pageUrl": "https://www.pexels.com/photo/a-woman-talking-in-front-of-an-audience-at-a-business-conference-7648050/",
-        "photographer": "RDNE Stock project",
-        "photographerUrl": "https://www.pexels.com/@rdne/",
-        "location": "Not stated",
-        "license": "Pexels License",
-        "licenseUrl": "https://www.pexels.com/license/",
-        "retrievedOn": "2026-11-27",
-        "crop": "3/2"
+        "provider": "GAU",
+        "id": "campus-illustration-grand-courtyard",
+        "title": "AI-generated campus illustration (grand courtyard), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-grand-courtyard.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "16/10",
+        "replaces": "Pexels 7648050 (“A Woman Talking in front of an Audience at a Business Conference”), used until 10 Dec 2026"
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-06",
-        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
-      }
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      },
+      "label": "Illustration"
     },
     {
       "id": "school-iulhd",
@@ -538,6 +543,150 @@
         "by": "Zaka, for Dr. Davidson",
         "on": "2026-12-06",
         "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Approved on Zaka's instruction for Dr. Davidson."
+      }
+    },
+    {
+      "id": "schools-hero",
+      "title": "Schools: main image",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Schools page"
+      ],
+      "aspect": "4/3",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-lawn.webp",
+      "alt": "Illustration of an imagined campus: a columned hall marked “Global Allied Universities” across a wide lawn. GAU courses are taught online.",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-lawn",
+        "title": "AI-generated campus illustration (lawn), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-lawn.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (6)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "courses-hero",
+      "title": "Course catalog: main image",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Course catalog page"
+      ],
+      "aspect": "4/3",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-sunset.webp",
+      "alt": "Illustration of an imagined campus at sunset: domed halls and gardens behind a building marked “Global Allied Universities”. GAU courses are taught online.",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-sunset",
+        "title": "AI-generated campus illustration (sunset), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-sunset.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (5)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "contact-hero",
+      "title": "Contact: main image",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Contact page"
+      ],
+      "aspect": "4/3",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-pavilion.webp",
+      "alt": "Illustration of an imagined campus: a garden pavilion with reading chairs beside a hall carrying the GAU seal. GAU courses are taught online.",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-pavilion",
+        "title": "AI-generated campus illustration (pavilion), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-pavilion.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.06 AM); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "sign-in-hero",
+      "title": "Student sign-in: main image",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Student sign-in page"
+      ],
+      "aspect": "4/3",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-garden-hall.webp",
+      "alt": "Illustration of an imagined campus: a hall marked “Global Allied Universities” beside a garden path. GAU courses are taught online.",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-garden-hall",
+        "title": "AI-generated campus illustration (garden hall), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-garden-hall.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-08 12.41.07 AM (4)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-10",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-10",
+        "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       }
     }
   ]

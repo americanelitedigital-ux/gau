@@ -1,5 +1,14 @@
 # Changelog
 
+## 10 Dec 2026: all ten campus illustrations in use, smaller tag
+
+- The other five supplied campus illustrations are now used: the headers of the Schools page, the Course
+  catalog, Contact and Student sign-in, and the American Elite University (flagship) page, where it replaces a
+  stock photo.
+- The tag on every illustration is now a small "Illustration" mark in the corner instead of a sentence. The alt
+  text still says each is an illustration and that GAU courses are taught online.
+- Schools page: "five schools" in words, as on the home page.
+
 ## 10 Dec 2026: new homepage and campus illustrations
 
 - **Homepage rewritten with GAU's copy** (`content/home.json`, approved, word for word).

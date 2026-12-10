@@ -44,7 +44,7 @@ The open points at the end need a decision or an action, but they do not block l
 | 16 | Photographs and seals | 16 licensed stock photos (illustrations only, without labels), your portrait, and the GAU seal plus six school seals from GAU's sites | Zaka's decision |
 | 17 | Publication check | A purchase test is no longer required to publish. Instead, every course link must have answered at the last link check. A purchase test is still recommended | Zaka's instruction; nothing on this website takes payment |
 | 18 | Homepage (10 Dec 2026) | GAU's homepage copy, word for word: the promise, benefits, mission and the three calls to action lead the page; the offerings come first; the disclaimers move to an "Important information" section at the bottom, linked from the top of the page; the site says six universities and schools throughout | GAU's copy and instruction of 10 Dec 2026, relayed by Zaka |
-| 19 | Campus illustrations (10 Dec 2026) | Five of the ten AI-generated campus pictures supplied on 10 Dec replace stock photos on the Home page (2), About, Admissions and Programs. Each carries a visible tag, "Illustration · GAU courses are taught online", because GAU has no campus like this | Zaka's decision, 10 Dec 2026 |
+| 19 | Campus illustrations (10 Dec 2026) | All ten AI-generated campus pictures supplied on 10 Dec are used: Home page (2), About, Admissions, Programs, Schools, Course catalog, Contact, Student sign-in and the American Elite University page. Each carries a small visible "Illustration" mark, because GAU teaches online and has no campus like this | Zaka's decision, 10 Dec 2026; the mark was kept small at Zaka's request instead of removed |
 
 ## Still open (not blocking launch)
 

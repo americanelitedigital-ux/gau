@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { ArrowRight } from "@/components/icons";
+import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
@@ -32,6 +33,11 @@ export default function ContactPage() {
           </>
         }
         lead="Write to us and we will reply."
+        aside={
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="contact-hero" className="aspect-[4/3]" sizes="320px" priority />
+          </div>
+        }
       />
       <div
         className={`mx-auto grid max-w-5xl items-start gap-6 px-4 py-16 sm:px-6 ${showForm ? "md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" : ""}`}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/catalog-browser";
 import { toSummary } from "@/components/course-card";
 import { DisclosurePanel } from "@/components/disclosure";
+import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { coursesForSchool, getCourses, getSchool, getSchools } from "@/lib/content";
 
@@ -27,6 +28,11 @@ export default function CatalogPage() {
           </>
         }
         lead={`${courses.length} courses from ${schools.length} schools. Each course page links to its enrollment page on Kajabi or Thinkific.`}
+        aside={
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="courses-hero" className="aspect-[4/3]" sizes="320px" priority />
+          </div>
+        }
       />
       <div className="relative mx-auto -mt-8 max-w-7xl px-4 pb-24 sm:px-6">
         <CatalogBrowser courses={courses} schools={schools} />

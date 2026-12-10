@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "@/components/icons";
 import { Monogram } from "@/components/monogram";
+import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
 
@@ -39,6 +40,11 @@ export default function SignInPage() {
           </>
         }
         lead="Courses are on two platforms, and each has its own account. Your sign-in for one does not work on the other."
+        aside={
+          <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
+            <ImageSlot id="sign-in-hero" className="aspect-[4/3]" sizes="320px" priority />
+          </div>
+        }
       />
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
         <ul className="grid gap-5 md:grid-cols-2">
