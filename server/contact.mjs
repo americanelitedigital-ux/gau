@@ -60,7 +60,7 @@ function json(status, body, headers = {}) {
 }
 
 /** CORS headers when the request comes from an allowed site; null when the site is not allowed. */
-function corsFor(request, env) {
+export function corsFor(request, env) {
   const origin = request.headers.get("origin");
   if (!origin) return null; // browsers always send Origin on a form POST; anything without it is not our form
   let originHost;
@@ -79,7 +79,7 @@ function corsFor(request, env) {
   return null;
 }
 
-function clientKey(request) {
+export function clientKey(request) {
   const ip =
     request.headers.get("x-real-ip") ||
     (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() ||

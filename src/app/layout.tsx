@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AssistantWidget } from "@/components/assistant-widget";
 import { BackToTop } from "@/components/back-to-top";
 import { InteractiveEffects } from "@/components/interactive-effects";
 import { SiteFooter } from "@/components/site-footer";
@@ -7,6 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { StagingBanner } from "@/components/staging-banner";
 import { getSchools, site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
+
+// AI assistant (backend B6): the build sets this to "test" or "on" only when its function will answer
+const assistantMode = process.env.NEXT_PUBLIC_ASSISTANT;
 
 // Fonts: the system stack defined in globals.css (Segoe UI on Windows), so no web fonts are downloaded.
 
@@ -37,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <BackToTop />
+        {(assistantMode === "test" || assistantMode === "on") && <AssistantWidget mode={assistantMode} />}
         <InteractiveEffects />
         <StagingBanner />
       </body>

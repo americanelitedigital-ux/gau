@@ -318,6 +318,38 @@ else await check("Contact form checks the fields, then answers in test mode", as
   await desk.getByText(/passed every check/).waitFor({ timeout: 3000 });
   return "4 field errors for an empty form, then accepted in test mode (nothing sent)";
 });
+
+// AI assistant (backend B6): hidden unless the build switched it on. In test mode QA asks one question (sample
+// reply, no AI call). In "on" mode QA only opens and closes the panel, so it never spends money.
+const ASSISTANT_SHOWN = /Ask GAU/.test(readFileSync(path.join(out, "index.html"), "utf8"));
+if (!ASSISTANT_SHOWN)
+  await check("AI assistant hidden until it is switched on; its function loads the approved content", async () => {
+    await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+    if (await desk.getByRole("button", { name: "Ask GAU" }).count()) throw new Error("chat button shown");
+    const status = await (await desk.request.get(BASE + "/api/assistant/")).json();
+    if (status.mode !== "off" || !(status.courses > 0)) throw new Error(`function answered ${JSON.stringify(status)}`);
+    return `mode off, ${status.courses} approved courses loaded`;
+  });
+else
+  await check("AI assistant opens, answers and closes with Escape", async () => {
+    await desk.goto(BASE + "/courses/", { waitUntil: "networkidle" });
+    const { mode } = await (await desk.request.get(BASE + "/api/assistant/")).json();
+    const launcher = desk.getByRole("button", { name: "Ask GAU" });
+    await launcher.click();
+    const dialog = desk.getByRole("dialog", { name: "Ask about GAU courses" });
+    await dialog.waitFor();
+    if (!(await dialog.getByLabel("Your question").evaluate((el) => el === document.activeElement)))
+      throw new Error("question box not focused on open");
+    if (mode === "test") {
+      await dialog.getByRole("button", { name: "Which courses are free?" }).click();
+      await dialog.getByText(/^Test mode: this is a sample reply/).waitFor({ timeout: 5000 });
+    }
+    await desk.keyboard.press("Escape");
+    await launcher.waitFor();
+    if ((await desk.evaluate(() => document.activeElement?.textContent?.trim())) !== "Ask GAU")
+      throw new Error("focus not returned to the chat button");
+    return mode === "test" ? "sample reply in test mode (no AI call)" : `mode ${mode}: opened and closed only (no question sent)`;
+  });
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await check("Mobile menu opens and closes", async () => {
   await phone.goto(BASE + "/", { waitUntil: "networkidle" });

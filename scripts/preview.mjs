@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assistantRoute } from "../server/assistant.mjs";
 import { cmsAuthRoute } from "../server/cms-auth.mjs";
 import { contactRoute } from "../server/contact.mjs";
 
@@ -51,7 +52,7 @@ if (!existsSync(root)) {
 
 createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const fn = { "/api/contact": contactRoute, "/api/cms-auth": cmsAuthRoute }[urlPath.replace(/\/$/, "")];
+  const fn = { "/api/contact": contactRoute, "/api/cms-auth": cmsAuthRoute, "/api/assistant": assistantRoute }[urlPath.replace(/\/$/, "")];
   if (fn) {
     serveFunction(fn, req, res).catch((e) => {
       console.error(`function error: ${e instanceof Error ? e.message : e}`);

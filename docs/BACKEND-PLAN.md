@@ -1,7 +1,8 @@
 # Backend plan
 
 4 Dec 2026, updated 11 Dec 2026 · Status: **B1 built, test mode (waiting for Brevo); B2 built (weekly, free);
-B3 built (waiting for GitHub sign-in setup); B4 to B6 planned**. Effort figures are estimates.
+B3 built (waiting for GitHub sign-in setup); B6 built, switched off (waiting for budget approval); B4 and B5
+planned**. Effort figures are estimates.
 
 ## Where things stand
 
@@ -25,7 +26,7 @@ plan is for non-commercial use; the plan for launch is still to be confirmed.
 | B3 | Content editing for staff | Staff edit text, courses and approvals in a web form instead of code files | Decap CMS at `/admin/`, saving drafts to GitHub for review; sign-in through a Vercel Function (`api/cms-auth.mjs`) | A GitHub OAuth App, Vercel settings naming the super admins and admins, their GitHub accounts | **Built 10 Dec; see [STAFF-EDITING.md](STAFF-EDITING.md)** | None |
 | B4 | One GAU login and student dashboard | One account for both platforms; one page showing a student's courses and progress | Identity service with single sign-on into Thinkific (and Kajabi if supported), plus a small server and database for the dashboard | Thinkific Plus plan, Kajabi SSO confirmation, server hosting, a privacy and data-protection review | 2–4 weeks | Plan upgrade and hosting; needs budget approval |
 | B5 | Live classes | Scheduled online classes inside courses | Thinkific Live Lessons (Zoom), or Zoom links on Kajabi | A Zoom account, confirmed instructors, a recording-consent policy | 2–3 days to set up | Zoom plan if needed |
-| B6 | AI student assistant | Answers visitors' questions from approved site content only, says it is AI, hands off to a person | Hosted AI API behind a small endpoint, limited to approved content | Budget approval, approved answer sources, a usage policy | 1–2 weeks | AI usage fees |
+| B6 | AI student assistant | Answers visitors' questions from approved site content only, says it is AI, hands off to a person | "Ask GAU" chat panel posting to a Vercel Function (`api/assistant.mjs`) that calls the Claude API with the approved content | Budget approval, an Anthropic API key with a spend limit, approved privacy-policy wording | **Built 11 Dec, switched off; see [AI-ASSISTANT.md](AI-ASSISTANT.md)** | Per question (estimate $0.01 to $0.11 on Claude Opus 5.5; under a cent on Claude Haiku 5.5) |
 
 ## B2 in detail: weekly course sync (built 11 Dec 2026)
 
@@ -144,4 +145,6 @@ Remaining:
 - Decide whether to pay for the Thinkific Plus plan (B4). B2 no longer needs the Kajabi API add-on.
 - B3: only super admins and admins may edit (decided 11 Dec 2026). Name them (GitHub usernames), and decide whether
   the repository should be private.
-- Set priorities among B2 and B4 to B6.
+- B6 (built, switched off): approve a monthly budget and the model (Claude Opus 5.5, or Claude Haiku 5.5 to save
+  money), and the privacy-policy wording in [AI-ASSISTANT.md](AI-ASSISTANT.md).
+- Set priorities between B4 and B5.

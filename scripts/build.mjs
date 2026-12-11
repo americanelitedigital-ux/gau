@@ -9,6 +9,7 @@ import { copyFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { modeOf as assistantMode } from "../server/assistant.mjs";
 import { checkContent } from "./check-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,13 +24,16 @@ if (!checkContent({ production })) {
   process.exit(1);
 }
 
-console.log(`\n== Building ${mode} site ==`);
+// The AI assistant's chat button shows only when its function will answer (ASSISTANT_ENABLED "test", or "on"
+// with an API key); see server/assistant.mjs. Only the mode reaches the browser, never the key.
+const assistant = assistantMode(process.env);
+console.log(`\n== Building ${mode} site (AI assistant: ${assistant}) ==`);
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
 const result = spawnSync(process.execPath, [nextBin, "build"], {
   cwd: root,
   stdio: "inherit",
-  env: { ...process.env, NEXT_PUBLIC_SITE_MODE: mode },
+  env: { ...process.env, NEXT_PUBLIC_SITE_MODE: mode, NEXT_PUBLIC_ASSISTANT: assistant },
 });
 if (result.status !== 0) process.exit(result.status ?? 1);
 

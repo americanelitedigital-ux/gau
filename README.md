@@ -65,7 +65,8 @@ form says so. `npm run preview` runs it locally, also in test mode. See docs/BAC
 ## How content is approved
 
 All content lives in `content/`. Staff can also edit most of it in the web editor at `/admin/`; see
-`docs/STAFF-EDITING.md`.
+`docs/STAFF-EDITING.md`. The AI assistant (switched off until approved) answers only from the approved content;
+see `docs/AI-ASSISTANT.md`.
 
 Files:
 

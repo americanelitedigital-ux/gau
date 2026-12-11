@@ -1,5 +1,20 @@
 # Changelog
 
+## 11 Dec 2026: AI assistant built, switched off (backend B6)
+
+- New "Ask GAU" chat panel (`src/components/assistant-widget.tsx`) and Vercel Function (`api/assistant.mjs`,
+  logic in `server/assistant.mjs`). Claude answers visitors' questions only from the site's approved content
+  (`server/assistant-knowledge.mjs`), with fixed rules: no claims beyond the important notices, no promises of
+  results, no personal details, links only to real pages of this site.
+- Off by default: the button is hidden and nothing is sent anywhere until `ASSISTANT_ENABLED` is set. `test`
+  shows the panel with sample replies (no AI call); `on` also needs `ANTHROPIC_API_KEY`. The build passes only
+  the mode to the browser.
+- Limits: 15 questions per visitor per 10 minutes, 120 per server instance per hour, short answers, last 8
+  messages only. The budget cap is the Claude Console workspace's monthly spend limit.
+- 19 new tests (Claude is never called); QA checks the button is hidden when off. Setup, cost estimates, test
+  questions and draft privacy wording: docs/AI-ASSISTANT.md.
+- New dependency: `@anthropic-ai/sdk` 1.20.0 (pinned).
+
 ## 11 Dec 2026: course hidden until its Kajabi checkout is fixed
 
 - *Purpose, Peace, and the Lion Leader Life* ($49) is hidden from the live site (status set to pending, with an
