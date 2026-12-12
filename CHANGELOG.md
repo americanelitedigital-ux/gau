@@ -1,5 +1,16 @@
 # Changelog
 
+## 12 Dec 2026: "Ask GAU" live in a free version (backend B6)
+
+- The "Ask GAU" button now shows by default. It answers by keyword search of the approved FAQ, policies, notices,
+  courses and schools (`server/assistant-search.mjs`), quoting GAU's own wording. No AI, no key, no cost; questions
+  are not stored, logged or sent to another company, and the panel does not call it AI.
+- Questions about refunds, accreditation, degrees and credit, medical advice, and jobs or income always get GAU's own
+  FAQ answer or notice. If nothing matches, it says so and gives GAU's contact details.
+- `ASSISTANT_ENABLED`: not set = free version, `off` = hidden, `test` = sample replies, `on` with an API key = AI.
+  An API key alone never starts the AI version.
+- 9 new tests, including every FAQ question and every course title.
+
 ## 11 Dec 2026: AI assistant built, switched off (backend B6)
 
 - New "Ask GAU" chat panel (`src/components/assistant-widget.tsx`) and Vercel Function (`api/assistant.mjs`,

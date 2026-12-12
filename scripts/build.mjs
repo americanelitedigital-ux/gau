@@ -24,10 +24,10 @@ if (!checkContent({ production })) {
   process.exit(1);
 }
 
-// The AI assistant's chat button shows only when its function will answer (ASSISTANT_ENABLED "test", or "on"
-// with an API key); see server/assistant.mjs. Only the mode reaches the browser, never the key.
+// "Ask GAU": the free search unless ASSISTANT_ENABLED says "off", "test" or "on" (AI; also needs an API key).
+// See server/assistant.mjs. Only the mode reaches the browser, never the key.
 const assistant = assistantMode(process.env);
-console.log(`\n== Building ${mode} site (AI assistant: ${assistant}) ==`);
+console.log(`\n== Building ${mode} site (Ask GAU: ${assistant}) ==`);
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
 const result = spawnSync(process.execPath, [nextBin, "build"], {

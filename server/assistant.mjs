@@ -1,30 +1,32 @@
-// The AI assistant's server side (backend phase B6): visitors ask questions about GAU's courses, schools,
-// enrollment and policies, and Claude answers ONLY from the website's approved content
-// (server/assistant-knowledge.mjs). Standard web Request in, Response out, so the same code runs as a Vercel
-// Function (api/assistant.mjs), in the local preview (scripts/preview.mjs) and in tests.
+// The server side of "Ask GAU" (backend phase B6): visitors ask about GAU's courses, schools, enrollment and
+// policies, and get an answer ONLY from the website's approved content. Two ways to answer: a free keyword search
+// (server/assistant-search.mjs, the default) or Claude (server/assistant-knowledge.mjs is what it may know).
+// Standard web Request in, Response out, so the same code runs as a Vercel Function (api/assistant.mjs), in the
+// local preview (scripts/preview.mjs) and in tests.
 //
 // MODES (Vercel environment variable ASSISTANT_ENABLED):
-//   off  (default, or anything else)  the chat button is hidden and this function answers "not switched on".
-//                                     Nothing is sent anywhere and nothing costs money.
-//   test                              the chat button shows and every check runs, but each question gets a fixed
-//                                     sample reply. No AI call, no cost. For trying the design.
-//   on                                questions go to Claude. Costs money per question (see docs/AI-ASSISTANT.md).
-//                                     Also needs ANTHROPIC_API_KEY. Switch on only after Dr. Davidson approves
-//                                     the budget and the privacy-policy wording.
+//   basic (default: not set)  free. Answers are found by keyword in the approved content and quoted from it.
+//                             No AI, no key, no cost; questions stay on this server and are not stored.
+//   off                       the chat button is hidden and this function answers "not switched on".
+//   test                      each question gets a fixed sample reply. No AI call, no cost. For trying the design.
+//   on                        questions go to Claude. Costs money per question (see docs/AI-ASSISTANT.md). Also
+//                             needs ANTHROPIC_API_KEY; without it the free version answers. Switch on only after
+//                             Dr. Davidson approves the budget and the privacy-policy wording.
 // Changing ASSISTANT_ENABLED needs a redeploy: the build reads it to show or hide the chat button.
 //
-// Other settings (all optional):
+// Other settings (for the AI version only, all optional):
 //   ANTHROPIC_API_KEY        Claude API key, from a Claude Console workspace with a monthly spend limit
 //   ASSISTANT_MODEL          Claude model; default claude-opus-5-5 (see the docs for cheaper choices)
 //   ASSISTANT_MAX_PER_HOUR   questions one server instance answers per hour, all visitors together; default 120
 //
 // Privacy: questions and answers are never logged or stored here. The log line for each answer holds only token
 // counts. The rate limit keeps a short-lived, hashed fingerprint of the sender's IP address in memory only.
-// Anthropic processes the conversation to answer it (see the privacy note in docs/AI-ASSISTANT.md).
+// In "on" mode Anthropic processes the conversation to answer it (see the privacy note in docs/AI-ASSISTANT.md).
 
 import Anthropic from "@anthropic-ai/sdk";
 import { clientKey, corsFor, createRateLimiter } from "./contact.mjs";
-import { knowledge as siteKnowledge } from "./assistant-knowledge.mjs";
+import { knowledge as siteKnowledge, siteContent } from "./assistant-knowledge.mjs";
+import { buildIndex, searchAnswer } from "./assistant-search.mjs";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
 export const LIMITS = { question: 600, answer: 3000, messages: 12, keep: 8, links: 3 };
@@ -41,12 +43,13 @@ export const TEST_REPLY = {
   links: [{ label: "Course catalog", path: "/courses/" }, CONTACT_LINK],
 };
 
-/** "off", "test" or "on". "on" also needs the API key, so a missing key can never cause a failed call. */
+/** "basic", "off", "test" or "on". "on" also needs the API key; without one the free version answers instead. */
 export function modeOf(env) {
   const m = (env.ASSISTANT_ENABLED ?? "").trim().toLowerCase();
   if (m === "test") return "test";
   if (m === "on" && env.ANTHROPIC_API_KEY) return "on";
-  return "off";
+  if (["off", "no", "false", "0"].includes(m)) return "off";
+  return "basic";
 }
 
 // Rules the model follows. Stable text (no dates, nothing per request) so it is served from the prompt cache.
@@ -87,6 +90,8 @@ export const ANSWER_SCHEMA = {
 };
 
 const sharedLimiter = createRateLimiter({ limit: 15, windowMs: 10 * 60 * 1000 });
+const basicLimiter = createRateLimiter({ limit: 60, windowMs: 10 * 60 * 1000 }); // free answers cost nothing
+let searchIndex;
 let hourly = { limit: -1, check: () => true };
 function hourlyLimiter(env) {
   const limit = Math.max(1, Number.parseInt(env.ASSISTANT_MAX_PER_HOUR ?? "", 10) || 120);
@@ -198,7 +203,7 @@ export function readAnswer(response, paths, log = () => {}) {
  */
 export async function assistantRoute(request, env, deps = {}) {
   const now = (deps.now ?? Date.now)();
-  const limiter = deps.limiter ?? sharedLimiter;
+  const limiter = deps.limiter ?? (modeOf(env) === "basic" ? basicLimiter : sharedLimiter);
   const log = deps.log ?? ((msg) => console.error(msg));
   const info = deps.info ?? ((msg) => console.log(msg));
   const kb = (deps.knowledge ?? siteKnowledge)();
@@ -246,6 +251,10 @@ export async function assistantRoute(request, env, deps = {}) {
       ...cors,
       "retry-after": "600",
     });
+  if (mode === "basic") {
+    searchIndex ??= buildIndex(siteContent);
+    return json(200, { ok: true, mode, ...searchAnswer(checked.history.at(-1).text, searchIndex) }, cors);
+  }
   if (!(deps.hourly ?? hourlyLimiter(env))("all", now)) {
     log("assistant: hourly question limit reached");
     return json(503, { ok: false, error: BUSY }, { ...cors, "retry-after": "600" });

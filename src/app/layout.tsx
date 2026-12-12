@@ -9,7 +9,7 @@ import { StagingBanner } from "@/components/staging-banner";
 import { getSchools, site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
 
-// AI assistant (backend B6): the build sets this to "test" or "on" only when its function will answer
+// "Ask GAU" (backend B6): "basic" (free search), "on" (AI), "test" or "off"; set by the build, see server/assistant.mjs
 const assistantMode = process.env.NEXT_PUBLIC_ASSISTANT;
 
 // Fonts: the system stack defined in globals.css (Segoe UI on Windows), so no web fonts are downloaded.
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <BackToTop />
-        {(assistantMode === "test" || assistantMode === "on") && <AssistantWidget mode={assistantMode} />}
+        {(assistantMode === "basic" || assistantMode === "test" || assistantMode === "on") && <AssistantWidget mode={assistantMode} />}
         <InteractiveEffects />
         <StagingBanner />
       </body>

@@ -131,17 +131,20 @@ export function buildKnowledge(content) {
   return { text: out.join("\n").trim() + "\n", paths, courseCount: liveCourses.length };
 }
 
+/** This deployment's content, as it stands in content/. Pending items are still in it: filter before use. */
+export const siteContent = {
+  about,
+  courses: coursesFile.courses,
+  disclosures: disclosuresFile.disclosures,
+  faq,
+  legal,
+  schools: schoolsFile.schools,
+  site,
+};
+
 let cached;
 /** The reference built from this deployment's content, made once per server instance. */
 export function knowledge() {
-  cached ??= buildKnowledge({
-    about,
-    courses: coursesFile.courses,
-    disclosures: disclosuresFile.disclosures,
-    faq,
-    legal,
-    schools: schoolsFile.schools,
-    site,
-  });
+  cached ??= buildKnowledge(siteContent);
   return cached;
 }

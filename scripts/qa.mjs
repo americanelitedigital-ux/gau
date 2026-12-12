@@ -319,11 +319,11 @@ else await check("Contact form checks the fields, then answers in test mode", as
   return "4 field errors for an empty form, then accepted in test mode (nothing sent)";
 });
 
-// AI assistant (backend B6): hidden unless the build switched it on. In test mode QA asks one question (sample
-// reply, no AI call). In "on" mode QA only opens and closes the panel, so it never spends money.
+// "Ask GAU" (backend B6): the free search by default. QA asks one question in "basic" and "test" mode (no AI
+// call). In "on" mode QA only opens and closes the panel, so it never spends money.
 const ASSISTANT_SHOWN = /Ask GAU/.test(readFileSync(path.join(out, "index.html"), "utf8"));
 if (!ASSISTANT_SHOWN)
-  await check("AI assistant hidden until it is switched on; its function loads the approved content", async () => {
+  await check("Ask GAU is hidden when switched off; its function loads the approved content", async () => {
     await desk.goto(BASE + "/", { waitUntil: "networkidle" });
     if (await desk.getByRole("button", { name: "Ask GAU" }).count()) throw new Error("chat button shown");
     const status = await (await desk.request.get(BASE + "/api/assistant/")).json();
@@ -331,7 +331,7 @@ if (!ASSISTANT_SHOWN)
     return `mode off, ${status.courses} approved courses loaded`;
   });
 else
-  await check("AI assistant opens, answers and closes with Escape", async () => {
+  await check("Ask GAU opens, answers and closes with Escape", async () => {
     await desk.goto(BASE + "/courses/", { waitUntil: "networkidle" });
     const { mode } = await (await desk.request.get(BASE + "/api/assistant/")).json();
     const launcher = desk.getByRole("button", { name: "Ask GAU" });
@@ -344,10 +344,16 @@ else
       await dialog.getByRole("button", { name: "Which courses are free?" }).click();
       await dialog.getByText(/^Test mode: this is a sample reply/).waitFor({ timeout: 5000 });
     }
+    if (mode === "basic") {
+      if (await dialog.getByText(/\bAI\b/).count()) throw new Error("the free version must not be described as AI");
+      await dialog.getByRole("button", { name: "What is the refund policy?" }).click();
+      await dialog.getByText(/Exchange only, no refunds/).waitFor({ timeout: 5000 });
+    }
     await desk.keyboard.press("Escape");
     await launcher.waitFor();
     if ((await desk.evaluate(() => document.activeElement?.textContent?.trim())) !== "Ask GAU")
       throw new Error("focus not returned to the chat button");
+    if (mode === "basic") return "refund question answered from the FAQ (free version, no AI)";
     return mode === "test" ? "sample reply in test mode (no AI call)" : `mode ${mode}: opened and closed only (no question sent)`;
   });
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });

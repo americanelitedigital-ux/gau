@@ -1,20 +1,25 @@
 "use client";
 
-// "Ask GAU" chat panel (backend phase B6). Shown only when the build has the assistant in "test" or "on" mode
-// (see server/assistant.mjs). The conversation lives in this page's memory only: nothing is saved in the
+// "Ask GAU" panel (backend phase B6). In "basic" mode it searches the site's approved content and must not be
+// described as AI; in "on" mode Claude answers (see server/assistant.mjs for the modes). The conversation lives in this page's memory only: nothing is saved in the
 // browser, and it is gone when the page is closed or reloaded.
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, InfoCircle } from "@/components/icons";
 
-type Mode = "test" | "on";
+type Mode = "basic" | "test" | "on";
 type PageLink = { label: string; path: string };
 type Message = { role: "user" | "assistant"; text: string; links?: PageLink[] };
 
 const ENDPOINT = "/api/assistant/";
 const MAX_QUESTION = 600;
 const MAX_SENT = 11; // the server accepts up to 12 messages and uses the latest 8
+const SUBTITLE: Record<Mode, string> = {
+  basic: "Finds answers on this website",
+  test: "Test mode: sample replies only",
+  on: "AI answers from this website",
+};
 const STARTERS = ["Which courses are free?", "How do I enroll in a course?", "What is the refund policy?"];
 const FALLBACK_ERROR = "Sorry, the assistant could not answer just now. Please try again later, or contact GAU.";
 
@@ -49,9 +54,12 @@ export function AssistantWidget({ mode }: { mode: Mode }) {
     wasOpen.current = open;
   }, [open]);
 
-  // Keep the newest message in view
+  // Show the newest question at the top, so a long answer is read from its start
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
+    const log = logRef.current;
+    const asked = log?.querySelectorAll<HTMLElement>("[data-question]");
+    const last = asked?.[asked.length - 1];
+    if (log && last) log.scrollTop += last.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }, [messages, pending]);
 
   async function ask(text: string) {
@@ -116,7 +124,7 @@ export function AssistantWidget({ mode }: { mode: Mode }) {
                 Ask about GAU courses
               </h2>
               <p className="text-sm text-white/80">
-                {mode === "test" ? "Test mode: sample replies only" : "AI answers from this website"}
+                {SUBTITLE[mode]}
               </p>
             </div>
             <button
@@ -133,8 +141,10 @@ export function AssistantWidget({ mode }: { mode: Mode }) {
             <p className="flex items-start gap-2 rounded-xl bg-paper-deep p-3 text-sm text-ink-muted">
               <InfoCircle className="mt-0.5 size-4 shrink-0 text-indigo-700" />
               <span>
-                Answers come from this website&rsquo;s content and can be wrong, so check the course page before you
-                enroll. Please don&rsquo;t share personal details. See our{" "}
+                {mode === "basic"
+                  ? "This searches our website for an answer; it isn’t a person. It can miss or misread a question, so check the course page before you enroll."
+                  : "Answers come from this website’s content and can be wrong, so check the course page before you enroll."}{" "}
+                Please don&rsquo;t share personal details. See our{" "}
                 <Link href="/legal/privacy/" className="font-semibold text-indigo-700">
                   Privacy Policy
                 </Link>
@@ -163,13 +173,13 @@ export function AssistantWidget({ mode }: { mode: Mode }) {
 
             {messages.map((m, i) =>
               m.role === "user" ? (
-                <div key={i} className="ml-8 rounded-2xl rounded-br-sm bg-brand-tint px-4 py-2.5 text-ink">
+                <div key={i} data-question className="ml-8 rounded-2xl rounded-br-sm bg-brand-tint px-4 py-2.5 text-ink">
                   <span className="sr-only">You asked: </span>
                   <span className="whitespace-pre-line">{m.text}</span>
                 </div>
               ) : (
                 <div key={i} className="mr-4 rounded-2xl rounded-bl-sm border border-line px-4 py-2.5 text-ink">
-                  <span className="sr-only">GAU assistant: </span>
+                  <span className="sr-only">Answer: </span>
                   <span className="whitespace-pre-line">{m.text}</span>
                   {m.links && m.links.length > 0 && (
                     <ul className="mt-2 space-y-1 text-sm">
