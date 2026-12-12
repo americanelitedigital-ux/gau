@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCourses, getSchools } from "@/lib/content";
+import { getCourses, getPages, getSchools } from "@/lib/content";
 
 export const dynamic = "force-static";
 
@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...pages.map((p) => ({ url: BASE + p })),
+    ...getPages().map((p) => ({ url: `${BASE}/${p.slug}/` })),
     ...getSchools().map((s) => ({ url: `${BASE}/schools/${s.slug}/` })),
     ...getCourses().map((c) => ({ url: `${BASE}/courses/${c.slug}/` })),
   ];

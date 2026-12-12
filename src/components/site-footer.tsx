@@ -16,6 +16,7 @@ const COLUMNS = [
       { href: "/weekend-university/", label: "Weekend University" },
       { href: "/free-education/", label: "Free education" },
       { href: "/schools/", label: "Our schools" },
+      { href: "/certificates/", label: "Certificates" },
       { href: "/admissions/", label: "Admissions" },
       { href: "/online-learning/", label: "Online learning" },
     ],
@@ -24,9 +25,24 @@ const COLUMNS = [
     heading: "About",
     links: [
       { href: "/about/", label: "About GAU" },
+      { href: "/founder-message/", label: "Our founder" },
+      { href: "/alliance/", label: "Our alliance" },
       { href: "/institutions/", label: "Institutions" },
       { href: "/contact/", label: "Contact" },
       { href: "/sign-in/", label: "Student login" },
+      { href: "/help/", label: "Student help" },
+      { href: "/credential-verification/", label: "Credential verification" },
+    ],
+  },
+  {
+    heading: "Work with us",
+    links: [
+      { href: "/partnerships/", label: "Partnerships" },
+      { href: "/corporate-training/", label: "Corporate training" },
+      { href: "/teach-with-us/", label: "Teach with us" },
+      { href: "/invite-our-founder/", label: "Invite our founder" },
+      { href: "/ambassadors/", label: "Ambassadors" },
+      { href: "/sponsorship/", label: "Sponsorship" },
     ],
   },
   { heading: "Policies", links: POLICY_LINKS },
@@ -37,8 +53,8 @@ export function SiteFooter() {
     <footer className={`on-dark relative mt-auto overflow-hidden bg-[#0e0e14] text-white/75 ${isStaging ? "pb-16" : ""}`}>
       <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-brand/15 blur-[110px]" />
       <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
-          <div className="sm:col-span-3 lg:col-span-1">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <BrandMark size={56} fallback={<Crest />} />
               <p className="font-display text-2xl text-white">

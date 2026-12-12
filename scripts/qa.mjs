@@ -93,6 +93,7 @@ const browser = await chromium.launch({ channel: "msedge", headless: true });
 const PAGES = [
   "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
   "/courses/weekend-ai-workflow-implementation-specialist/", "/courses/lion-pride-leadership-certification/", "/programs/", "/weekend-university/", "/free-education/", "/schools/",
+  ...JSON.parse(readFileSync(path.join(root, "content", "pages.json"), "utf8")).pages.filter((p) => STAGING || p.status === "approved").map((p) => `/${p.slug}/`),
   "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/",
   "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/",
   "/legal/disclosures/", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/",
@@ -236,7 +237,22 @@ await check("Every menu link opens a page, and links to a section find that sect
   }
   return `${hrefs.length} links`;
 });
+await check("Inquiry pages open an email to GAU with a subject", async () => {
+  for (const url of ["/partnerships/", "/invite-our-founder/", "/help/"]) {
+    await desk.goto(BASE + url, { waitUntil: "networkidle" });
+    const href = await desk.getByRole("link", { name: "Write an email" }).getAttribute("href");
+    if (!/^mailto:info@globalallieduniversities\.com\?subject=\S+&body=\S+$/.test(href ?? "")) throw new Error(`${url}: ${href}`);
+  }
+});
+if (!STAGING)
+  await check("Draft policies are not on the live site", async () => {
+    for (const url of ["/academic-integrity/", "/quality-assurance/", "/nondiscrimination/", "/intellectual-property/"]) {
+      const r = await desk.request.get(BASE + url);
+      if (r.status() !== 404) throw new Error(`${url}: ${r.status()}`);
+    }
+  });
 await check("Dropdowns open one at a time, and Escape returns focus", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
   const about = desk.getByRole("button", { name: "About us" });
   const education = desk.getByRole("button", { name: "Our education" });
   await about.click();

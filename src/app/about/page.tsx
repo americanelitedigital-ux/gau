@@ -87,6 +87,14 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Values */}
+        <section aria-labelledby="values" className="grid grid-cols-1 gap-6 lg:grid-cols-[20rem_1fr]">
+          <h2 id="values" className="scroll-mt-32 text-4xl text-ink">
+            {a.values.heading}
+          </h2>
+          <p className="font-display text-2xl leading-snug text-ink">{a.values.statement}</p>
+        </section>
+
         {/* The formula */}
         <section aria-labelledby="formula">
           <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">The formula</p>

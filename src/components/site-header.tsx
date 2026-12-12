@@ -1,8 +1,8 @@
 "use client";
 
 // Two-tier header: utility row above the main navigation, with dropdown menus. The menu follows the client's site plan
-// of 13 Dec 2026. Its "Global partnerships" and "Publications & media" menus are added once they have real pages
-// (docs/SITE-PLAN.md).
+// of 13 Dec 2026. "Contact us" sits in the utility row, so all eight menus fit. Its "Publications & media" menu is
+// added once there is something to publish (docs/SITE-PLAN.md).
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,49 +13,74 @@ import { BrandMark, Monogram } from "./monogram";
 type SchoolLink = { slug: string; name: string; role: string };
 
 type Item = { href: string; label: string };
-type Menu = { label: string; href?: string; items?: Item[]; schools?: true; match: string[] };
+type Menu = { label: string; href?: string; items?: Item[]; schools?: true; alignRight?: true; match: string[] };
 
 const MENUS: Menu[] = [
   {
     label: "About us",
-    match: ["/about/"],
+    match: ["/about/", "/founder-message/", "/educational-philosophy/", "/faculty/", "/peace-and-human-development/"],
     items: [
       { href: "/about/", label: "Who we are" },
       { href: "/about/#mission", label: "Mission and vision" },
-      { href: "/about/#educational-philosophy", label: "Educational philosophy" },
+      { href: "/founder-message/", label: "Message from our founder" },
+      { href: "/educational-philosophy/", label: "Educational philosophy" },
       { href: "/about/#philosophy", label: "Leadership philosophy" },
-      { href: "/about/#founder", label: "Our founder" },
-      { href: "/about/#status", label: "What we are, and are not" },
+      { href: "/faculty/", label: "Our faculty" },
+      { href: "/peace-and-human-development/", label: "Peace and human development" },
     ],
   },
-  { label: "Our institutions", schools: true, match: ["/schools/", "/institutions/"] },
+  { label: "Our institutions", schools: true, match: ["/schools/", "/institutions/", "/alliance/"] },
   {
     label: "Our education",
-    match: ["/courses/", "/programs/", "/weekend-university/", "/online-learning/"],
+    match: ["/courses/", "/programs/", "/weekend-university/", "/online-learning/", "/executive-education/", "/leadership-education/", "/ai-education/", "/healthcare-education/", "/certificates/"],
     items: [
       { href: "/courses/", label: "All courses" },
       { href: "/programs/", label: "Programs by topic" },
       { href: "/weekend-university/", label: "Weekend University" },
-      { href: "/schools/iulhd/", label: "Leadership education" },
-      { href: "/schools/aacela/", label: "Executive education" },
-      { href: "/schools/guhs/", label: "Healthcare education" },
-      { href: "/schools/aeit/", label: "Technology education" },
+      { href: "/executive-education/", label: "Executive education" },
+      { href: "/leadership-education/", label: "Leadership education" },
+      { href: "/ai-education/", label: "Artificial intelligence education" },
+      { href: "/healthcare-education/", label: "Healthcare education" },
+      { href: "/certificates/", label: "Certificates" },
       { href: "/online-learning/", label: "How online learning works" },
     ],
   },
   { label: "Free education", href: "/free-education/", match: ["/free-education/"] },
   {
     label: "Admissions",
-    match: ["/admissions/"],
+    match: ["/admissions/", "/scholarships/"],
     items: [
       { href: "/admissions/", label: "How it works" },
       { href: "/admissions/#prices", label: "Tuition and fees" },
-      { href: "/admissions/#receive", label: "Certificates" },
+      { href: "/scholarships/", label: "Scholarships and assistance" },
       { href: "/admissions/#faq", label: "Frequently asked questions" },
       { href: "/legal/refunds/", label: "Exchange and refund policy" },
     ],
   },
-  { label: "Contact us", href: "/contact/", match: ["/contact/"] },
+  {
+    label: "Student center",
+    match: ["/sign-in/", "/help/", "/career-development/", "/credential-verification/", "/alumni/"],
+    items: [
+      { href: "/sign-in/", label: "Student login" },
+      { href: "/help/", label: "Student success and help" },
+      { href: "/career-development/", label: "Career development" },
+      { href: "/credential-verification/", label: "Credential verification" },
+      { href: "/alumni/", label: "Alumni association" },
+    ],
+  },
+  {
+    label: "Partnerships",
+    alignRight: true,
+    match: ["/partnerships/", "/corporate-training/", "/teach-with-us/", "/ambassadors/", "/sponsorship/", "/invite-our-founder/"],
+    items: [
+      { href: "/partnerships/", label: "Institutional partnerships" },
+      { href: "/corporate-training/", label: "Corporate training" },
+      { href: "/teach-with-us/", label: "Teach with us" },
+      { href: "/ambassadors/", label: "Ambassadors and referrals" },
+      { href: "/sponsorship/", label: "Sponsorship" },
+      { href: "/invite-our-founder/", label: "Invite our founder to speak" },
+    ],
+  },
 ];
 
 const Caret = ({ open }: { open: boolean }) => (
@@ -94,7 +119,7 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
 
   const isCurrent = (m: Menu) => m.match.some((p) => pathname.startsWith(p));
   const navLink =
-    "nav-underline inline-flex min-h-10 items-center gap-1 px-2.5 text-[15px] whitespace-nowrap font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
+    "nav-underline inline-flex min-h-10 items-center gap-1 px-1.5 text-[15px] 2xl:px-2.5 whitespace-nowrap font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
 
   return (
     <header className="header-elevate sticky top-0 z-40 bg-white/95 text-ink backdrop-blur supports-[backdrop-filter]:bg-white/85">
@@ -109,6 +134,11 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-ink-muted">
           <p>{identity}</p>
           <ul className="flex items-center gap-4">
+            <li>
+              <Link href="/contact/" className="text-ink-muted no-underline hover:text-brand-ink hover:underline">
+                Contact us
+              </Link>
+            </li>
             <li>
               <Link href="/legal/disclosures/" className="text-ink-muted no-underline hover:text-brand-ink hover:underline">
                 Disclosures
@@ -164,7 +194,7 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
                     <div
                       id={panelId}
                       hidden={!isOpen}
-                      className={`absolute top-full left-0 mt-3 rounded-2xl border border-line bg-white p-3 text-ink shadow-[0_30px_80px_-24px_rgb(17_24_39/0.35)] ${
+                      className={`absolute top-full ${m.alignRight ? "right-0" : "left-0"} mt-3 rounded-2xl border border-line bg-white p-3 text-ink shadow-[0_30px_80px_-24px_rgb(17_24_39/0.35)] ${
                         m.schools ? "w-[42rem]" : "w-72"
                       }`}
                     >
@@ -190,6 +220,9 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
                           <div className="mt-3 flex items-center justify-between rounded-2xl bg-paper-deep px-4 py-3 text-sm">
                             <Link href="/schools/" onClick={() => setDropdown(null)} className="font-semibold text-ink">
                               All universities and schools
+                            </Link>
+                            <Link href="/alliance/" onClick={() => setDropdown(null)} className="font-semibold text-ink">
+                              Our alliance
                             </Link>
                             <Link href="/institutions/" onClick={() => setDropdown(null)} className="font-medium text-ink-muted">
                               Institutions directory
@@ -282,7 +315,7 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
                     </summary>
                     <ul className="pb-3">
                       {(m.schools
-                        ? [...schools.map((s) => ({ href: `/schools/${s.slug}/`, label: s.name, slug: s.slug as string | null })), { href: "/schools/", label: "All universities and schools", slug: null }]
+                        ? [...schools.map((s) => ({ href: `/schools/${s.slug}/`, label: s.name, slug: s.slug as string | null })), { href: "/schools/", label: "All universities and schools", slug: null }, { href: "/alliance/", label: "Our alliance", slug: null }]
                         : (m.items ?? []).map((i) => ({ ...i, slug: null }))
                       ).map((i) => (
                         <li key={i.href}>
@@ -302,7 +335,10 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
               </li>
             ))}
           </ul>
-          <p className="px-3 pt-4 text-sm">
+          <p className="flex gap-6 px-3 pt-4 text-sm">
+            <Link href="/contact/" onClick={() => setOpen(false)} className="font-medium text-ink-muted">
+              Contact us
+            </Link>
             <Link href="/legal/disclosures/" onClick={() => setOpen(false)} className="font-medium text-ink-muted">
               Disclosures
             </Link>

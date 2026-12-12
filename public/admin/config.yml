@@ -158,6 +158,12 @@ collections:
         fields:
           - *status
           - *approval
+          - label: Values
+            name: values
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Statement, name: statement, widget: text }
           - label: Text under the mission
             name: mission
             widget: object
@@ -226,6 +232,56 @@ collections:
               - { label: Motto, name: text, widget: string }
               - { label: Note, name: note, widget: text }
               - { label: Framework, name: framework, widget: text }
+
+      - name: more-pages
+        label: More pages (founder message, partnerships, help and others)
+        file: content/pages.json
+        description: Each page has its own status. Approved pages are on the live site; pending ones are left out.
+        fields:
+          - *approval
+          - label: Pages
+            name: pages
+            widget: list
+            label_singular: page
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.title}} ({{fields.status}})"
+            fields:
+              - label: Status
+                name: status
+                widget: select
+                options:
+                  - { label: "Approved: shows on the live site", value: approved }
+                  - { label: "Pending: hidden on the live site", value: pending }
+                hint: Keep a page pending while any text is still in [brackets].
+              - { label: Title, name: title, widget: string }
+              - label: Heading
+                name: heading
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: First part, name: lead, widget: string }
+                  - { label: Highlighted part, name: emphasis, widget: string }
+              - { label: Description for search engines, name: description, widget: text }
+              - { label: Opening sentence, name: lead, widget: text }
+              - label: Sections
+                name: sections
+                widget: list
+                summary: "{{fields.heading}}"
+                hint: Do not add services, partners, prices or people GAU has not confirmed.
+                fields:
+                  - { label: Heading, name: heading, widget: string }
+                  - label: Paragraphs
+                    name: paragraphs
+                    widget: list
+                    required: false
+                    field: { label: Paragraph, name: paragraph, widget: text }
+                  - label: Points
+                    name: bullets
+                    widget: list
+                    required: false
+                    field: { label: Point, name: point, widget: string }
 
       - name: faq
         label: Frequently asked questions

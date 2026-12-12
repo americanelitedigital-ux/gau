@@ -1,0 +1,1012 @@
+{
+  "_note": "Pages built from the client's 60-page content package (supplied 13 Dec 2026). \"lead\" is the client's own sentence. The rest is expanded from facts already approved on this website, or is practical guidance. A page goes live only when its status is \"approved\"; \"pending\" pages show on preview builds only. Do not add services, partners, prices or people here that GAU has not confirmed.",
+  "approval": {
+    "by": "Zaka, for Dr. Davidson",
+    "on": "2026-12-13",
+    "basis": "The client's 60-page content package, supplied by Zaka on 13 Dec 2026 with the instruction to use it for website development and expand the drafts before publication."
+  },
+  "pages": [
+    {
+      "slug": "founder-message",
+      "group": "About",
+      "status": "approved",
+      "plan": [3],
+      "title": "Message from our founder",
+      "heading": { "lead": "A message from our", "emphasis": "founder" },
+      "description": "Professor Daniel Shane Sheibani Davidson on practical education, leadership and human prosperity.",
+      "lead": "Professor Daniel Shane Davidson advocates education that translates knowledge into practical capabilities and leadership that serves future generations.",
+      "quote": "founder",
+      "image": "founder-portrait",
+      "sections": [
+        {
+          "heading": "Practical education",
+          "paragraphs": [
+            "His premise is simple and testable: knowledge is only worth what you do with it. Every course turns a real business problem into a method you can learn in a weekend and use on Monday."
+          ]
+        },
+        {
+          "heading": "Leadership beyond ourselves",
+          "paragraphs": [
+            "The Lion Pride Leadership Philosophy is the teaching framework behind our courses. It centers on accountability, ownership, disciplined execution and measurable results, and it starts with leading by example."
+          ],
+          "links": [{ "label": "The Lion Pride Leadership Philosophy", "href": "/about/#philosophy" }]
+        },
+        {
+          "heading": "Human prosperity and peace",
+          "paragraphs": [
+            "Our aim is to help students turn knowledge into valuable consulting services, improve their own financial decisions, and help businesses succeed, while contributing to a healthier planet and a more peaceful world."
+          ],
+          "links": [
+            { "label": "Peace and human development", "href": "/peace-and-human-development/" },
+            { "label": "His background and training", "href": "/about/#founder" },
+            { "label": "Invite him to speak", "href": "/invite-our-founder/" }
+          ]
+        }
+      ],
+      "disclosures": ["author", "results"]
+    },
+    {
+      "slug": "educational-philosophy",
+      "group": "About",
+      "status": "approved",
+      "plan": [4],
+      "title": "Our educational philosophy",
+      "heading": { "lead": "Our educational", "emphasis": "philosophy" },
+      "description": "Practical education that is used at work: how GAU thinks about learning, careers and leadership.",
+      "lead": "Education should create value beyond a credential. Develop applicable skills, strengthen professional capabilities and pursue lifelong learning.",
+      "sections": [
+        {
+          "heading": "What we believe",
+          "paragraphs": [
+            "We believe education should be more than a certificate or diploma displayed on a wall. Education should be an investment that creates meaningful, measurable value in an individual’s professional and personal life.",
+            "Our educational philosophy emphasizes the practical application of knowledge, enabling students to transform what they learn into professional capabilities, economic opportunities, and meaningful contributions to society."
+          ]
+        },
+        {
+          "heading": "Practical application",
+          "paragraphs": [
+            "Every course follows the same method: define the problem, measure it, fix the process, and keep what works. Each course closes with an action assignment you can use at work."
+          ]
+        },
+        {
+          "heading": "Career optimization",
+          "paragraphs": [
+            "Choose courses for the work you do now or the work you want next. Many core topics come in separate versions for leaders and teams, health services, tech-enabled teams and executive administrators."
+          ],
+          "links": [
+            { "label": "Career development", "href": "/career-development/" },
+            { "label": "Programs by topic", "href": "/programs/" }
+          ]
+        },
+        {
+          "heading": "Responsible leadership",
+          "paragraphs": [
+            "The Lion Pride Leadership Philosophy asks leaders to set the example, own their part without blame, and finish what they start."
+          ],
+          "links": [{ "label": "Leadership education", "href": "/leadership-education/" }]
+        }
+      ],
+      "disclosures": ["results"]
+    },
+    {
+      "slug": "alliance",
+      "group": "About",
+      "status": "approved",
+      "plan": [5],
+      "title": "Our global educational alliance",
+      "heading": { "lead": "Our global educational", "emphasis": "alliance" },
+      "description": "The universities, academies and institute in Global Allied Universities today, and how to ask about joining.",
+      "lead": "Discover the proposed network of educational institutions and opportunities for collaboration across borders.",
+      "sections": [
+        {
+          "heading": "Universities",
+          "links": [
+            { "label": "American Elite University (flagship)", "href": "/schools/aeu/" },
+            { "label": "International University of Leadership and Human Development", "href": "/schools/iulhd/" },
+            { "label": "Global University of Health Sciences", "href": "/schools/guhs/" }
+          ]
+        },
+        {
+          "heading": "Academies",
+          "links": [
+            { "label": "American Academy of Executive Leadership and Administration", "href": "/schools/aacela/" },
+            { "label": "American Academy of PsychoSpiritual Medicine", "href": "/schools/psm/" }
+          ]
+        },
+        {
+          "heading": "Institutes",
+          "links": [{ "label": "American Elite Innovation and Technology Education Institute", "href": "/schools/aeit/" }]
+        },
+        {
+          "heading": "How the alliance grows",
+          "paragraphs": [
+            "Our objective is to create an interconnected global educational ecosystem that makes practical knowledge accessible across geographical, cultural, and socioeconomic boundaries.",
+            "The six institutions above are the whole alliance today. Another institution is named on this website only after a written agreement."
+          ],
+          "links": [{ "label": "Ask about a partnership", "href": "/partnerships/" }]
+        }
+      ],
+      "disclosures": ["namesake", "transparency"]
+    },
+    {
+      "slug": "faculty",
+      "group": "About",
+      "status": "approved",
+      "plan": [29],
+      "title": "Our faculty",
+      "heading": { "lead": "Our", "emphasis": "faculty" },
+      "description": "Who writes GAU's courses today, and how to ask about teaching.",
+      "lead": "Meet verified educators and industry professionals as profiles become available.",
+      "sections": [
+        {
+          "heading": "Founder and lead author",
+          "paragraphs": [
+            "Every course at Global Allied Universities is written by one author: Professor Daniel Shane Sheibani Davidson, MD, MBA."
+          ],
+          "links": [
+            { "label": "His background and training", "href": "/about/#founder" },
+            { "label": "Browse his courses", "href": "/courses/" }
+          ]
+        },
+        {
+          "heading": "More educators",
+          "paragraphs": [
+            "There are no other faculty profiles yet. A profile is added only when the person has agreed to it and their qualifications have been checked."
+          ],
+          "links": [{ "label": "Teach with us", "href": "/teach-with-us/" }]
+        }
+      ],
+      "disclosures": ["author"]
+    },
+    {
+      "slug": "peace-and-human-development",
+      "group": "About",
+      "status": "approved",
+      "plan": [42],
+      "title": "Global peace and human development",
+      "heading": { "lead": "Peace and human", "emphasis": "development" },
+      "description": "GAU's commitment to tolerance, human prosperity and care for the natural world.",
+      "lead": "Promote tolerance, human prosperity and responsible stewardship through education and leadership.",
+      "sections": [
+        {
+          "heading": "Our commitment",
+          "paragraphs": [
+            "Our mission is to empower individuals worldwide through practical, accessible, innovative, and career-oriented education while contributing to human prosperity, global tolerance, world peace, and a healthier, more balanced planetary ecosystem."
+          ]
+        },
+        {
+          "heading": "Tolerance",
+          "paragraphs": [
+            "UNESCO’s member states adopted the Declaration of Principles on Tolerance on 16 November 1995. It describes tolerance as respect, acceptance and appreciation of the diversity of the world’s cultures and ways of being human.",
+            "GAU is not affiliated with UNESCO, and UNESCO has not endorsed GAU."
+          ],
+          "links": [
+            {
+              "label": "Read the Declaration (University of Minnesota Human Rights Library)",
+              "href": "https://hrlibrary.umn.edu/instree/decl-tol.html"
+            }
+          ]
+        },
+        {
+          "heading": "Animals, nature and future generations",
+          "paragraphs": [
+            "A better planet is part of our formula. Courses teach students to use resources responsibly and to reduce unnecessary costs."
+          ]
+        }
+      ],
+      "courses": {
+        "heading": "Courses on this subject",
+        "slugs": [
+          "aeu-the-green-operations-advisor",
+          "aeu-cross-cultural-business-communication",
+          "aeu-the-nonprofit-growth-advisor"
+        ]
+      }
+    },
+    {
+      "slug": "executive-education",
+      "group": "Education",
+      "status": "approved",
+      "plan": [17],
+      "title": "Executive education",
+      "heading": { "lead": "Executive", "emphasis": "education" },
+      "description": "Online courses for managers, directors, administrators and owners.",
+      "lead": "Strengthen strategic thinking, operational decision-making and organizational leadership through applied learning.",
+      "courses": {
+        "heading": "Courses for executives",
+        "slugs": [
+          "executive-decision-making",
+          "the-executive-signal",
+          "aeu-the-fractional-chief-of-staff",
+          "aeu-interim-leadership",
+          "aeu-the-leadership-offsite",
+          "aeu-the-executive-peer-group-facilitator",
+          "aeu-the-cash-flow-stabilization-advisor",
+          "aeu-the-succession-and-continuity-advisor",
+          "aeu-healthcare-finance-for-leaders"
+        ],
+        "more": { "label": "American Academy of Executive Leadership and Administration", "href": "/schools/aacela/" }
+      },
+      "sections": [
+        {
+          "heading": "Who it is for",
+          "paragraphs": [
+            "Managers, directors, administrators and owners who want tools they can apply at work, not theory they leave in a notebook."
+          ]
+        },
+        {
+          "heading": "Training a whole team?",
+          "paragraphs": ["Tell us about your organization and what your people need to do better."],
+          "links": [{ "label": "Corporate education and training", "href": "/corporate-training/" }]
+        }
+      ],
+      "disclosures": ["namesake", "results"]
+    },
+    {
+      "slug": "leadership-education",
+      "group": "Education",
+      "status": "approved",
+      "plan": [18],
+      "title": "Leadership education",
+      "heading": { "lead": "Leadership", "emphasis": "education" },
+      "description": "Leadership courses built on the Lion Pride Leadership Philosophy, starting with a free one.",
+      "lead": "Develop ethical leadership, organizational capabilities and responsibility toward others.",
+      "courses": {
+        "heading": "Leadership courses",
+        "intro": "Start with the free Lion Pride Leadership Certification, then choose your next one.",
+        "slugs": [
+          "lion-pride-leadership-certification",
+          "lead-by-reflection",
+          "personal-accountability-first",
+          "the-accountability-conversation",
+          "the-consistent-example",
+          "example-after-a-miss",
+          "global-leader",
+          "top-general",
+          "commander-in-chief"
+        ],
+        "more": { "label": "International University of Leadership and Human Development", "href": "/schools/iulhd/" }
+      },
+      "sections": [
+        {
+          "heading": "The Lion Pride Leadership Philosophy",
+          "paragraphs": [
+            "It centers on accountability, ownership, disciplined execution and measurable results. Its six themes are leading by example, accountability, ownership and decision rights, follow-through, cooperation, and measuring results."
+          ],
+          "links": [{ "label": "Read about the philosophy", "href": "/about/#philosophy" }]
+        },
+        {
+          "heading": "Leadership in your field",
+          "paragraphs": [
+            "The same core topics come in versions for leaders and teams, health services, tech-enabled teams and executive administrators."
+          ],
+          "links": [{ "label": "Programs by topic", "href": "/programs/" }]
+        }
+      ],
+      "disclosures": ["namesake", "results"]
+    },
+    {
+      "slug": "ai-education",
+      "group": "Education",
+      "status": "approved",
+      "plan": [19],
+      "title": "Artificial intelligence education",
+      "heading": { "lead": "Artificial intelligence", "emphasis": "education" },
+      "description": "Putting AI and digital tools to work: GAU's AI weekend intensive and related courses.",
+      "lead": "Explore responsible AI use, automation and practical applications in professional settings.",
+      "courses": {
+        "heading": "Available today",
+        "intro": "The first program is about artificial intelligence itself. The other two are about data and digital business.",
+        "slugs": [
+          "weekend-ai-workflow-implementation-specialist",
+          "weekend-ecommerce-profit-analytics-specialist",
+          "weekend-social-media-marketing-consultant"
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Leading people who work with technology",
+          "paragraphs": [
+            "The American Elite Innovation and Technology Education Institute teaches workplace methods to people who automate work, use data, or test a new idea. Its courses are about working together well, not technical training."
+          ],
+          "links": [{ "label": "Visit the institute", "href": "/schools/aeit/" }]
+        },
+        {
+          "heading": "Using AI responsibly",
+          "bullets": [
+            "Check an AI tool’s answer before you act on it.",
+            "Keep personal, health and confidential company data out of tools that are not approved for it.",
+            "Say when AI helped, if your employer, client or instructor asks for that.",
+            "Keep a person responsible for every decision that affects someone."
+          ]
+        }
+      ],
+      "disclosures": ["certificate", "results"]
+    },
+    {
+      "slug": "healthcare-education",
+      "group": "Education",
+      "status": "approved",
+      "plan": [20],
+      "title": "Healthcare education",
+      "heading": { "lead": "Healthcare", "emphasis": "education" },
+      "description": "Nonclinical courses in healthcare operations, administration and leadership.",
+      "lead": "Explore nonclinical education in patient-centered systems, healthcare operations and innovation. Education does not authorize clinical practice.",
+      "courses": {
+        "heading": "Healthcare operations and administration",
+        "slugs": [
+          "aeu-patient-flow-and-clinic-operations-excellence",
+          "aeu-telehealth-program-operations",
+          "aeu-healthcare-finance-for-leaders",
+          "aeu-the-health-program-evaluator",
+          "aeu-plain-language-patient-materials",
+          "aeu-multidisciplinary-practice-scheduling",
+          "aeu-the-integrative-practice-operations-consultant",
+          "aeu-the-clinical-training-program-administrator",
+          "aeu-healthcare-volunteer-program-management"
+        ],
+        "more": { "label": "Global University of Health Sciences: leadership in health services", "href": "/schools/guhs/" }
+      },
+      "sections": [
+        {
+          "heading": "Who it is for",
+          "paragraphs": [
+            "Administrators, managers, consultants and team leads in clinics, practices and health programs. The courses are about running services well. They do not teach diagnosis or treatment."
+          ]
+        }
+      ],
+      "disclosures": ["health", "namesake"]
+    },
+    {
+      "slug": "certificates",
+      "group": "Education",
+      "status": "approved",
+      "plan": [12, 13, 14],
+      "title": "Certificates",
+      "heading": { "lead": "Our", "emphasis": "certificates" },
+      "description": "What a GAU certificate of completion is, what it is not, and how to have one confirmed.",
+      "lead": "Certificates document completion or achievement of specified learning requirements. Review the issuing institution and credential limitations before enrolling.",
+      "sections": [
+        {
+          "heading": "What you receive",
+          "paragraphs": [
+            "You receive a certificate of completion. It shows that you finished a course. Your certificate stays in your account on the platform where you enrolled."
+          ],
+          "links": [{ "label": "Student login", "href": "/sign-in/" }]
+        },
+        {
+          "heading": "What it is not",
+          "paragraphs": [
+            "This is non-credit, non-degree professional education. It is not accreditation, licensure, academic credit, or CE/CME credit."
+          ]
+        },
+        {
+          "heading": "Having a certificate confirmed",
+          "paragraphs": ["Graduates and employers can ask GAU to confirm that a certificate is genuine."],
+          "links": [{ "label": "Credential verification", "href": "/credential-verification/" }]
+        },
+        {
+          "heading": "Diplomas and degrees",
+          "id": "diplomas-and-degrees",
+          "paragraphs": [
+            "GAU’s programs are non-degree certificate programs. No diploma or degree program is offered on this website.",
+            "Degree offerings may be listed only after the issuing institution’s legal authorization and applicable disclosures are verified."
+          ]
+        }
+      ],
+      "disclosures": ["namesake", "bppe", "no-credit"]
+    },
+    {
+      "slug": "help",
+      "group": "Students",
+      "status": "approved",
+      "plan": [27, 50],
+      "title": "Student success and help center",
+      "heading": { "lead": "Student success and", "emphasis": "help" },
+      "description": "Getting started, signing in, payments, certificates and who to ask.",
+      "lead": "Find guidance for navigating your learning experience and accessing support.",
+      "sections": [
+        {
+          "heading": "Getting started",
+          "bullets": [
+            "Open the welcome email from your course. It comes from the platform you enrolled on: Kajabi or Thinkific.",
+            "Sign in there and open your course. Your access period starts when you enroll and runs for 365 days, unless the course page says otherwise.",
+            "Put study time in your calendar. The courses are self-paced, so nobody sets it for you.",
+            "Do the action assignment at the end. It is the part you can use at work."
+          ]
+        },
+        {
+          "heading": "I can’t sign in",
+          "paragraphs": [
+            "Courses are on two platforms, and each has its own account. Your sign-in for one does not work on the other."
+          ],
+          "links": [{ "label": "Find your sign-in page", "href": "/sign-in/" }]
+        },
+        {
+          "heading": "Payments and exchanges",
+          "paragraphs": [
+            "Payment is handled at checkout on Kajabi or Thinkific. The policy is exchange only, no refunds: one lifetime exchange to a catalog course of equal or lesser value."
+          ],
+          "links": [{ "label": "Read the refund policy", "href": "/legal/refunds/" }]
+        },
+        {
+          "heading": "Certificates",
+          "links": [
+            { "label": "About certificates", "href": "/certificates/" },
+            { "label": "Confirm a certificate", "href": "/credential-verification/" }
+          ]
+        },
+        {
+          "heading": "Quick answers",
+          "paragraphs": ["Use the Ask GAU button on any page, or read the frequently asked questions."],
+          "links": [{ "label": "Frequently asked questions", "href": "/admissions/#faq" }]
+        }
+      ],
+      "inquiry": {
+        "heading": "Still stuck? Write to us",
+        "subject": "Help with my course",
+        "include": [
+          "The course name",
+          "The platform: Kajabi or Thinkific",
+          "The email address you enrolled with",
+          "What you tried, and the message you saw"
+        ],
+        "note": "Never send your password or card number."
+      }
+    },
+    {
+      "slug": "career-development",
+      "group": "Students",
+      "status": "approved",
+      "plan": [26],
+      "title": "Career development",
+      "heading": { "lead": "Career", "emphasis": "development" },
+      "description": "A simple way to plan your next step, and the courses that help with it.",
+      "lead": "Develop practical strategies for professional growth and career planning. Employment and income outcomes are not guaranteed.",
+      "sections": [
+        {
+          "heading": "Plan your next step",
+          "bullets": [
+            "Write down the role or the kind of work you want next.",
+            "List what that work needs that you can’t do yet.",
+            "Choose one course that closes one of those gaps.",
+            "Use what you learned at work, and note the result, before you choose the next one."
+          ]
+        },
+        {
+          "heading": "What GAU offers today",
+          "paragraphs": [
+            "The courses teach skills. GAU does not list a job placement, résumé or interview service on this website."
+          ]
+        }
+      ],
+      "courses": {
+        "heading": "Courses for your next role",
+        "slugs": [
+          "promotion-ready-leader",
+          "aeu-leave-the-old-job-clean-the-science-of-a-promotion-handover",
+          "aeu-interim-leadership",
+          "aeu-the-fractional-chief-of-staff",
+          "aeu-the-360-degree-business-advisor",
+          "aeu-project-management-for-small-organizations"
+        ],
+        "more": { "label": "All courses", "href": "/courses/" }
+      },
+      "disclosures": ["results"]
+    },
+    {
+      "slug": "scholarships",
+      "group": "Students",
+      "status": "approved",
+      "plan": [23],
+      "title": "Scholarships and educational assistance",
+      "heading": { "lead": "Scholarships and", "emphasis": "assistance" },
+      "description": "What is available today, and how to ask.",
+      "lead": "Inquire about available educational assistance and eligibility. Awards are not guaranteed.",
+      "sections": [
+        {
+          "heading": "What is available today",
+          "paragraphs": [
+            "No scholarship is listed on this website at the moment. When one opens, its rules, dates and application will be on this page."
+          ]
+        },
+        {
+          "heading": "Learn without paying",
+          "paragraphs": ["You can start with a free course now."],
+          "links": [{ "label": "Free education", "href": "/free-education/" }]
+        }
+      ],
+      "inquiry": {
+        "heading": "Ask about assistance",
+        "subject": "Question about educational assistance",
+        "include": ["Your name and country", "The course you want to take", "What kind of help you are asking about"],
+        "note": "Please don’t email identity or financial documents."
+      }
+    },
+    {
+      "slug": "credential-verification",
+      "group": "Students",
+      "status": "approved",
+      "plan": [28],
+      "title": "Certificate and credential verification",
+      "heading": { "lead": "Credential", "emphasis": "verification" },
+      "description": "How graduates and employers can ask GAU to confirm a certificate.",
+      "lead": "Request confirmation of a credential through its issuing institution. Verification should establish authenticity, not imply accreditation.",
+      "sections": [
+        {
+          "heading": "What a confirmation means",
+          "paragraphs": [
+            "It confirms that a certificate of completion was issued to the person named on it, and for which course. A confirmed certificate is still a non-credit, non-degree certificate of completion."
+          ]
+        },
+        {
+          "heading": "If you are an employer",
+          "paragraphs": [
+            "Include the certificate holder’s written permission, because student records are personal information."
+          ]
+        },
+        {
+          "heading": "Corrections and replacements",
+          "paragraphs": [
+            "If your name is wrong or your certificate is missing, write from the email address you enrolled with."
+          ]
+        },
+        {
+          "heading": "Diplomas and degrees",
+          "paragraphs": ["No diploma or degree program is offered on this website, so there are none to verify here."]
+        }
+      ],
+      "inquiry": {
+        "heading": "Request a confirmation",
+        "subject": "Certificate verification request",
+        "include": [
+          "The name on the certificate",
+          "The course title",
+          "The completion date, if you know it",
+          "The platform: Kajabi or Thinkific",
+          "For employers: the holder’s written permission"
+        ]
+      },
+      "disclosures": ["certificate", "no-credit"]
+    },
+    {
+      "slug": "alumni",
+      "group": "Students",
+      "status": "approved",
+      "plan": [47],
+      "title": "Global alumni association",
+      "heading": { "lead": "Global", "emphasis": "alumni" },
+      "description": "Stay in touch with GAU after you finish a course.",
+      "lead": "Explore opportunities for continued learning and professional connection after program completion.",
+      "sections": [
+        {
+          "heading": "Where it stands",
+          "paragraphs": [
+            "The association is not open yet, and there is no alumni directory. If you have finished a course and would like to hear when it opens, tell us."
+          ]
+        },
+        {
+          "heading": "Your details stay yours",
+          "paragraphs": [
+            "We use your message only to answer you and to tell you about the association. You would appear in a future directory only if you agree to it."
+          ],
+          "links": [{ "label": "Privacy Policy", "href": "/legal/privacy/" }]
+        },
+        { "heading": "Keep learning", "links": [{ "label": "Course catalog", "href": "/courses/" }] }
+      ],
+      "inquiry": {
+        "heading": "Register your interest",
+        "subject": "Alumni association: please keep me informed",
+        "include": [
+          "Your name",
+          "The course you completed",
+          "What you would like from an alumni group",
+          "That we may email you about it"
+        ]
+      }
+    },
+    {
+      "slug": "partnerships",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [30, 31, 35, 45],
+      "title": "Institutional partnerships",
+      "heading": { "lead": "Institutional", "emphasis": "partnerships" },
+      "description": "How universities, academies, institutes and businesses can ask about working with GAU.",
+      "lead": "Explore collaboration with GAU through a formal institutional review and written affiliation agreement.",
+      "sections": [
+        {
+          "heading": "Universities",
+          "paragraphs": [
+            "Explore mutually beneficial educational collaboration through verified institutional agreements: for example joint programs, visiting faculty, research or outreach."
+          ]
+        },
+        {
+          "heading": "Academies and institutes",
+          "paragraphs": ["Explore educational collaboration and potential distribution through the unified platform."]
+        },
+        {
+          "heading": "Business collaboration",
+          "paragraphs": [
+            "Explore educational entrepreneurship and commercial collaboration subject to due diligence and written agreement. GAU publishes no earnings figures and promises none."
+          ]
+        },
+        {
+          "heading": "Before anything is announced",
+          "bullets": [
+            "GAU reviews your institution’s legal status and any accreditation you state.",
+            "Both sides sign a written agreement.",
+            "Only then is your institution named on this website."
+          ]
+        }
+      ],
+      "inquiry": {
+        "heading": "Start a conversation",
+        "subject": "Partnership inquiry",
+        "include": [
+          "Your institution’s legal name, country and website",
+          "Its accreditation or authorization, and who issued it",
+          "The kind of collaboration you have in mind",
+          "Your name and role"
+        ],
+        "note": "This is an inquiry, not an application. It creates no affiliation."
+      },
+      "disclosures": ["transparency"]
+    },
+    {
+      "slug": "corporate-training",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [34],
+      "title": "Corporate education and training",
+      "heading": { "lead": "Corporate education and", "emphasis": "training" },
+      "description": "Practical training for teams: subjects, and how to request a proposal.",
+      "lead": "Explore tailored professional learning for organizations seeking to strengthen workforce capabilities.",
+      "sections": [
+        {
+          "heading": "Subjects you can ask about",
+          "bullets": [
+            "Leadership and accountability",
+            "Operations, handoffs and follow-through",
+            "Healthcare administration",
+            "Practical use of artificial intelligence",
+            "Executive development"
+          ]
+        },
+        {
+          "heading": "How to start",
+          "paragraphs": [
+            "Tell us what your people need to do better, and ask for a proposal. Your team can also enroll in any course in the catalog today."
+          ]
+        }
+      ],
+      "courses": {
+        "heading": "Courses teams can start with",
+        "slugs": [
+          "aeu-standard-operating-procedures-people-actually-use",
+          "aeu-town-halls-and-all-hands",
+          "aeu-customer-experience-fieldwork",
+          "aeu-project-management-for-small-organizations",
+          "aeu-the-workplace-wellbeing-program-consultant",
+          "the-accountability-conversation"
+        ],
+        "more": { "label": "All courses", "href": "/courses/" }
+      },
+      "inquiry": {
+        "heading": "Request a proposal",
+        "subject": "Corporate training request",
+        "include": [
+          "Your organization and country",
+          "How many people, and their roles",
+          "What they need to do better",
+          "When you would like to start"
+        ]
+      },
+      "disclosures": ["results"]
+    },
+    {
+      "slug": "teach-with-us",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [32, 33],
+      "title": "Teach with us",
+      "heading": { "lead": "Teach", "emphasis": "with us" },
+      "description": "Express interest in teaching or creating a course with GAU.",
+      "lead": "Express interest in teaching and contributing to practical professional education. Appointments are subject to qualification review.",
+      "sections": [
+        {
+          "heading": "Create a course",
+          "paragraphs": [
+            "Propose original educational content aligned with practical learning outcomes and quality standards."
+          ]
+        },
+        {
+          "heading": "What fits our courses",
+          "bullets": [
+            "It starts from a real problem at work.",
+            "The learner can measure whether the problem got better.",
+            "It ends with something to do at work, not only to read.",
+            "The material is your own, or you have the right to use it."
+          ]
+        },
+        {
+          "heading": "Terms",
+          "paragraphs": [
+            "No rates or open positions are published. Please don’t start work until you have a written agreement with GAU about pay, ownership and dates."
+          ]
+        }
+      ],
+      "inquiry": {
+        "heading": "Express your interest",
+        "subject": "Teaching or course proposal",
+        "include": [
+          "Your name, country and field",
+          "Your qualifications and teaching experience",
+          "For a course: its subject, who it is for, and what they will be able to do",
+          "A link to your work, if you have one"
+        ],
+        "note": "Please don’t send identity documents by email."
+      }
+    },
+    {
+      "slug": "ambassadors",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [43, 44],
+      "title": "Ambassadors and referral partners",
+      "heading": { "lead": "Ambassadors and", "emphasis": "referral partners" },
+      "description": "Express interest in representing GAU or referring students.",
+      "lead": "Express interest in representing educational opportunities responsibly in your community.",
+      "sections": [
+        {
+          "heading": "Referral partners",
+          "paragraphs": [
+            "Explore referral partnerships subject to approved written terms and transparent marketing practices."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "paragraphs": [
+            "Neither program is open yet, and no commission is published. Please don’t promote GAU for payment until you have written terms."
+          ]
+        },
+        {
+          "heading": "What responsible means",
+          "bullets": [
+            "Tell people that GAU is not an accredited university and that its courses carry no academic credit.",
+            "Never promise a job, a promotion or income.",
+            "Say clearly when you are paid for a referral.",
+            "Send people to the course page, where the price and the notices are."
+          ]
+        }
+      ],
+      "inquiry": {
+        "heading": "Express your interest",
+        "subject": "Ambassador or referral interest",
+        "include": [
+          "Your name and country",
+          "The community or audience you know",
+          "Whether you are interested in representing GAU, referring students, or both"
+        ]
+      },
+      "disclosures": ["namesake", "no-credit", "results"]
+    },
+    {
+      "slug": "sponsorship",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [46],
+      "title": "Sponsorship opportunities",
+      "heading": { "lead": "Sponsorship", "emphasis": "opportunities" },
+      "description": "Express interest in supporting students, programs or events.",
+      "lead": "Express interest in supporting educational access and initiatives through agreed sponsorship arrangements.",
+      "sections": [
+        {
+          "heading": "What you could support",
+          "bullets": ["Students", "Programs", "Events", "Humanitarian initiatives"]
+        },
+        {
+          "heading": "Before you send money",
+          "paragraphs": [
+            "No sponsorship package is published, and this page takes no payments. Ask for a written agreement first. It should say who receives the money, what it pays for and how you will hear about the result.",
+            "This is not an appeal for charitable donations, and nothing here is a statement about tax relief."
+          ]
+        }
+      ],
+      "inquiry": {
+        "heading": "Start a conversation",
+        "subject": "Sponsorship interest",
+        "include": ["Your name or organization, and country", "What you would like to support", "How we can reach you"]
+      }
+    },
+    {
+      "slug": "invite-our-founder",
+      "group": "Partnerships",
+      "status": "approved",
+      "plan": [41],
+      "title": "Invite our founder to speak",
+      "heading": { "lead": "Invite our founder", "emphasis": "to speak" },
+      "description": "Request a complimentary leadership presentation by Professor Davidson.",
+      "lead": "Request a complimentary leadership presentation for an audience of 100 or more, subject to availability and agreement.",
+      "image": "founder-portrait",
+      "sections": [
+        {
+          "heading": "Who can ask",
+          "bullets": [
+            "Educational institutions",
+            "Companies and corporate organizations",
+            "Governmental and nongovernmental organizations",
+            "Community organizations"
+          ]
+        },
+        {
+          "heading": "Subjects",
+          "bullets": [
+            "The Lion Pride Leadership Philosophy",
+            "Practical education that people use at work",
+            "Leadership, tolerance and human prosperity"
+          ]
+        },
+        {
+          "heading": "Conditions",
+          "bullets": [
+            "The presentation itself is complimentary.",
+            "The audience is 100 people or more.",
+            "The date depends on his availability.",
+            "Agree travel, recording and other arrangements in writing before you announce the event."
+          ]
+        },
+        {
+          "heading": "About the speaker",
+          "links": [
+            { "label": "Professor Davidson’s background", "href": "/about/#founder" },
+            { "label": "A message from our founder", "href": "/founder-message/" }
+          ]
+        }
+      ],
+      "inquiry": {
+        "heading": "Request a presentation",
+        "subject": "Speaking request for Professor Davidson",
+        "include": [
+          "Your organization and website",
+          "The event, its date, and its place or online link",
+          "The expected audience: how many people, and who they are",
+          "The subject you would like",
+          "Your name, role and phone number"
+        ]
+      }
+    },
+    {
+      "slug": "academic-integrity",
+      "group": "Policies",
+      "status": "pending",
+      "plan": [56],
+      "title": "Academic Integrity Policy",
+      "heading": { "lead": "Academic Integrity", "emphasis": "Policy" },
+      "description": "Draft for approval.",
+      "lead": "Learners should submit authentic work, follow assessment instructions and disclose AI assistance where required.",
+      "sections": [
+        {
+          "heading": "Honest work",
+          "paragraphs": ["Submit your own work. Say where ideas, text, data or images came from when they are not yours."]
+        },
+        {
+          "heading": "Artificial intelligence",
+          "paragraphs": [
+            "You may use AI tools to study, unless the assignment says otherwise. If AI wrote or changed part of what you submit, say so. You are responsible for checking it."
+          ]
+        },
+        {
+          "heading": "Assessments",
+          "paragraphs": ["Do not share answers, take an assessment for someone else, or let someone take yours."]
+        },
+        {
+          "heading": "Certificates",
+          "paragraphs": ["Do not alter a certificate, or describe it as a degree, a license or academic credit."]
+        },
+        {
+          "heading": "If there is a concern",
+          "paragraphs": [
+            "[GAU to confirm: who reviews a concern, how the learner is told, how long they have to answer, the possible outcomes, and who hears an appeal.]"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quality-assurance",
+      "group": "Policies",
+      "status": "pending",
+      "plan": [57],
+      "title": "Quality Assurance Policy",
+      "heading": { "lead": "Quality Assurance", "emphasis": "Policy" },
+      "description": "Draft for approval.",
+      "lead": "Proposed standards include clear learning outcomes, qualified instructors, reliable assessments and accurate credential issuance.",
+      "sections": [
+        {
+          "heading": "Courses",
+          "paragraphs": [
+            "Each course states who it is for, what the learner will be able to do, its price and its format before anyone enrolls."
+          ]
+        },
+        {
+          "heading": "Authors and instructors",
+          "paragraphs": ["[GAU to confirm: who checks qualifications, and which documents are kept.]"]
+        },
+        {
+          "heading": "Assessments and certificates",
+          "paragraphs": [
+            "A certificate is issued only to a learner who met the course’s completion requirements. [GAU to confirm: how completion is checked on Kajabi and Thinkific.]"
+          ]
+        },
+        {
+          "heading": "Keeping courses current",
+          "paragraphs": ["[GAU to confirm: how often each course is reviewed, and by whom.]"]
+        }
+      ]
+    },
+    {
+      "slug": "nondiscrimination",
+      "group": "Policies",
+      "status": "pending",
+      "plan": [58],
+      "title": "Nondiscrimination Policy",
+      "heading": { "lead": "Nondiscrimination", "emphasis": "Policy" },
+      "description": "Draft for approval.",
+      "lead": "GAU aims to provide respectful and accessible learning.",
+      "sections": [
+        {
+          "heading": "Equal opportunity",
+          "paragraphs": [
+            "Our courses are open to adults of any background. [Legal adviser to confirm the list of protected characteristics under the laws that apply to GAU.]"
+          ]
+        },
+        {
+          "heading": "Respect",
+          "paragraphs": ["Treat other learners and staff with respect, whatever their religion, culture or opinions."]
+        },
+        {
+          "heading": "Accommodations",
+          "paragraphs": [
+            "If a disability makes a course hard to use, write to us and say what would help. [GAU to confirm: who handles requests, and how quickly.]"
+          ]
+        },
+        {
+          "heading": "Reporting a problem",
+          "paragraphs": ["[GAU to confirm: the contact, how a report is reviewed, and protection from retaliation.]"]
+        }
+      ]
+    },
+    {
+      "slug": "intellectual-property",
+      "group": "Policies",
+      "status": "pending",
+      "plan": [59],
+      "title": "Intellectual Property and Copyright Policy",
+      "heading": { "lead": "Intellectual Property and Copyright", "emphasis": "Policy" },
+      "description": "Draft for approval.",
+      "lead": "Respect the rights of authors, educators and learners.",
+      "sections": [
+        {
+          "heading": "Course content",
+          "paragraphs": [
+            "When you enroll, you receive a personal, non-exclusive, non-transferable license to use the course for your own learning during your access period. Do not copy, share or resell it."
+          ]
+        },
+        {
+          "heading": "Your work",
+          "paragraphs": ["[GAU to confirm: learners keep the rights to what they create, and what GAU may do with it.]"]
+        },
+        {
+          "heading": "Authors and instructors",
+          "paragraphs": ["[GAU to confirm: ownership and license terms, agreed in each written contract.]"]
+        },
+        {
+          "heading": "Reporting a copyright problem",
+          "paragraphs": [
+            "[Legal adviser to confirm: the designated contact and the steps for a notice and a counter-notice.]"
+          ]
+        }
+      ]
+    }
+  ]
+}

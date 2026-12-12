@@ -57,7 +57,7 @@ function topicOf(question, alsoDrop = new Set()) {
 
 /** Prepares the approved content for searching. Anything pending approval is left out, as on the live site. */
 export function buildIndex(content) {
-  const { about, courses, disclosures, faq, home, legal, schools, site } = content;
+  const { about, courses, disclosures, faq, home, legal, pages = [], schools, site } = content;
   const liveSchools = schools.filter(approved).map((s) => ({
     name: s.name,
     overview: s.profile?.overview ?? s.profile?.tagline ?? "",
@@ -137,6 +137,7 @@ export function buildIndex(content) {
     faq: faqItems,
     notices,
     passages,
+    pages: new Map(pages.filter(approved).map((p) => [p.slug, p])),
     founder: approved(about) ? about.founder : null,
     contact: approved(site.contact) ? site.contact : null,
     courseWeight: weigh(liveCourses),
@@ -286,7 +287,31 @@ export function searchAnswer(question, index) {
     if (hit) return hit;
   }
 
-  // 3. Course searches
+  // 3a. Pages with one clear subject. "Scholarship", "become an instructor" and the like never mean a course title.
+  const pageAnswer = (slug) => {
+    const p = index.pages.get(slug);
+    if (!p) return null;
+    const first = p.sections.find((s) => /where it stands|available today|conditions/i.test(s.heading)) ?? null;
+    const text = first ? [...(first.paragraphs ?? []), ...(first.bullets ?? [])].join(" ") : "";
+    return { answer: `${p.title}\n\n${clip([p.lead, text].filter(Boolean).join(" "))}`, links: [{ label: p.title, path: `/${p.slug}/` }, CONTACT] };
+  };
+  const pageTopics = [
+    [/scholarship|financial (aid|assistance|help)|\bgrants?\b.*(me|student)|bursary/, "scholarships"],
+    [/(invite|book|request|hire).*(founder|davidson|speaker|speak)|keynote|speaking (engagement|request)/, "invite-our-founder"],
+    [/verif|authentic|genuine certificate|confirm.*certificate/, "credential-verification"],
+    [/(become|be) an? (instructor|teacher|professor|faculty|course creator|lecturer)|teach (at|for|with) (gau|you|global)|submit a course|create a course/, "teach-with-us"],
+    [/partner(ship)?s?\b|affiliat(e|ed|ion) (university|institution|academy|institute|with)|collaborat/, "partnerships"],
+    [/corporate|train (my|our) (team|staff|employees)|for my (company|employees|staff)|employee training/, "corporate-training"],
+    [/ambassador|referral|affiliate (program|marketing)|commission/, "ambassadors"],
+    [/sponsor|donat/, "sponsorship"],
+    [/alumni/, "alumni"],
+  ];
+  for (const [pattern, slug] of pageTopics) {
+    const hit = pattern.test(q) && pageAnswer(slug);
+    if (hit) return hit;
+  }
+
+  // 3b. Course searches
   if (/\bfree\b|no cost|without paying/.test(q)) {
     const free = index.courses.filter((c) => c.price === 0);
     if (free.length)
@@ -309,6 +334,10 @@ export function searchAnswer(question, index) {
 
   // 4. Other common questions
   const common = [
+    [/diploma|degree/, () => pageAnswer("certificates")],
+    [/tolerance|unesco|world peace/, () => pageAnswer("peace-and-human-development")],
+    [/\bcareer\b/, () => pageAnswer("career-development")],
+    [/\bfaculty\b/, () => pageAnswer("faculty")],
     [/password|log ?in|sign(ing)?[ -]?in\b|my (account|courses)\b/, () => ({
       answer:
         "Courses are on two platforms, Kajabi and Thinkific, and each has its own account. The student sign-in page has the link for each one. Not sure which? The welcome email from your course comes from the platform you used.",

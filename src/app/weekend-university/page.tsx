@@ -26,7 +26,7 @@ export default function WeekendUniversityPage() {
             {h.realWorld.slogan} <em>{h.realWorld.emphasis}</em>
           </>
         }
-        lead={h.realWorld.paragraphs[1]}
+        lead="Explore focused learning designed for busy professionals."
       />
       <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6">
         <section aria-labelledby="intensives">

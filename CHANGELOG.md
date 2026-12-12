@@ -1,5 +1,20 @@
 # Changelog
 
+## 13 Dec 2026: 21 new pages from the client's 60-page content package
+
+- New pages (`content/pages.json`, one template in `src/app/[page]/page.tsx`): founder message, educational philosophy,
+  alliance, faculty, peace and human development; executive, leadership, AI and healthcare education; certificates; help,
+  career development, scholarships, credential verification, alumni; partnerships, corporate training, teach with us,
+  ambassadors, sponsorship, invite our founder.
+- Each opens with the client's own sentence. The rest comes from approved facts or is practical guidance. Pages about things
+  that do not exist yet (scholarships, alumni association, ambassador and referral programs) say so.
+- Inquiry pages open an email with the subject and questions filled in; nothing is stored on the website.
+- Four policies are drafted but hidden until approved: academic integrity, quality assurance, nondiscrimination, and
+  intellectual property. The content check stops any page with text still in [brackets] from being approved.
+- The client's draft frameworks for Terms, Privacy, Refunds and Cookies did not replace the fuller policies already live.
+- Menu: new Student center and Partnerships menus. The Schools page is grouped into universities, academies and institutes.
+  The Contact page has links by subject. Ask GAU answers questions about the new pages.
+
 ## 13 Dec 2026: new homepage text, menu and two new pages from the client's site plan
 
 - Homepage: the client's official homepage content, word for word (`content/home.json`). New headline, "Who we are",

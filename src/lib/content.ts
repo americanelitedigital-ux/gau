@@ -12,6 +12,7 @@ import aboutData from "../../content/about.json";
 import faqData from "../../content/faq.json";
 import legalData from "../../content/legal.json";
 import homeData from "../../content/home.json";
+import pagesData from "../../content/pages.json";
 import { assertPublishable, isProduction } from "./site-mode";
 
 export type ReviewStatus = "pending" | "approved";
@@ -185,6 +186,38 @@ function approvedText<T extends { status: string }>(data: T, name: string): T {
 export const about = () => approvedText(aboutData, "about");
 export const faq = () => approvedText(faqData, "faq");
 export const home = () => approvedText(homeData, "home");
+
+// ---------- Pages from content/pages.json ----------
+export interface PageLink {
+  label: string;
+  href: string;
+}
+export interface ContentPage {
+  slug: string;
+  group: "About" | "Education" | "Students" | "Partnerships" | "Policies";
+  status: ReviewStatus;
+  /** Page numbers in the client's site plan (docs/SITE-PLAN.md) */
+  plan: number[];
+  title: string;
+  heading: { lead: string; emphasis: string };
+  description: string;
+  lead: string;
+  quote?: "founder";
+  image?: string;
+  sections: { heading: string; id?: string; paragraphs?: string[]; bullets?: string[]; links?: PageLink[] }[];
+  courses?: { heading: string; intro?: string; slugs: string[]; more?: PageLink };
+  inquiry?: { heading: string; subject: string; include: string[]; note?: string };
+  disclosures?: string[];
+}
+const allPages = pagesData.pages as unknown as ContentPage[];
+
+/** Pages that may appear on this build: all of them on staging, approved ones on production. */
+export function getPages(): ContentPage[] {
+  return isProduction ? allPages.filter((p) => p.status === "approved") : allPages;
+}
+export function getPage(slug: string): ContentPage | undefined {
+  return getPages().find((p) => p.slug === slug);
+}
 
 export type LegalPageId = keyof typeof legalData.pages;
 export interface LegalPage {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DisclosurePanel } from "@/components/disclosure";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
@@ -10,6 +11,13 @@ export const metadata: Metadata = {
   title: "Our schools",
   description: "The six universities and schools of Global Allied Universities, and the audience each one serves.",
 };
+
+// The client's site plan lists universities, academies and institutes separately. Each school is placed by its own name.
+const KINDS = [
+  { id: "universities", heading: "Universities", match: /university/i },
+  { id: "academies", heading: "Academies", match: /academy/i },
+  { id: "institutes", heading: "Institutes", match: /institute/i },
+];
 
 export default function SchoolsPage() {
   const schools = getSchools().map((s) => ({ school: s, count: coursesForSchool(s.slug).length }));
@@ -38,13 +46,32 @@ export default function SchoolsPage() {
       />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <DisclosurePanel ids={["namesake"]} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {schools.map(({ school, count }) => (
-            <li key={school.slug} className="reveal">
-              <SchoolCard school={school} count={count} />
-            </li>
-          ))}
-        </ul>
+        {KINDS.map((k) => {
+          const list = schools.filter(({ school }) => k.match.test(school.name));
+          return list.length ? (
+            <section key={k.id} aria-labelledby={k.id} className="mt-14">
+              <h2 id={k.id} className="scroll-mt-32 text-4xl text-ink">
+                {k.heading}
+              </h2>
+              <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {list.map(({ school, count }) => (
+                  <li key={school.slug} className="reveal">
+                    <SchoolCard school={school} count={count} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null;
+        })}
+        <p className="mt-14 text-ink-muted">
+          <Link href="/alliance/" className="font-semibold text-ink underline underline-offset-2">
+            About our alliance
+          </Link>{" "}
+          ·{" "}
+          <Link href="/partnerships/" className="font-semibold text-ink underline underline-offset-2">
+            Ask about a partnership
+          </Link>
+        </p>
       </div>
     </>
   );

@@ -25,7 +25,7 @@ export default function DisclosuresPage() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Disclosures" }]}
         eyebrow="Policies"
         title="Disclosures"
-        lead="Please read before you enroll. These notices apply to every course and school."
+        lead="Please read before you enroll. Do not assume accreditation, transferability, licensure eligibility or degree authorization. Verify the issuing institution and program independently."
       />
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_15rem]">
         <ol className="grid min-w-0 gap-4">

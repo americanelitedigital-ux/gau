@@ -5,6 +5,7 @@ import { ArrowRight } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
+import { inquiryHref } from "@/lib/inquiry";
 import { isStaging } from "@/lib/site-mode";
 
 export const metadata: Metadata = {
@@ -15,6 +16,18 @@ export const metadata: Metadata = {
 // The form is shown on the public site only once it really delivers messages (Brevo connected and
 // NEXT_PUBLIC_CONTACT_FORM=live set on Vercel; see docs/BACKEND-PLAN.md). Staging always shows it, in test mode.
 const showForm = isStaging || process.env.NEXT_PUBLIC_CONTACT_FORM === "live";
+
+// The kinds of inquiry in the client's site plan. All go to the one GAU address, with a subject that says what it is about.
+const TOPICS: { label: string; href: string }[] = [
+  { label: "Courses and enrollment", href: inquiryHref("Question about a course or enrollment") },
+  { label: "Help with a course", href: "/help/" },
+  { label: "Institutions and partnerships", href: "/partnerships/" },
+  { label: "Teaching and course proposals", href: "/teach-with-us/" },
+  { label: "Corporate training", href: "/corporate-training/" },
+  { label: "Speaking requests", href: "/invite-our-founder/" },
+  { label: "Certificate verification", href: "/credential-verification/" },
+  { label: "Media", href: inquiryHref("Media inquiry") },
+];
 
 export default function ContactPage() {
   const { email, phone, phoneHref } = site.contact;
@@ -64,6 +77,27 @@ export default function ContactPage() {
               <p className="mt-2 text-sm text-ink-muted">{w.note}</p>
             </div>
           ))}
+          <div className={`rounded-2xl border border-line bg-white p-6 ${showForm ? "" : "sm:col-span-2"}`}>
+            <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">What is it about?</h2>
+            <ul className={`mt-3 grid gap-x-6 ${showForm ? "" : "sm:grid-cols-2"}`}>
+              {TOPICS.map((t) => {
+                const style = "inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline";
+                return (
+                  <li key={t.label}>
+                    {t.href.startsWith("/") ? (
+                      <Link href={t.href} className={style}>
+                        {t.label} <ArrowRight className="size-4" />
+                      </Link>
+                    ) : (
+                      <a href={t.href} className={style}>
+                        {t.label} <ArrowRight className="size-4" />
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <div className={`rounded-2xl bg-paper-deep p-6 ${showForm ? "" : "sm:col-span-2"}`}>
             <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Already enrolled?</h2>
             <p className="mt-2 text-ink-muted">

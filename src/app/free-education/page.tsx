@@ -36,7 +36,7 @@ export default function FreeEducationPage() {
             Start <em>free</em>
           </>
         }
-        lead="Take a free course online, see how GAU teaches, then choose your next one."
+        lead="Begin exploring practical learning through complimentary resources and eligible free courses."
       />
       <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6">
         <section aria-labelledby="free">

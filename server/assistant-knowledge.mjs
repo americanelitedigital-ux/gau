@@ -11,6 +11,7 @@ import disclosuresFile from "../content/disclosures.json" with { type: "json" };
 import faq from "../content/faq.json" with { type: "json" };
 import home from "../content/home.json" with { type: "json" };
 import legal from "../content/legal.json" with { type: "json" };
+import pagesFile from "../content/pages.json" with { type: "json" };
 import schoolsFile from "../content/schools.json" with { type: "json" };
 import site from "../content/site.json" with { type: "json" };
 
@@ -55,7 +56,7 @@ const price = (usd) => (usd === 0 ? "Free" : `$${Number(usd).toLocaleString("en-
  * Takes the content as an argument so tests can pass their own.
  */
 export function buildKnowledge(content) {
-  const { about, courses, disclosures, faq, home, legal, schools, site } = content;
+  const { about, courses, disclosures, faq, home, legal, pages = [], schools, site } = content;
   const paths = new Set(MAIN_PAGES.map(([p]) => p));
   const out = [];
   const section = (title) => out.push("", `# ${title}`);
@@ -110,6 +111,17 @@ export function buildKnowledge(content) {
     }
   }
 
+  for (const p of pages.filter(approved)) {
+    paths.add(`/${p.slug}/`);
+    section(`${p.title} (page: /${p.slug}/)`);
+    out.push(p.lead);
+    for (const s of p.sections) {
+      const text = [...(s.paragraphs ?? []), ...(s.bullets ?? [])].join(" ");
+      if (text) out.push(`${s.heading}: ${text}`);
+    }
+    if (p.inquiry) out.push(`To ask, email GAU and include: ${p.inquiry.include.join("; ")}.`);
+  }
+
   const liveSchools = schools.filter(approved);
   const schoolName = new Map(liveSchools.map((s) => [s.slug, s.name]));
   section("Universities and schools (page: /schools/)");
@@ -147,6 +159,7 @@ export const siteContent = {
   faq,
   home,
   legal,
+  pages: pagesFile.pages,
   schools: schoolsFile.schools,
   site,
 };

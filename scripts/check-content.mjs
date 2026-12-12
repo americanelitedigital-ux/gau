@@ -63,6 +63,19 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     if (site[key]?.status !== "approved") blockers.push(`Site wording "${key}" pending: ${site[key]?.reviewRef ?? "S7"}`);
   for (const f of ["home.json", "about.json", "faq.json", "legal.json"])
     if (load(f).status !== "approved") blockers.push(`Page text content/${f} is not approved`);
+  // Pages from content/pages.json: an approved page must be complete and point only at things that exist
+  const { pages } = load("pages.json");
+  const seenPages = new Set();
+  for (const p of pages) {
+    if (!/^[a-z0-9-]+$/.test(p.slug) || seenPages.has(p.slug)) errors.push(`Page ${p.slug}: invalid or repeated address`);
+    seenPages.add(p.slug);
+    if (p.status !== "approved") continue;
+    if (/\[(GAU|Legal adviser) to confirm/.test(JSON.stringify(p))) blockers.push(`Page ${p.slug} is approved but still has text to confirm in [brackets]`);
+    for (const slug of p.courses?.slugs ?? []) if (!slugs.has(slug)) errors.push(`Page ${p.slug} names unknown course ${slug}`);
+    for (const id of p.disclosures ?? []) if (!disclosures.some((d) => d.id === id)) errors.push(`Page ${p.slug} names unknown disclosure ${id}`);
+  }
+  const waiting = pages.filter((p) => p.status !== "approved").length;
+  if (waiting) warnings.push(`${waiting} pages in content/pages.json wait for approval and are left out of the live site`);
   for (const s of schools) {
     if (s.status === "approved" && !s.classification) blockers.push(`School ${s.slug} approved without a classification (Q2)`);
     if (s.nameStatus === "conflict")
