@@ -23,8 +23,8 @@ import { formatPrice } from "@/lib/format";
 import { schoolStyle } from "@/lib/school-style";
 import { coursesForSchool, getCourses, getSchool, getSchools, getTopicFamilies, home, site } from "@/lib/content";
 
-// Homepage copy: GAU's own text (content/home.json, supplied 10 Dec 2026). Layout brief of 10 Dec 2026: lead with the
-// educational offerings and benefits in the top third, and put the disclaimers at the bottom, linked from the top.
+// Homepage copy: the client's own text (content/home.json, supplied 13 Dec 2026). Layout brief of 10 Dec 2026: lead with
+// the educational offerings and benefits in the top third, and put the disclaimers at the bottom, linked from the top.
 
 // The four audience tracks: the same core topics, written for different readers
 const TRACKS: { slug: string; label: string }[] = [
@@ -34,17 +34,8 @@ const TRACKS: { slug: string; label: string }[] = [
   { slug: "aacela", label: "Executive administrators" },
 ];
 
-// One icon per benefit in content/home.json, in the same order
-const BENEFIT_ICONS = [
-  CheckCircle,
-  MonitorIcon,
-  ArrowUpRight,
-  AwardIcon,
-  BookIcon,
-  BuildingIcon,
-  ClockIcon,
-  CheckCircle,
-];
+// One icon per goal in "Who we are" (content/home.json), in the same order
+const GOAL_ICONS = [BookIcon, ArrowUpRight, CheckCircle, AwardIcon, MonitorIcon, BuildingIcon];
 
 function numberWord(n: number): string {
   const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -132,18 +123,18 @@ export default function HomePage() {
       icon: <BookIcon />,
     },
     {
-      href: "/courses/?q=weekend",
-      title: "Weekend intensives",
-      text: `${intensives} accelerated programs, each with a certificate of completion.`,
+      href: "/weekend-university/",
+      title: "Weekend University",
+      text: `${intensives} weekend intensive programs, each with a certificate of completion.`,
       cta: "See the intensives",
-      icon: <AwardIcon />,
+      icon: <ClockIcon />,
     },
     {
-      href: "/schools/",
-      title: "Universities and schools",
-      text: `${allSchools.length} universities and schools, each writing for a different audience.`,
-      cta: "Meet the schools",
-      icon: <BuildingIcon />,
+      href: "/free-education/",
+      title: "Free education",
+      text: "Start without paying: take a free course first, then choose your next one.",
+      cta: "Start free",
+      icon: <AwardIcon />,
     },
   ];
 
@@ -170,9 +161,7 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-sm font-semibold text-brand-ink">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-                <Claim status={site.brand.status as "pending"} reviewRef={site.brand.reviewRef}>
-                  {site.brand.name}
-                </Claim>
+                {h.identity}
               </p>
               <h1 className="animate-rise mt-5 text-[2.5rem] leading-[1.05] text-ink [--d:100ms] min-[400px]:text-5xl sm:text-6xl lg:text-[3.6rem]">
                 <Claim
@@ -324,33 +313,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Why GAU: the benefits ---------------- */}
-      <section aria-labelledby="why-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+      {/* ---------------- Who we are: what the education is for ---------------- */}
+      <section aria-labelledby="who-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
           <div className="reveal min-w-0">
             <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              The benefits
+              {site.brand.name}
             </p>
-            <h2 id="why-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
-              {h.why.heading.replace(/ Universities\?$/, "")} <em>Universities?</em>
+            <h2 id="who-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
+              {h.who.heading}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-ink-muted">{h.why.paragraph}</p>
+            <p className="mt-5 text-lg leading-relaxed text-ink-muted">{h.who.paragraph}</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {h.why.benefits.map((b, i) => {
-              const Icon = BENEFIT_ICONS[i] ?? CheckCircle;
+            {h.who.goals.map((g, i) => {
+              const Icon = GOAL_ICONS[i] ?? CheckCircle;
               return (
-                <li
-                  key={b}
-                  className="reveal shadow-card flex items-start gap-4 rounded-2xl border border-line bg-white p-5"
-                >
+                <li key={g} className="reveal shadow-card flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
                   <span
                     aria-hidden="true"
                     className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-ink [&_svg]:size-5"
                   >
                     <Icon />
                   </span>
-                  <span className="pt-1.5 font-semibold text-ink">{b}</span>
+                  <span className="pt-1.5 font-semibold text-ink">{g}</span>
                 </li>
               );
             })}
@@ -418,19 +404,39 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ---------------- The six universities and schools ---------------- */}
+      {/* ---------------- Educational philosophy ---------------- */}
+      <section aria-labelledby="philosophy-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
+        <div className="reveal grid grid-cols-1 gap-8 rounded-3xl bg-paper-deep p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14">
+          <div className="min-w-0">
+            <h2 id="philosophy-heading" className="text-4xl text-ink sm:text-5xl">
+              {h.philosophy.heading}
+            </h2>
+            <div className="mt-5 space-y-4 text-lg text-ink-muted">
+              {h.philosophy.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <p className="shadow-card rounded-2xl border-l-4 border-brand bg-white p-6 font-display text-2xl leading-snug text-ink sm:text-3xl">
+            {h.philosophy.roi}
+          </p>
+        </div>
+      </section>
+
+      {/* ---------------- The alliance: GAU's universities and schools ---------------- */}
       <section aria-labelledby="schools-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              Our universities and schools
+              {numberWord(allSchools.length)} universities and schools
             </p>
             <h2 id="schools-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
-              {numberWord(allSchools.length)} universities and schools, <em>one alliance</em>
+              {h.alliance.heading}
             </h2>
-            <p className="mt-4 text-lg text-ink-muted">
+            <p className="mt-4 text-lg text-ink-muted">{h.alliance.objective}</p>
+            <p className="mt-3 text-ink-muted">
               {flagship
-                ? `${flagship.name}, the flagship, and ${numberWord(otherSchools).toLowerCase()} schools`
+                ? `${flagship.name} is the flagship, with ${numberWord(otherSchools).toLowerCase()} schools`
                 : `${numberWord(allSchools.length)} schools`}
               , each writing for a different audience. School names are used as namesakes only.
             </p>
@@ -451,25 +457,40 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ---------------- Learn on the weekend: accelerated learning, and how enrollment works ---------------- */}
+      {/* ---------------- Mission and vision ---------------- */}
+      <section aria-label="Mission and vision" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        <div className="grid gap-5 lg:grid-cols-2">
+          {[h.mission, h.vision].map((m) => (
+            <div key={m.heading} className="reveal shadow-card rounded-3xl border border-line bg-white p-7 sm:p-10">
+              <h2 className="text-3xl text-ink sm:text-4xl">{m.heading}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-muted">{m.statement}</p>
+            </div>
+          ))}
+        </div>
+        <Link
+          href="/about/"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline"
+        >
+          About GAU and our founder <ArrowRight className="size-4" />
+        </Link>
+      </section>
+
+      {/* ---------------- Education for the real world, and how enrollment works ---------------- */}
       <section aria-labelledby="steps-heading" className="border-y border-line bg-paper-deep">
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
-          <div className="reveal grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div className="reveal grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14">
             <div className="min-w-0">
-              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-                Accelerated learning
-              </p>
-              <h2 id="steps-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
-                {h.weekend.heading} <em>{h.weekend.emphasis}</em>
+              <h2 id="steps-heading" className="text-4xl text-ink sm:text-5xl">
+                {h.realWorld.heading}
               </h2>
               <div className="mt-5 space-y-3 text-lg text-ink-muted">
-                {h.weekend.paragraphs.map((p) => (
+                {h.realWorld.paragraphs.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
               </div>
             </div>
-            <p className="rounded-2xl border-l-4 border-brand bg-white p-6 font-display text-2xl text-ink shadow-card">
-              {h.weekend.roi}
+            <p className="rounded-2xl border-l-4 border-brand bg-white p-6 font-display text-2xl leading-snug text-ink shadow-card sm:text-3xl">
+              {h.realWorld.slogan} <em>{h.realWorld.emphasis}</em>
             </p>
           </div>
           <h3 className="mt-16 text-sm font-bold tracking-[0.14em] text-ink-muted uppercase">How enrollment works</h3>
@@ -495,7 +516,7 @@ export default function HomePage() {
             ))}
           </ol>
           <div className="mt-12 flex flex-wrap gap-3">
-            <CtaLink href="/courses/?q=weekend" primary>
+            <CtaLink href="/weekend-university/" primary>
               See the weekend intensives
             </CtaLink>
             <CtaLink href="/admissions/">Admissions and FAQ</CtaLink>
@@ -566,31 +587,6 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* ---------------- Our global mission ---------------- */}
-      <section aria-labelledby="mission-heading" className="border-t border-line bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <div className="reveal min-w-0">
-            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              {h.mission.eyebrow}
-            </p>
-            <h2 id="mission-heading" className="mt-4 text-3xl leading-snug text-ink sm:text-4xl">
-              {h.mission.statement}
-            </h2>
-            <p className="mt-6 text-lg text-ink-muted">{h.mission.closing}</p>
-          </div>
-          <div className="reveal min-w-0 space-y-5 text-lg text-ink-muted lg:border-l lg:border-line lg:pl-12">
-            <p>{h.network}</p>
-            <p>{h.philosophy}</p>
-            <Link
-              href="/about/"
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline"
-            >
-              About GAU and our founder <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ---------------- Closing call to action ---------------- */}
       <section className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6">
         <div className="on-dark reveal relative overflow-hidden rounded-3xl text-white">
@@ -606,7 +602,13 @@ export default function HomePage() {
           />
           <div className="relative px-6 py-16 sm:px-12 lg:py-20">
             <h2 className="max-w-2xl text-4xl text-white sm:text-5xl">{h.closing.heading}</h2>
-            <p className="mt-4 max-w-xl font-display text-2xl text-gradient-brand">{h.closing.subheading}</p>
+            <div className="mt-5 max-w-xl space-y-2 text-lg text-white/85">
+              {h.closing.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <p className="mt-6 max-w-xl font-display text-2xl text-gradient-brand">{h.closing.subheading}</p>
+            <p className="mt-3 max-w-xl text-sm font-bold tracking-[0.08em] text-white uppercase">{h.closing.slogan}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <CtaLink href="/courses/" primary>
                 {h.ctas.start}
@@ -631,7 +633,8 @@ export default function HomePage() {
         <h2 id="important-heading" className="text-2xl text-ink">
           Important information
         </h2>
-        <div className="mt-5">
+        <div className="mt-5 grid gap-4">
+          <DisclosurePanel ids={["transparency"]} heading="Our commitment to educational transparency" />
           <DisclosurePanel ids={["namesake", "no-credit", "results"]} heading="What GAU is, and is not" />
         </div>
         <p className="mt-4 text-sm text-ink-muted">

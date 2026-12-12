@@ -6,7 +6,7 @@ export function BackToTop() {
     <a
       href="#main"
       aria-label="Back to top"
-      className="back-to-top fixed right-4 bottom-20 z-40 grid size-12 place-items-center rounded-full bg-white text-ink no-underline shadow-[0_12px_28px_-10px_rgb(17_24_39/0.35)] ring-1 ring-line transition hover:-translate-y-0.5 hover:text-brand-ink sm:right-6 sm:bottom-6"
+      className="back-to-top fixed right-4 bottom-20 z-30 grid size-12 place-items-center rounded-full bg-white text-ink no-underline shadow-[0_12px_28px_-10px_rgb(17_24_39/0.35)] ring-1 ring-line transition hover:-translate-y-0.5 hover:text-brand-ink sm:right-6 sm:bottom-6"
     >
       <svg aria-hidden="true" viewBox="0 0 48 48" className="absolute inset-0 size-12 -rotate-90">
         <defs>

@@ -6,11 +6,12 @@
     "https://professor-daniel-s-site.thinkific.com/pages/faculty"
   ],
   "status": "approved",
-  "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." },
+  "approval": {
+    "by": "Zaka, for Dr. Davidson",
+    "on": "2026-12-13",
+    "basis": "Website content from the client (proposed official homepage content and master site plan), supplied by Zaka on 13 Dec 2026 for use on the website. The mission, vision and philosophy now come from content/home.json. The rest of this page is GAU's own published wording, approved 2026-12-06."
+  },
   "mission": {
-    "headline": "Practical education for profits, not prestige.",
-    "subhead": "With planetary healing and peace as the mission.",
-    "statement": "Our mission is to educate and train the best consultants in the world.",
     "paragraphs": [
       "We are developing practical courses that equip students to solve real business problems, improve operations, identify revenue opportunities, reduce unnecessary costs, and use resources responsibly.",
       "Our aim is to help students turn knowledge into valuable consulting services, improve their own financial decisions, and help businesses succeed, while contributing to a healthier planet and a more peaceful world."
@@ -20,21 +21,48 @@
   "formula": {
     "heading": "A better planet. Stronger businesses. Opportunity for the consultants who make it happen.",
     "items": [
-      { "title": "A better planet", "text": "Courses teach students to use resources responsibly and to reduce unnecessary costs." },
-      { "title": "Stronger businesses", "text": "Students learn to solve real business problems, improve operations, and identify revenue opportunities." },
-      { "title": "Opportunity for consultants", "text": "Students can turn knowledge into valuable consulting services and improve their own financial decisions." }
+      {
+        "title": "A better planet",
+        "text": "Courses teach students to use resources responsibly and to reduce unnecessary costs."
+      },
+      {
+        "title": "Stronger businesses",
+        "text": "Students learn to solve real business problems, improve operations, and identify revenue opportunities."
+      },
+      {
+        "title": "Opportunity for consultants",
+        "text": "Students can turn knowledge into valuable consulting services and improve their own financial decisions."
+      }
     ]
   },
   "philosophy": {
     "name": "The Lion Pride Leadership Philosophy",
     "intro": "The Lion Pride Leadership Philosophy is the teaching framework behind our courses. It centers on accountability, ownership, disciplined execution and measurable results. The first thirty courses in each school move through the same six practical themes, so a learner in any school builds the same habits.",
     "themes": [
-      { "title": "Lead by example", "text": "Notice the standard your own conduct already sets." },
-      { "title": "Personal and team accountability", "text": "Own your part without blame." },
-      { "title": "Ownership and decision rights", "text": "Know who decides and who follows through." },
-      { "title": "Execution and follow-through", "text": "Close open loops and finish what you start." },
-      { "title": "Cooperation", "text": "Work well across teams and organizations." },
-      { "title": "Measuring results", "text": "Choose a few honest indicators and review them without theater." }
+      {
+        "title": "Lead by example",
+        "text": "Notice the standard your own conduct already sets."
+      },
+      {
+        "title": "Personal and team accountability",
+        "text": "Own your part without blame."
+      },
+      {
+        "title": "Ownership and decision rights",
+        "text": "Know who decides and who follows through."
+      },
+      {
+        "title": "Execution and follow-through",
+        "text": "Close open loops and finish what you start."
+      },
+      {
+        "title": "Cooperation",
+        "text": "Work well across teams and organizations."
+      },
+      {
+        "title": "Measuring results",
+        "text": "Choose a few honest indicators and review them without theater."
+      }
     ]
   },
   "founder": {

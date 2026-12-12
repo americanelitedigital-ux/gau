@@ -1,6 +1,20 @@
 {
   "disclosures": [
     {
+      "id": "transparency",
+      "label": "Our commitment to educational transparency",
+      "level": "III",
+      "text": "Global Allied Universities is a private educational alliance. Affiliated institutions may have different accreditation, authorization, and recognition statuses. Unless expressly stated and independently verified, educational programs, certificates, diplomas, and degrees offered through our private institutions should not be represented as accredited academic qualifications, transferable academic credits, or credentials qualifying individuals for professional licensure. Our primary commitment is to the genuine educational value, practical knowledge, and professional competencies our students acquire. Career advancement, employment, and financial outcomes depend on individual circumstances and are not guaranteed.",
+      "source": "The client's official homepage content, supplied 13 Dec 2026",
+      "status": "approved",
+      "reviewRef": "S7 issues 1 and 2",
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-13",
+        "basis": "Website content from the client (proposed official homepage content and master site plan), supplied by Zaka on 13 Dec 2026 for use on the website."
+      }
+    },
+    {
       "id": "namesake",
       "label": "Not an accredited university",
       "level": "III",

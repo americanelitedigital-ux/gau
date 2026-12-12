@@ -5,16 +5,18 @@ import { ArrowRight, CheckCircle } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { Monogram } from "@/components/monogram";
 import { PageHero } from "@/components/page-hero";
-import { about, coursesForSchool, getCourses, getSchools, site } from "@/lib/content";
+import { about, coursesForSchool, getCourses, getSchools, home, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
   description: "Our mission, the Lion Pride Leadership Philosophy, our founder, and what Global Allied Universities is and is not.",
 };
 
-// All text on this page comes from content/about.json (GAU's own published wording).
+// Text: who we are, mission, vision and educational philosophy come from content/home.json (the client's text of
+// 13 Dec 2026); everything else from content/about.json (GAU's own published wording).
 export default function AboutPage() {
   const a = about();
+  const h = home();
   const courses = getCourses();
   const schools = getSchools();
   const glance: [string, string][] = [
@@ -31,10 +33,10 @@ export default function AboutPage() {
         eyebrow={`About ${site.brand.name}`}
         title={
           <>
-            {a.mission.headline.replace(/\.$/, "")}, <em>{a.mission.subhead.replace(/^With /, "with ").replace(/\.$/, "")}</em>
+            One global <em>educational alliance</em>
           </>
         }
-        lead={`${site.operator.text}. ${a.mission.closing}`}
+        lead={`${h.intro} ${site.operator.text}.`}
       />
 
       <div className="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-6">
@@ -43,13 +45,14 @@ export default function AboutPage() {
           <ImageSlot id="about-hero" className="aspect-[16/11] rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)]" priority />
           <div className="min-w-0">
             <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Our mission</p>
-            <h2 id="mission" className="mt-3 text-4xl text-ink">
-              {a.mission.statement}
+            <h2 id="mission" className="mt-3 scroll-mt-32 text-3xl leading-snug text-ink sm:text-4xl">
+              {h.mission.statement}
             </h2>
             <div className="mt-6 space-y-4 text-lg text-ink-muted">
               {a.mission.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
+              <p className="font-semibold text-ink">{a.mission.closing}</p>
             </div>
             <dl className="mt-8 grid grid-cols-2 gap-3">
               {glance.map(([k, v]) => (
@@ -59,6 +62,28 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        {/* Vision and educational philosophy */}
+        <section aria-label="Vision and educational philosophy" className="grid gap-5 lg:grid-cols-2">
+          <div className="shadow-card rounded-3xl border border-line bg-white p-7 sm:p-10">
+            <h2 id="vision" className="scroll-mt-32 text-4xl text-ink">
+              {h.vision.heading}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-muted">{h.vision.statement}</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink-muted">{h.alliance.objective}</p>
+          </div>
+          <div className="shadow-card rounded-3xl border border-line bg-white p-7 sm:p-10">
+            <h2 id="educational-philosophy" className="scroll-mt-32 text-4xl text-ink">
+              {h.philosophy.heading}
+            </h2>
+            <div className="mt-4 space-y-4 text-lg leading-relaxed text-ink-muted">
+              {h.philosophy.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <p className="mt-6 font-display text-2xl leading-snug text-ink">{h.philosophy.roi}</p>
           </div>
         </section>
 
@@ -170,7 +195,8 @@ export default function AboutPage() {
           <h2 id="status" className="text-4xl text-ink">
             What we are, and <em>are not</em>
           </h2>
-          <div className="mt-8">
+          <div className="mt-8 grid gap-4">
+            <DisclosurePanel ids={["transparency"]} heading="Our commitment to educational transparency" />
             <DisclosurePanel ids={["namesake", "bppe", "no-credit"]} heading="Legal status" />
           </div>
         </section>
@@ -193,7 +219,8 @@ export default function AboutPage() {
                   <span>
                     <span className="block font-semibold text-ink">{s.name}</span>
                     <span className="block text-sm text-ink-muted">
-                      {s.role} · {coursesForSchool(s.slug).length} courses
+                      {s.role}
+                      {coursesForSchool(s.slug).length ? ` · ${coursesForSchool(s.slug).length} courses` : ""}
                     </span>
                   </span>
                 </Link>

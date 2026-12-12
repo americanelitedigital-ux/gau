@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/courses/",
     "/programs/",
+    "/weekend-university/",
+    "/free-education/",
     "/schools/",
     "/admissions/",
     "/online-learning/",

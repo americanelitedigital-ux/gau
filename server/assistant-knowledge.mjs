@@ -9,6 +9,7 @@ import about from "../content/about.json" with { type: "json" };
 import coursesFile from "../content/courses.json" with { type: "json" };
 import disclosuresFile from "../content/disclosures.json" with { type: "json" };
 import faq from "../content/faq.json" with { type: "json" };
+import home from "../content/home.json" with { type: "json" };
 import legal from "../content/legal.json" with { type: "json" };
 import schoolsFile from "../content/schools.json" with { type: "json" };
 import site from "../content/site.json" with { type: "json" };
@@ -18,6 +19,8 @@ export const MAIN_PAGES = [
   ["/", "Home"],
   ["/courses/", "Course catalog"],
   ["/programs/", "Programs"],
+  ["/weekend-university/", "Weekend University"],
+  ["/free-education/", "Free education"],
   ["/schools/", "Schools"],
   ["/admissions/", "Admissions and FAQ"],
   ["/online-learning/", "Online learning"],
@@ -52,7 +55,7 @@ const price = (usd) => (usd === 0 ? "Free" : `$${Number(usd).toLocaleString("en-
  * Takes the content as an argument so tests can pass their own.
  */
 export function buildKnowledge(content) {
-  const { about, courses, disclosures, faq, legal, schools, site } = content;
+  const { about, courses, disclosures, faq, home, legal, schools, site } = content;
   const paths = new Set(MAIN_PAGES.map(([p]) => p));
   const out = [];
   const section = (title) => out.push("", `# ${title}`);
@@ -66,6 +69,11 @@ export function buildKnowledge(content) {
   if (approved(site.contact)) {
     section("Contact GAU (page: /contact/)");
     out.push(`Email: ${site.contact.email}`, `Phone: ${site.contact.phone}`);
+  }
+
+  if (approved(home)) {
+    section("Who we are, mission and vision (page: /about/)");
+    out.push(...strings([home.intro, home.who, home.mission, home.vision, home.philosophy, home.realWorld.paragraphs]));
   }
 
   if (approved(about)) {
@@ -137,6 +145,7 @@ export const siteContent = {
   courses: coursesFile.courses,
   disclosures: disclosuresFile.disclosures,
   faq,
+  home,
   legal,
   schools: schoolsFile.schools,
   site,

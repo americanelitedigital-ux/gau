@@ -1,5 +1,19 @@
 # Changelog
 
+## 13 Dec 2026: new homepage text, menu and two new pages from the client's site plan
+
+- Homepage: the client's official homepage content, word for word (`content/home.json`). New headline, "Who we are",
+  educational philosophy, global educational alliance, mission, vision, and the closing banner. The new transparency
+  statement is the first notice on the Home, About and Disclosures pages; no existing notice was changed or removed.
+- Held back until GAU confirms: the list of nine kinds of affiliated organizations, three new institution names, and
+  the globalallieduniversities.education address. See docs/SITE-PLAN.md.
+- Menu: About us, Our institutions, Our education, Free education, Admissions, Contact us, with the buttons Explore
+  courses, Enroll now and Student login.
+- New pages: Weekend University (`/weekend-university/`) and Free education (`/free-education/`), built from the catalog.
+- About page: the new mission replaces "Our mission is to educate and train the best consultants in the world", and the
+  page headline "Practical education for profits, not prestige" is replaced. The first FAQ answer matches.
+- docs/SITE-PLAN.md: the status of all 60 planned pages and the questions for Dr. Davidson.
+
 ## 12 Dec 2026: "Ask GAU" live in a free version (backend B6)
 
 - The "Ask GAU" button now shows by default. It answers by keyword search of the approved FAQ, policies, notices,

@@ -57,7 +57,7 @@ function topicOf(question, alsoDrop = new Set()) {
 
 /** Prepares the approved content for searching. Anything pending approval is left out, as on the live site. */
 export function buildIndex(content) {
-  const { about, courses, disclosures, faq, legal, schools, site } = content;
+  const { about, courses, disclosures, faq, home, legal, schools, site } = content;
   const liveSchools = schools.filter(approved).map((s) => ({
     name: s.name,
     overview: s.profile?.overview ?? s.profile?.tagline ?? "",
@@ -105,6 +105,16 @@ export function buildIndex(content) {
           }),
         )
       : []),
+    ...(approved(home)
+      ? [home.mission, home.vision, { heading: home.philosophy.heading, statement: home.philosophy.paragraphs.join(" ") }].map((m) => ({
+          kind: "about",
+          q: m.heading,
+          text: m.statement,
+          link: { label: "About GAU", path: "/about/" },
+          head: stems(m.heading),
+          body: stems(m.statement),
+        }))
+      : []),
     ...notices.map((d) => ({
       kind: "notice",
       q: d.label,
@@ -150,7 +160,7 @@ const uniqueLinks = (links) => {
 };
 
 function quote(p, extra = []) {
-  const from = { faq: "From our FAQ", policy: "From our policies", notice: "From our important notices" }[p.kind];
+  const from = { faq: "From our FAQ", policy: "From our policies", notice: "From our important notices", about: "From our About page" }[p.kind];
   const links = uniqueLinks([p.link ?? { label: "Admissions and FAQ", path: "/admissions/" }, ...extra]);
   return { answer: `${from}: “${p.q}”\n\n${clip(p.text)}`, links };
 }
@@ -214,6 +224,11 @@ export function searchAnswer(question, index) {
 
   const policy = (pattern) => {
     const p = index.passages.find((i) => i.kind === "policy" && pattern.test(i.q));
+    return p ? quote(p) : null;
+  };
+
+  const aboutItem = (pattern) => {
+    const p = index.passages.find((i) => i.kind === "about" && pattern.test(i.q));
     return p ? quote(p) : null;
   };
 
@@ -320,6 +335,9 @@ export function searchAnswer(question, index) {
       links: [{ label: "Compare the schools", path: "/schools/" }],
     })],
     [/contact|phone|\bcall\b|e-?mail|speak|talk|\bhuman\b|support|address|\bwhere are you\b|location/, () => item(/contact/i)],
+    [/\bmission\b/, () => aboutItem(/mission/i)],
+    [/\bvision\b/, () => aboutItem(/vision/i)],
+    [/philosophy/, () => aboutItem(/philosophy/i)],
     [/what is (gau|global allied)|about (gau|global allied)/, () => item(/what is global/i)],
   ];
   for (const [pattern, reply] of common) {

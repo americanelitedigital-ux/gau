@@ -13,6 +13,8 @@ const COLUMNS = [
     links: [
       { href: "/courses/", label: "Course catalog" },
       { href: "/programs/", label: "Programs" },
+      { href: "/weekend-university/", label: "Weekend University" },
+      { href: "/free-education/", label: "Free education" },
       { href: "/schools/", label: "Our schools" },
       { href: "/admissions/", label: "Admissions" },
       { href: "/online-learning/", label: "Online learning" },
@@ -24,7 +26,7 @@ const COLUMNS = [
       { href: "/about/", label: "About GAU" },
       { href: "/institutions/", label: "Institutions" },
       { href: "/contact/", label: "Contact" },
-      { href: "/sign-in/", label: "Student sign-in" },
+      { href: "/sign-in/", label: "Student login" },
     ],
   },
   { heading: "Policies", links: POLICY_LINKS },

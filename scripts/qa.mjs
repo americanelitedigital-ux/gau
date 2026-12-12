@@ -92,7 +92,7 @@ const browser = await chromium.launch({ channel: "msedge", headless: true });
 
 const PAGES = [
   "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
-  "/courses/weekend-ai-workflow-implementation-specialist/", "/courses/lion-pride-leadership-certification/", "/programs/", "/schools/",
+  "/courses/weekend-ai-workflow-implementation-specialist/", "/courses/lion-pride-leadership-certification/", "/programs/", "/weekend-university/", "/free-education/", "/schools/",
   "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/",
   "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/",
   "/legal/disclosures/", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/",
@@ -225,9 +225,31 @@ await check("Home search box sends the query to the catalog", async () => {
   if (text.startsWith("0 ")) throw new Error(text);
   return text;
 });
-await check("Schools menu opens and lists every school", async () => {
+await check("Every menu link opens a page, and links to a section find that section", async () => {
   await desk.goto(BASE + "/", { waitUntil: "networkidle" });
-  await desk.getByRole("button", { name: "Schools" }).click();
+  const hrefs = await desk.evaluate(() => [...new Set([...document.querySelectorAll("header a[href^='/']")].map((a) => a.getAttribute("href")))]);
+  for (const href of hrefs) {
+    const [page, id] = href.split("#");
+    const r = await desk.request.get(BASE + page);
+    if (!r.ok()) throw new Error(`${href}: ${r.status()}`);
+    if (id && !(await r.text()).includes(`id="${id}"`)) throw new Error(`${href}: no section "${id}"`);
+  }
+  return `${hrefs.length} links`;
+});
+await check("Dropdowns open one at a time, and Escape returns focus", async () => {
+  const about = desk.getByRole("button", { name: "About us" });
+  const education = desk.getByRole("button", { name: "Our education" });
+  await about.click();
+  await education.click();
+  if ((await about.getAttribute("aria-expanded")) !== "false") throw new Error("two menus open");
+  if (!(await desk.locator("header").getByRole("link", { name: "Weekend University" }).first().isVisible())) throw new Error("menu links not visible");
+  await desk.keyboard.press("Escape");
+  if ((await education.getAttribute("aria-expanded")) !== "false") throw new Error("still open after Escape");
+  if (!(await education.evaluate((el) => el === document.activeElement))) throw new Error("focus lost");
+});
+await check("Institutions menu opens and lists every school", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  await desk.getByRole("button", { name: "Our institutions" }).click();
   const n = await desk.locator("header [id] a[href^='/schools/']:visible").count();
   if (n < 6) throw new Error(`${n} links`);
   // Each school shows its seal (lazy-loaded when the menu opens); the header shows the GAU seal
@@ -360,7 +382,10 @@ const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await check("Mobile menu opens and closes", async () => {
   await phone.goto(BASE + "/", { waitUntil: "networkidle" });
   await phone.getByRole("button", { name: /open menu/i }).click();
-  if (!(await phone.getByRole("link", { name: "Programs" }).first().isVisible())) throw new Error("menu links not visible");
+  const menu = phone.locator("header nav:visible");
+  if (!(await menu.getByRole("link", { name: "Enroll now" }).isVisible())) throw new Error("menu links not visible");
+  await menu.locator("summary", { hasText: "Our education" }).click();
+  if (!(await menu.getByRole("link", { name: "Programs by topic" }).isVisible())) throw new Error("section did not open");
   await phone.getByRole("button", { name: /close menu/i }).click();
 });
 checks.forEach((c) => log(c));

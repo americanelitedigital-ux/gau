@@ -6,7 +6,7 @@ import { InteractiveEffects } from "@/components/interactive-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StagingBanner } from "@/components/staging-banner";
-import { getSchools, site } from "@/lib/content";
+import { getSchools, home, site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
 
 // "Ask GAU" (backend B6): "basic" (free search), "on" (AI), "test" or "off"; set by the build, see server/assistant.mjs
@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader
           brandName={site.brand.shortName}
+          identity={home().identity}
           schools={getSchools().map((s) => ({ slug: s.slug, name: s.name, role: s.role }))}
         />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">

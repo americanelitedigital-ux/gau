@@ -1,49 +1,88 @@
 "use client";
 
-// Two-tier header (utility links above the main navigation), with a Schools menu.
+// Two-tier header: utility row above the main navigation, with dropdown menus. The menu follows the client's site plan
+// of 13 Dec 2026. Its "Global partnerships" and "Publications & media" menus are added once they have real pages
+// (docs/SITE-PLAN.md).
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { CloseIcon, Crest, MenuIcon, SearchIcon } from "./icons";
+import { CloseIcon, Crest, MenuIcon } from "./icons";
 import { BrandMark, Monogram } from "./monogram";
 
 type SchoolLink = { slug: string; name: string; role: string };
 
-const NAV = [
-  { href: "/about/", label: "About" },
-  { href: "/programs/", label: "Programs" },
-  { href: "/courses/", label: "Courses" },
-  { href: "/admissions/", label: "Admissions" },
-  { href: "/online-learning/", label: "Online learning" },
+type Item = { href: string; label: string };
+type Menu = { label: string; href?: string; items?: Item[]; schools?: true; match: string[] };
+
+const MENUS: Menu[] = [
+  {
+    label: "About us",
+    match: ["/about/"],
+    items: [
+      { href: "/about/", label: "Who we are" },
+      { href: "/about/#mission", label: "Mission and vision" },
+      { href: "/about/#educational-philosophy", label: "Educational philosophy" },
+      { href: "/about/#philosophy", label: "Leadership philosophy" },
+      { href: "/about/#founder", label: "Our founder" },
+      { href: "/about/#status", label: "What we are, and are not" },
+    ],
+  },
+  { label: "Our institutions", schools: true, match: ["/schools/", "/institutions/"] },
+  {
+    label: "Our education",
+    match: ["/courses/", "/programs/", "/weekend-university/", "/online-learning/"],
+    items: [
+      { href: "/courses/", label: "All courses" },
+      { href: "/programs/", label: "Programs by topic" },
+      { href: "/weekend-university/", label: "Weekend University" },
+      { href: "/schools/iulhd/", label: "Leadership education" },
+      { href: "/schools/aacela/", label: "Executive education" },
+      { href: "/schools/guhs/", label: "Healthcare education" },
+      { href: "/schools/aeit/", label: "Technology education" },
+      { href: "/online-learning/", label: "How online learning works" },
+    ],
+  },
+  { label: "Free education", href: "/free-education/", match: ["/free-education/"] },
+  {
+    label: "Admissions",
+    match: ["/admissions/"],
+    items: [
+      { href: "/admissions/", label: "How it works" },
+      { href: "/admissions/#prices", label: "Tuition and fees" },
+      { href: "/admissions/#receive", label: "Certificates" },
+      { href: "/admissions/#faq", label: "Frequently asked questions" },
+      { href: "/legal/refunds/", label: "Exchange and refund policy" },
+    ],
+  },
+  { label: "Contact us", href: "/contact/", match: ["/contact/"] },
 ];
 
-const UTILITY = [
-  { href: "/sign-in/", label: "Student sign-in" },
-  { href: "/institutions/", label: "Institutions" },
-  { href: "/contact/", label: "Contact" },
-  { href: "/legal/disclosures/", label: "Disclosures" },
-];
+const Caret = ({ open }: { open: boolean }) => (
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" className={`transition ${open ? "rotate-180" : ""}`}>
+    <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+  </svg>
+);
 
-export function SiteHeader({ brandName, schools }: { brandName: string; schools: SchoolLink[] }) {
+export function SiteHeader({ brandName, identity, schools }: { brandName: string; identity: string; schools: SchoolLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [schoolsOpen, setSchoolsOpen] = useState(false);
+  const [dropdown, setDropdown] = useState<string | null>(null); // label of the open dropdown
   const menuId = useId();
-  const schoolsId = useId();
-  const schoolsRef = useRef<HTMLLIElement>(null);
+  const navRef = useRef<HTMLUListElement>(null);
 
-  // Escape closes any open menu; a click outside closes the Schools menu
+  // Escape closes any open menu; a click outside closes an open dropdown
   useEffect(() => {
-    if (!open && !schoolsOpen) return;
+    if (!open && !dropdown) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        setSchoolsOpen(false);
-      }
+      if (e.key !== "Escape") return;
+      // Focus goes back to the button that opened the dropdown
+      if (dropdown) navRef.current?.querySelector<HTMLButtonElement>("button[aria-expanded=true]")?.focus();
+      setOpen(false);
+      setDropdown(null);
     };
     const onClick = (e: MouseEvent) => {
-      if (schoolsRef.current && !schoolsRef.current.contains(e.target as Node)) setSchoolsOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setDropdown(null);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("click", onClick);
@@ -51,11 +90,11 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("click", onClick);
     };
-  }, [open, schoolsOpen]);
+  }, [open, dropdown]);
 
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(href);
+  const isCurrent = (m: Menu) => m.match.some((p) => pathname.startsWith(p));
   const navLink =
-    "nav-underline inline-flex min-h-10 items-center px-3 text-[15px] font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
+    "nav-underline inline-flex min-h-10 items-center gap-1 px-2.5 text-[15px] whitespace-nowrap font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
 
   return (
     <header className="header-elevate sticky top-0 z-40 bg-white/95 text-ink backdrop-blur supports-[backdrop-filter]:bg-white/85">
@@ -68,15 +107,23 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       {/* Utility row */}
       <div className="hidden border-b border-line bg-paper-deep xl:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs text-ink-muted">
-          <p>Online professional education</p>
-          <ul className="flex items-center gap-5">
-            {UTILITY.map((u) => (
-              <li key={u.href}>
-                <Link href={u.href} className="text-ink-muted no-underline hover:text-brand-ink hover:underline">
-                  {u.label}
-                </Link>
-              </li>
-            ))}
+          <p>{identity}</p>
+          <ul className="flex items-center gap-4">
+            <li>
+              <Link href="/legal/disclosures/" className="text-ink-muted no-underline hover:text-brand-ink hover:underline">
+                Disclosures
+              </Link>
+            </li>
+            <li>
+              <Link href="/courses/" className="inline-flex h-7 items-center rounded-full border border-line bg-white px-3 font-semibold text-ink no-underline hover:border-brand-ink hover:text-brand-ink">
+                Explore courses
+              </Link>
+            </li>
+            <li>
+              <Link href="/sign-in/" className="inline-flex h-7 items-center rounded-full border border-line bg-white px-3 font-semibold text-ink no-underline hover:border-brand-ink hover:text-brand-ink">
+                Student login
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
@@ -90,68 +137,92 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-1">
-              <li className="relative" ref={schoolsRef}>
-                <button
-                  type="button"
-                  aria-expanded={schoolsOpen}
-                  aria-controls={schoolsId}
-                  onClick={() => setSchoolsOpen((v) => !v)}
-                  className={`${navLink} gap-1 ${pathname.startsWith("/schools") ? "font-semibold text-brand-ink" : ""}`}
-                >
-                  Schools
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" className={`transition ${schoolsOpen ? "rotate-180" : ""}`}>
-                    <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                  </svg>
-                </button>
-                <div
-                  id={schoolsId}
-                  hidden={!schoolsOpen}
-                  className="absolute top-full left-0 mt-3 w-[42rem] rounded-2xl border border-line bg-white p-4 text-ink shadow-[0_30px_80px_-24px_rgb(17_24_39/0.35)]"
-                >
-                  <ul className="grid grid-cols-2 gap-1">
-                    {schools.map((s) => (
-                      <li key={s.slug}>
-                        <Link
-                          href={`/schools/${s.slug}/`}
-                          onClick={() => setSchoolsOpen(false)}
-                          className="flex items-center gap-3 rounded-2xl p-3 text-ink no-underline transition hover:bg-paper-deep"
-                        >
-                          <Monogram slug={s.slug} size="sm" />
-                          <span>
-                            <span className="block text-sm leading-snug font-semibold">{s.name}</span>
-                            <span className="block text-xs text-ink-muted">{s.role}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-3 flex items-center justify-between rounded-2xl bg-paper-deep px-4 py-3 text-sm">
-                    <Link href="/schools/" onClick={() => setSchoolsOpen(false)} className="font-semibold text-ink">
-                      All schools
-                    </Link>
-                    <Link href="/institutions/" onClick={() => setSchoolsOpen(false)} className="font-medium text-ink-muted">
-                      Institutions directory
-                    </Link>
-                  </div>
-                </div>
-              </li>
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} className={navLink}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul ref={navRef} className="flex items-center">
+              {MENUS.map((m) => {
+                if (m.href)
+                  return (
+                    <li key={m.label}>
+                      <Link href={m.href} aria-current={isCurrent(m) ? "page" : undefined} className={navLink}>
+                        {m.label}
+                      </Link>
+                    </li>
+                  );
+                const isOpen = dropdown === m.label;
+                const panelId = `${menuId}-${m.label.replace(/\W/g, "")}`;
+                return (
+                  <li key={m.label} className="relative">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setDropdown(isOpen ? null : m.label)}
+                      className={`${navLink} ${isCurrent(m) ? "font-semibold text-brand-ink" : ""}`}
+                    >
+                      {m.label}
+                      <Caret open={isOpen} />
+                    </button>
+                    <div
+                      id={panelId}
+                      hidden={!isOpen}
+                      className={`absolute top-full left-0 mt-3 rounded-2xl border border-line bg-white p-3 text-ink shadow-[0_30px_80px_-24px_rgb(17_24_39/0.35)] ${
+                        m.schools ? "w-[42rem]" : "w-72"
+                      }`}
+                    >
+                      {m.schools ? (
+                        <>
+                          <ul className="grid grid-cols-2 gap-1">
+                            {schools.map((s) => (
+                              <li key={s.slug}>
+                                <Link
+                                  href={`/schools/${s.slug}/`}
+                                  onClick={() => setDropdown(null)}
+                                  className="flex items-center gap-3 rounded-2xl p-3 text-ink no-underline transition hover:bg-paper-deep"
+                                >
+                                  <Monogram slug={s.slug} size="sm" />
+                                  <span>
+                                    <span className="block text-sm leading-snug font-semibold">{s.name}</span>
+                                    <span className="block text-xs text-ink-muted">{s.role}</span>
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-3 flex items-center justify-between rounded-2xl bg-paper-deep px-4 py-3 text-sm">
+                            <Link href="/schools/" onClick={() => setDropdown(null)} className="font-semibold text-ink">
+                              All universities and schools
+                            </Link>
+                            <Link href="/institutions/" onClick={() => setDropdown(null)} className="font-medium text-ink-muted">
+                              Institutions directory
+                            </Link>
+                          </div>
+                        </>
+                      ) : (
+                        <ul>
+                          {m.items?.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                onClick={() => setDropdown(null)}
+                                className="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-medium text-ink no-underline transition hover:bg-paper-deep hover:text-brand-ink"
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <Link
-            href="/courses/"
-            className="hidden min-h-11 items-center gap-2 btn-shine rounded-lg bg-brand-ink px-5 text-sm font-semibold text-white no-underline shadow-[0_8px_18px_-8px_rgb(168_95_12/0.7)] transition hover:bg-brand-press xl:inline-flex"
+            href="/admissions/"
+            className="hidden min-h-11 shrink-0 items-center gap-2 btn-shine rounded-lg bg-brand-ink px-5 text-sm font-semibold text-white no-underline shadow-[0_8px_18px_-8px_rgb(168_95_12/0.7)] transition hover:bg-brand-press xl:inline-flex"
           >
-            <SearchIcon className="size-4" />
-            Find a course
+            Enroll now
           </Link>
 
           <button
@@ -170,48 +241,72 @@ export function SiteHeader({ brandName, schools }: { brandName: string; schools:
       {/* Mobile and tablet menu */}
       <nav id={menuId} aria-label="Main" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-white xl:hidden">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-          <ul>
-            {NAV.map((item) => (
-              <li key={item.href}>
+          <ul className="grid grid-cols-3 gap-2 pb-3 text-center text-sm font-semibold">
+            {[
+              { href: "/courses/", label: "Explore courses", primary: false },
+              { href: "/admissions/", label: "Enroll now", primary: true },
+              { href: "/sign-in/", label: "Student login", primary: false },
+            ].map((b) => (
+              <li key={b.href}>
                 <Link
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  href={b.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-lg px-3 text-lg font-medium text-ink no-underline hover:bg-paper-deep aria-[current=page]:text-brand-ink"
+                  className={`flex min-h-12 items-center justify-center rounded-lg px-2 leading-tight no-underline ${
+                    b.primary ? "bg-brand-ink text-white" : "border border-line text-ink"
+                  }`}
                 >
-                  {item.label}
+                  {b.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-4 px-3 text-xs font-bold tracking-[0.16em] text-brand-ink uppercase">Schools</p>
-          <ul className="mt-1">
-            {schools.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/schools/${s.slug}/`}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center gap-3 rounded-lg px-3 text-ink no-underline hover:bg-paper-deep"
-                >
-                  <Monogram slug={s.slug} size="sm" />
-                  <span className="text-sm leading-snug">{s.name}</span>
-                </Link>
+          <ul className="divide-y divide-line border-t border-line">
+            {MENUS.map((m) => (
+              <li key={m.label}>
+                {m.href ? (
+                  <Link
+                    href={m.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isCurrent(m) ? "page" : undefined}
+                    className="flex min-h-14 items-center px-3 text-lg font-medium text-ink no-underline aria-[current=page]:text-brand-ink"
+                  >
+                    {m.label}
+                  </Link>
+                ) : (
+                  <details className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-3 text-lg font-medium text-ink [&::-webkit-details-marker]:hidden">
+                      {m.label}
+                      <span aria-hidden="true" className="text-2xl leading-none text-brand-ink transition group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <ul className="pb-3">
+                      {(m.schools
+                        ? [...schools.map((s) => ({ href: `/schools/${s.slug}/`, label: s.name, slug: s.slug as string | null })), { href: "/schools/", label: "All universities and schools", slug: null }]
+                        : (m.items ?? []).map((i) => ({ ...i, slug: null }))
+                      ).map((i) => (
+                        <li key={i.href}>
+                          <Link
+                            href={i.href}
+                            onClick={() => setOpen(false)}
+                            className="flex min-h-12 items-center gap-3 rounded-lg px-3 leading-snug text-ink no-underline hover:bg-paper-deep"
+                          >
+                            {i.slug ? <Monogram slug={i.slug} size="sm" /> : null}
+                            {i.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </li>
             ))}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-            {UTILITY.map((u) => (
-              <li key={u.href}>
-                <Link
-                  href={u.href}
-                  onClick={() => setOpen(false)}
-                  className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-ink no-underline hover:border-brand-ink"
-                >
-                  {u.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="px-3 pt-4 text-sm">
+            <Link href="/legal/disclosures/" onClick={() => setOpen(false)} className="font-medium text-ink-muted">
+              Disclosures
+            </Link>
+          </p>
         </div>
       </nav>
     </header>

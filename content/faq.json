@@ -2,17 +2,27 @@
   "_note": "Questions and answers from GAU's FAQ page (Thinkific), read 2026-12-06, with the website name and this website's pages. Each 'link' points to the page on this website that answers more.",
   "source": "https://professor-daniel-s-site.thinkific.com/pages/faq",
   "status": "approved",
-  "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published wording." },
+  "approval": {
+    "by": "Zaka, for Dr. Davidson",
+    "on": "2026-12-13",
+    "basis": "Website content from the client (proposed official homepage content and master site plan), supplied by Zaka on 13 Dec 2026 for use on the website. Only the first answer changed; the others are GAU's own published wording, approved 2026-12-06."
+  },
   "items": [
     {
       "q": "What is Global Allied Universities?",
-      "a": "Global Allied Universities is a family of five online schools, led by our flagship, American Elite University. The schools offer practical, non-degree professional certificate programs written by Professor Daniel Shane Sheibani Davidson, MD, MBA. Our mission is to educate and train the best consultants in the world.",
-      "link": { "href": "/about/", "label": "About us" }
+      "a": "Global Allied Universities (GAU) is a private international educational platform bringing together affiliated universities, academies, institutes, and professional educational organizations under one unified global educational alliance. It is led by our flagship, American Elite University, with five online schools. The courses are practical, non-degree professional certificate programs written by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
+      "link": {
+        "href": "/about/",
+        "label": "About us"
+      }
     },
     {
       "q": "Is it an accredited university?",
       "a": "No. Not an accredited university. School names are used for namesake purposes only; these are not legitimate degree-granting universities and are in the process of seeking recognition. These courses do not count toward any university credentials or academic credit. No university credit will be granted for any amount spent on these courses.",
-      "link": { "href": "/legal/disclosures/", "label": "Disclosures" }
+      "link": {
+        "href": "/legal/disclosures/",
+        "label": "Disclosures"
+      }
     },
     {
       "q": "Do the courses carry academic credit or lead to a degree?",
@@ -25,7 +35,10 @@
     {
       "q": "How much does a course cost?",
       "a": "Course prices are listed on each course page. Prices vary by course. Pay the price shown on the course page and at checkout.",
-      "link": { "href": "/courses/", "label": "Course catalog" }
+      "link": {
+        "href": "/courses/",
+        "label": "Course catalog"
+      }
     },
     {
       "q": "How long do I have access?",
@@ -38,7 +51,10 @@
     {
       "q": "Who writes the courses?",
       "a": "Every course is authored by Professor Daniel Shane Sheibani Davidson, MD, MBA.",
-      "link": { "href": "/about/#founder", "label": "About the founder" }
+      "link": {
+        "href": "/about/#founder",
+        "label": "About the founder"
+      }
     },
     {
       "q": "Can I study at my own pace?",
@@ -55,17 +71,26 @@
     {
       "q": "Which school should I choose?",
       "a": "Choose the school closest to your work.",
-      "link": { "href": "/schools/", "label": "Our schools" }
+      "link": {
+        "href": "/schools/",
+        "label": "Our schools"
+      }
     },
     {
       "q": "What is your refund policy?",
       "a": "Exchange only, no refunds: one lifetime exchange to a catalog course of equal or lesser value. To ask for an exchange, contact us.",
-      "link": { "href": "/legal/refunds/", "label": "Refund policy" }
+      "link": {
+        "href": "/legal/refunds/",
+        "label": "Refund policy"
+      }
     },
     {
       "q": "How do I contact you?",
       "a": "Write to info@globalallieduniversities.com or call +1 (310) 766-6600.",
-      "link": { "href": "/contact/", "label": "Contact" }
+      "link": {
+        "href": "/contact/",
+        "label": "Contact"
+      }
     }
   ]
 }

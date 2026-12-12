@@ -4,13 +4,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Anthropic from "@anthropic-ai/sdk";
-import about from "../content/about.json" with { type: "json" };
-import coursesFile from "../content/courses.json" with { type: "json" };
-import disclosuresFile from "../content/disclosures.json" with { type: "json" };
-import faq from "../content/faq.json" with { type: "json" };
-import legal from "../content/legal.json" with { type: "json" };
-import schoolsFile from "../content/schools.json" with { type: "json" };
-import site from "../content/site.json" with { type: "json" };
 import { buildKnowledge, knowledge, siteContent } from "./assistant-knowledge.mjs";
 import { buildIndex, searchAnswer } from "./assistant-search.mjs";
 import {
@@ -114,16 +107,7 @@ describe("knowledge", () => {
   });
 
   it("is identical every time it is built, so the prompt cache can be reused", () => {
-    const content = () =>
-      structuredClone({
-        about,
-        courses: coursesFile.courses,
-        disclosures: disclosuresFile.disclosures,
-        faq,
-        legal,
-        schools: schoolsFile.schools,
-        site,
-      });
+    const content = () => structuredClone(siteContent);
     assert.equal(buildKnowledge(content()).text, buildKnowledge(content()).text);
     assert.equal(buildKnowledge(content()).text, kb.text);
     assert.ok(!/\b20\d\d-\d\d-\d\dT/.test(kb.text), "no timestamps");
@@ -356,6 +340,11 @@ describe("basic: the free version", () => {
       const a = answer(item.q).answer;
       assert.ok(a.includes(item.q), `${item.q} -> ${a.slice(0, 90)}`);
     }
+  });
+
+  it("gives the current mission and vision", () => {
+    assert.ok(answer("What is your mission?").answer.includes(siteContent.home.mission.statement));
+    assert.ok(answer("what is GAU's vision").answer.includes(siteContent.home.vision.statement));
   });
 
   it("says so when the website has no answer", () => {

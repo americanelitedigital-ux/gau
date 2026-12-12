@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // The footer notice repeats others in one line, so it is not listed again here
-const ORDER = ["namesake", "bppe", "no-credit", "certificate", "results", "educational", "health", "skills-only", "author", "exchange"];
+const ORDER = ["transparency", "namesake", "bppe", "no-credit", "certificate", "results", "educational", "health", "skills-only", "author", "exchange"];
 
 export default function DisclosuresPage() {
   const all = getAllDisclosures();
