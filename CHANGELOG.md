@@ -1,5 +1,11 @@
 # Changelog
 
+## 15 Dec 2026: links to the GAU student portal
+
+- The student portal is live at https://portal.globalallieduniversities.com (its own private project, `gau-portal`). The website now links to it from the
+  Student center menu, the footer, the Student sign-in page (first, above Kajabi and Thinkific), the help page, and the
+  Certificates and Credential verification pages ("Verify a certificate online", https://portal.globalallieduniversities.com/verify).
+
 ## 13 Dec 2026: 21 new pages from the client's 60-page content package
 
 - New pages (`content/pages.json`, one template in `src/app/[page]/page.tsx`): founder message, educational philosophy,

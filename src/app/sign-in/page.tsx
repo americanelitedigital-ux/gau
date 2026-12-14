@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "@/components/icons";
+import { ArrowRight, ExternalLink } from "@/components/icons";
 import { Monogram } from "@/components/monogram";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
@@ -39,7 +39,7 @@ export default function SignInPage() {
             Welcome <em>back</em>
           </>
         }
-        lead="Courses are on two platforms, and each has its own account. Your sign-in for one does not work on the other."
+        lead="Your GAU record and certificates are in the student portal. The lessons are on Kajabi or Thinkific, and each of those has its own account."
         aside={
           <div className="hidden w-80 shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5 lg:block">
             <ImageSlot id="sign-in-hero" className="aspect-[4/3]" sizes="320px" priority />
@@ -47,6 +47,28 @@ export default function SignInPage() {
         }
       />
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <section aria-labelledby="portal" className="on-dark mb-10 grid gap-6 rounded-2xl bg-indigo-900 p-8 text-white/85 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <div className="flex items-center gap-3">
+              <Monogram slug={null} />
+              <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white">GAU student portal</span>
+            </div>
+            <h2 id="portal" className="mt-6 text-3xl text-white">
+              My GAU record and certificates
+            </h2>
+            <p className="mt-3 max-w-2xl">
+              Create a free account to keep a record of your courses, ask for your certificate of completion, and share a link
+              that proves it is genuine. Staff sign in here too.
+            </p>
+          </div>
+          <a
+            href={site.portal.url}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-semibold text-indigo-900 no-underline transition hover:bg-brand-tint"
+          >
+            Open the student portal <ArrowRight className="size-4" />
+          </a>
+        </section>
+        <h2 className="mb-5 text-2xl text-ink">Where to take your lessons</h2>
         <ul className="grid gap-5 md:grid-cols-2">
           {options.map((o) => (
             <li key={o.platform} className="flex flex-col rounded-2xl border border-line bg-white p-8 shadow-sm">
@@ -54,7 +76,7 @@ export default function SignInPage() {
                 <Monogram slug={o.slug} />
                 <span className="rounded-full bg-paper-deep px-3 py-1 text-sm font-medium text-ink-muted">{o.platform}</span>
               </div>
-              <h2 className="mt-6 text-3xl text-ink">{o.heading}</h2>
+              <h3 className="mt-6 text-3xl text-ink">{o.heading}</h3>
               <p className="mt-3 text-ink-muted">{o.body}</p>
               <a
                 href={o.href}

@@ -61,6 +61,7 @@ const MENUS: Menu[] = [
     label: "Student center",
     match: ["/sign-in/", "/help/", "/career-development/", "/credential-verification/", "/alumni/"],
     items: [
+      { href: "https://portal.globalallieduniversities.com", label: "Student portal" },
       { href: "/sign-in/", label: "Student login" },
       { href: "/help/", label: "Student success and help" },
       { href: "/career-development/", label: "Career development" },

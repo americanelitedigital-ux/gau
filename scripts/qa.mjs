@@ -237,6 +237,16 @@ await check("Every menu link opens a page, and links to a section find that sect
   }
   return `${hrefs.length} links`;
 });
+await check("Student portal links: menu, footer, sign-in, help and verification pages", async () => {
+  const portal = "https://portal.globalallieduniversities.com";
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  if (!(await desk.locator(`header a[href='${portal}']`).count())) throw new Error("not in the menu");
+  if (!(await desk.locator(`footer a[href='${portal}']`).count())) throw new Error("not in the footer");
+  for (const [url, href] of [["/sign-in/", portal], ["/help/", portal], ["/credential-verification/", `${portal}/verify`], ["/certificates/", `${portal}/verify`]]) {
+    await desk.goto(BASE + url, { waitUntil: "networkidle" });
+    if (!(await desk.locator(`main a[href='${href}']`).count())) throw new Error(`${url}: no link to ${href}`);
+  }
+});
 await check("Inquiry pages open an email to GAU with a subject", async () => {
   for (const url of ["/partnerships/", "/invite-our-founder/", "/help/"]) {
     await desk.goto(BASE + url, { waitUntil: "networkidle" });

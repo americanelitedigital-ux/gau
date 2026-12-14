@@ -29,6 +29,7 @@ const COLUMNS = [
       { href: "/alliance/", label: "Our alliance" },
       { href: "/institutions/", label: "Institutions" },
       { href: "/contact/", label: "Contact" },
+      { href: "https://portal.globalallieduniversities.com", label: "Student portal" },
       { href: "/sign-in/", label: "Student login" },
       { href: "/help/", label: "Student help" },
       { href: "/credential-verification/", label: "Credential verification" },

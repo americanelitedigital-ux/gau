@@ -17,21 +17,33 @@
     "legal": "EntireoPathic University, a California corporation and a subsidiary of American Elite",
     "status": "approved",
     "reviewRef": "S7 issue 9 (operating entity)",
-    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "As stated in GAU's Terms of Use and Privacy Policy." }
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "As stated in GAU's Terms of Use and Privacy Policy."
+    }
   },
   "founder": {
     "name": "Daniel Davidson",
     "titleAsShownOnLiveSites": "Professor Daniel Shane Sheibani Davidson, MD, MBA",
     "status": "approved",
     "reviewRef": "S7 issue 3 (founder titles); R-10",
-    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "Name and title as GAU publishes them on its Founder and Faculty pages." }
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "Name and title as GAU publishes them on its Founder and Faculty pages."
+    }
   },
   "contact": {
     "email": "info@globalallieduniversities.com",
     "phone": "+1 (310) 766-6600",
     "phoneHref": "tel:+13107666600",
     "status": "approved",
-    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "Given by Zaka for this website." }
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "Given by Zaka for this website."
+    }
   },
   "platforms": {
     "kajabi": {
@@ -49,10 +61,20 @@
   "enrollmentSteps": {
     "_source": "GAU Admissions & Enrollment page (Thinkific), read 2026-12-06",
     "status": "approved",
-    "approval": { "by": "Zaka, for Dr. Davidson", "on": "2026-12-06", "basis": "GAU's own published steps." },
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-06",
+      "basis": "GAU's own published steps."
+    },
     "steps": [
-      { "title": "Choose your school", "text": "Pick the school closest to your work. Each applies the same practical method to its own field." },
-      { "title": "Choose a course", "text": "Open the school’s courses and pick the one that fits your work." },
+      {
+        "title": "Choose your school",
+        "text": "Pick the school closest to your work. Each applies the same practical method to its own field."
+      },
+      {
+        "title": "Choose a course",
+        "text": "Open the school’s courses and pick the one that fits your work."
+      },
       {
         "title": "Enroll and pay",
         "text": "Enrollment is open online. There is no application. Pay the price shown on the course page and at checkout."
@@ -62,5 +84,15 @@
         "text": "Access runs for 365 days from enrollment, unless a different access period is stated on the course page. Each course closes with an action assignment you can use at work."
       }
     ]
+  },
+  "portal": {
+    "url": "https://portal.globalallieduniversities.com",
+    "verifyUrl": "https://portal.globalallieduniversities.com/verify",
+    "status": "approved",
+    "approval": {
+      "by": "Zaka, for Dr. Davidson",
+      "on": "2026-12-15",
+      "basis": "Portal live at this address on 15 Dec 2026; links added on Zaka's instruction."
+    }
   }
 }
