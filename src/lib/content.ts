@@ -116,6 +116,8 @@ export interface MediaSlot {
   alt: string;
   /** Visible tag drawn on the image; required for AI-generated illustrations */
   label?: string;
+  /** Short caption shown under the image in a slider (src/components/image-carousel.tsx) */
+  caption?: string;
   status: "needed" | "supplied" | "approved";
   source: {
     provider: string;

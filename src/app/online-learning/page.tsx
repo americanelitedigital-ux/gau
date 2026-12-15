@@ -4,7 +4,11 @@ import { DisclosurePanel } from "@/components/disclosure";
 import { ArrowRight, AwardIcon, ClockIcon, MonitorIcon } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
+import { SlotCarousel } from "@/components/slot-carousel";
 import { about, getCourses } from "@/lib/content";
+
+// Photo slider: licensed stock photos (content/media.json), illustrative only; they never stand for GAU's own students
+const STUDY_PHOTOS = ["learn-notes", "learn-video-call", "learn-tutorial", "learn-window", "learn-senior", "learn-apply"];
 
 export const metadata: Metadata = {
   title: "Online learning",
@@ -69,6 +73,26 @@ export default function OnlineLearningPage() {
             </div>
           </div>
         </div>
+
+        <section aria-labelledby="study-anywhere" className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-14">
+          <div className="min-w-0">
+            <h2 id="study-anywhere" className="text-4xl text-ink">
+              Study <em>where it suits you</em>
+            </h2>
+            <p className="mt-5 text-lg text-ink-muted">
+              All {courses.length} courses are online and self-paced, so you can study at home, at work or wherever suits
+              you, and fit your lessons around the rest of your day.
+            </p>
+          </div>
+          <div className="min-w-0">
+            <SlotCarousel
+              ids={STUDY_PHOTOS}
+              label="Studying online"
+              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
+              aspect="aspect-[3/2]"
+            />
+          </div>
+        </section>
 
         <section aria-labelledby="method" className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
           <h2 id="method" className="text-4xl text-ink">

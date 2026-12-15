@@ -126,7 +126,8 @@
       ],
       "disclosures": [
         "results"
-      ]
+      ],
+      "image": "gallery-observatory"
     },
     {
       "slug": "alliance",
@@ -199,7 +200,8 @@
       "disclosures": [
         "namesake",
         "transparency"
-      ]
+      ],
+      "image": "gallery-bridge-hall"
     },
     {
       "slug": "faculty",
@@ -247,7 +249,8 @@
       ],
       "disclosures": [
         "author"
-      ]
+      ],
+      "image": "gallery-gothic-hall"
     },
     {
       "slug": "peace-and-human-development",
@@ -297,7 +300,8 @@
           "aeu-cross-cultural-business-communication",
           "aeu-the-nonprofit-growth-advisor"
         ]
-      }
+      },
+      "image": "gallery-colonnade"
     },
     {
       "slug": "executive-education",
@@ -354,7 +358,8 @@
       "disclosures": [
         "namesake",
         "results"
-      ]
+      ],
+      "image": "page-executive"
     },
     {
       "slug": "leadership-education",
@@ -418,7 +423,8 @@
       "disclosures": [
         "namesake",
         "results"
-      ]
+      ],
+      "image": "page-leadership"
     },
     {
       "slug": "ai-education",
@@ -469,7 +475,8 @@
       "disclosures": [
         "certificate",
         "results"
-      ]
+      ],
+      "image": "page-ai"
     },
     {
       "slug": "healthcare-education",
@@ -514,7 +521,8 @@
       "disclosures": [
         "health",
         "namesake"
-      ]
+      ],
+      "image": "page-healthcare"
     },
     {
       "slug": "certificates",
@@ -733,7 +741,8 @@
       },
       "disclosures": [
         "results"
-      ]
+      ],
+      "image": "page-career"
     },
     {
       "slug": "scholarships",
@@ -778,7 +787,8 @@
           "What kind of help you are asking about"
         ],
         "note": "Please don’t email identity or financial documents."
-      }
+      },
+      "image": "gallery-conservatory"
     },
     {
       "slug": "credential-verification",
@@ -901,7 +911,8 @@
           "What you would like from an alumni group",
           "That we may email you about it"
         ]
-      }
+      },
+      "image": "gallery-boathouse"
     },
     {
       "slug": "partnerships",
@@ -961,7 +972,8 @@
       },
       "disclosures": [
         "transparency"
-      ]
+      ],
+      "image": "gallery-glass-atrium"
     },
     {
       "slug": "corporate-training",
@@ -1022,7 +1034,8 @@
       },
       "disclosures": [
         "results"
-      ]
+      ],
+      "image": "page-corporate"
     },
     {
       "slug": "teach-with-us",
@@ -1072,7 +1085,8 @@
           "A link to your work, if you have one"
         ],
         "note": "Please don’t send identity documents by email."
-      }
+      },
+      "image": "page-teach"
     },
     {
       "slug": "ambassadors",
@@ -1183,7 +1197,7 @@
       },
       "description": "Request a complimentary leadership presentation by Professor Davidson.",
       "lead": "Request a complimentary leadership presentation for an audience of 100 or more, subject to availability and agreement.",
-      "image": "founder-portrait",
+      "image": "gallery-amphitheatre",
       "sections": [
         {
           "heading": "Who can ask",

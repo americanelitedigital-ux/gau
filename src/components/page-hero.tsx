@@ -8,6 +8,7 @@ export function PageHero({
   title,
   lead,
   aside,
+  asideClassName = "",
   children,
 }: {
   crumbs: { href?: string; label: string }[];
@@ -15,6 +16,8 @@ export function PageHero({
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
+  /** Width of the aside, e.g. "w-full sm:w-[26rem]" for a landscape picture */
+  asideClassName?: string;
   children?: ReactNode;
 }) {
   return (
@@ -32,7 +35,7 @@ export function PageHero({
             <h1 className="animate-rise mt-4 text-4xl text-ink [--d:90ms] sm:text-5xl lg:text-6xl">{title}</h1>
             {lead ? <p className="animate-rise mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted [--d:180ms]">{lead}</p> : null}
           </div>
-          {aside ? <div className="animate-zoom-in [--d:200ms]">{aside}</div> : null}
+          {aside ? <div className={`animate-zoom-in [--d:200ms] ${asideClassName}`}>{aside}</div> : null}
         </div>
         {children}
       </div>

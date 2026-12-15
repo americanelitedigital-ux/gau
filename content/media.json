@@ -688,6 +688,806 @@
         "on": "2026-12-10",
         "basis": "Supplied for the website. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
       }
+    },
+    {
+      "id": "gallery-hillside",
+      "title": "Illustration gallery: terraced halls on a hillside",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-hillside.webp",
+      "alt": "Illustration of an imagined campus: arcaded halls with the GAU seal, rising in terraces up a wooded hillside. GAU courses are taught online.",
+      "caption": "Terraced halls on a hillside",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-hillside",
+        "title": "AI-generated campus illustration (hillside), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-hillside.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.39 AM (1)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-gothic-hall",
+      "title": "Illustration gallery: a hall with stained-glass windows",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Our faculty page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-gothic-hall.webp",
+      "alt": "Illustration of an imagined campus: a brick and stone hall with a tall stained-glass window and the GAU seal above its doorway. GAU courses are taught online.",
+      "caption": "A hall with stained-glass windows",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-gothic-hall",
+        "title": "AI-generated campus illustration (gothic hall), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-gothic-hall.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.39 AM (2)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-bridge-hall",
+      "title": "Illustration gallery: a hall bridging the river",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Our global educational alliance page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-bridge-hall.webp",
+      "alt": "Illustration of an imagined campus: a stone hall carrying the GAU seal, built on arches across a calm river. GAU courses are taught online.",
+      "caption": "A hall bridging the river",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-bridge-hall",
+        "title": "AI-generated campus illustration (bridge hall), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-bridge-hall.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.39 AM (3)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-glass-atrium",
+      "title": "Illustration gallery: brick and glass atrium",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Institutional partnerships page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-glass-atrium.webp",
+      "alt": "Illustration of an imagined campus: a brick building with a glass atrium, a large GAU seal and a bronze sculpture in the courtyard. GAU courses are taught online.",
+      "caption": "Brick and glass atrium",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-glass-atrium",
+        "title": "AI-generated campus illustration (glass atrium), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-glass-atrium.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.39 AM); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-conservatory",
+      "title": "Illustration gallery: glasshouse and lily pond",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Scholarships and educational assistance page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-conservatory.webp",
+      "alt": "Illustration of an imagined campus: a domed glasshouse marked “Global Allied Universities” behind a lily pond and roses. GAU courses are taught online.",
+      "caption": "Glasshouse and lily pond",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-conservatory",
+        "title": "AI-generated campus illustration (conservatory), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-conservatory.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (1)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-observatory",
+      "title": "Illustration gallery: observatory at dusk",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Our educational philosophy page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-observatory.webp",
+      "alt": "Illustration of an imagined campus: a domed observatory with the GAU seal under an evening sky. GAU courses are taught online.",
+      "caption": "Observatory at dusk",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-observatory",
+        "title": "AI-generated campus illustration (observatory), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-observatory.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (2)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-colonnade",
+      "title": "Illustration gallery: colonnade around an old oak",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Global peace and human development page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-colonnade.webp",
+      "alt": "Illustration of an imagined campus: a circular colonnade with the GAU seal around an old oak tree, above a reflecting pool. GAU courses are taught online.",
+      "caption": "Colonnade around an old oak",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-colonnade",
+        "title": "AI-generated campus illustration (colonnade), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-colonnade.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (3)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-amphitheatre",
+      "title": "Illustration gallery: open-air amphitheatre",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Invite our founder to speak page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-amphitheatre.webp",
+      "alt": "Illustration of an imagined campus: an open-air amphitheatre with a pipe organ and a grand piano under an arch bearing the GAU seal. GAU courses are taught online.",
+      "caption": "Open-air amphitheatre",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-amphitheatre",
+        "title": "AI-generated campus illustration (amphitheatre), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-amphitheatre.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (4)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-boathouse",
+      "title": "Illustration gallery: boathouse on the lake",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery",
+        "Global alumni association page"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-boathouse.webp",
+      "alt": "Illustration of an imagined campus: a boathouse with the GAU seal on a misty lake, with rowing boats and swans. GAU courses are taught online.",
+      "caption": "Boathouse on the lake",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-boathouse",
+        "title": "AI-generated campus illustration (boathouse), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-boathouse.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (5)); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "gallery-clock-tower",
+      "title": "Illustration gallery: clock tower and courtyard",
+      "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
+      "placements": [
+        "Home page, illustration gallery"
+      ],
+      "aspect": "16/9",
+      "art": "campus",
+      "required": false,
+      "file": "illustrations/gau-campus-clock-tower.webp",
+      "alt": "Illustration of an imagined campus: a clock tower with the GAU seal beside an arcaded courtyard. GAU courses are taught online.",
+      "caption": "Clock tower and courtyard",
+      "label": "Illustration",
+      "status": "approved",
+      "source": {
+        "provider": "GAU",
+        "id": "campus-illustration-clock-tower",
+        "title": "AI-generated campus illustration (clock tower), supplied for the website",
+        "localFile": "assets/originals/gau-campus-illustration-clock-tower.jpg",
+        "pageUrl": null,
+        "aiGenerated": true,
+        "quality": 58,
+        "photographer": "Not applicable (AI-generated; tool not stated)",
+        "photographerUrl": null,
+        "location": "Imagined; not a real place and not a GAU campus",
+        "license": "Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM); creator and AI tool not stated",
+        "licenseUrl": null,
+        "retrievedOn": "2026-12-16",
+        "crop": "16/9"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Supplied for the website with Zaka's instruction of 16 Dec 2026 to use all of them. Shown with an Illustration tag because GAU teaches online and has no campus like this (decision of 10 Dec 2026)."
+      }
+    },
+    {
+      "id": "learn-notes",
+      "title": "Online learning slider: study from a favourite chair",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "students/learner-notes-armchair.webp",
+      "alt": "Smiling woman taking notes in a notebook beside her laptop",
+      "caption": "Study from a favourite chair",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 7594215,
+        "title": "A Woman Taking Notes While in Front of the Laptop",
+        "pageUrl": "https://www.pexels.com/photo/a-woman-taking-notes-while-in-front-of-the-laptop-7594215/",
+        "photographer": "Mikhail Nilov",
+        "photographerUrl": "https://www.pexels.com/@mikhail-nilov/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "learn-video-call",
+      "title": "Online learning slider: fit lessons around your day",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "students/learner-video-call-kitchen.webp",
+      "alt": "Woman at a kitchen table writing notes while following a video call on her laptop",
+      "caption": "Fit lessons around your day",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 5486102,
+        "title": "Woman Sitting at a Table and Using a Laptop",
+        "pageUrl": "https://www.pexels.com/photo/woman-sitting-at-a-table-and-using-a-laptop-5486102/",
+        "photographer": "cottonbro studio",
+        "photographerUrl": "https://www.pexels.com/@cottonbro/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "learn-window",
+      "title": "Online learning slider: take notes as you go",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "students/learner-notebook-window.webp",
+      "alt": "Woman by a window writing in a notebook next to her laptop",
+      "caption": "Take notes as you go",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 7584771,
+        "title": "A Woman Writing in Notebook Looking the Laptop",
+        "pageUrl": "https://www.pexels.com/photo/a-woman-writing-in-notebook-looking-the-laptop-7584771/",
+        "photographer": "Mikhail Nilov",
+        "photographerUrl": "https://www.pexels.com/@mikhail-nilov/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "learn-tutorial",
+      "title": "Online learning slider: learn at your own pace",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "students/learner-tutorial-notes.webp",
+      "alt": "Woman in a headscarf taking notes while watching a lesson on a laptop",
+      "caption": "Learn at your own pace",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 6281708,
+        "title": "Black Muslim woman taking notes and watching tutorial on laptop",
+        "pageUrl": "https://www.pexels.com/photo/black-muslim-woman-taking-notes-and-watching-tutorial-on-laptop-6281708/",
+        "photographer": "Monstera Production",
+        "photographerUrl": "https://www.pexels.com/@gabby-k/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "learn-senior",
+      "title": "Online learning slider: learning at every stage of a career",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "students/senior-learner-laptop-books.webp",
+      "alt": "Senior man in a suit working on a laptop at a desk with books",
+      "caption": "Learning at every stage of a career",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 3823494,
+        "title": "Serious senior man in formal suit working on laptop at workplace",
+        "pageUrl": "https://www.pexels.com/photo/serious-senior-man-in-formal-suit-working-on-laptop-at-workplace-3823494/",
+        "photographer": "Andrea Piacquadio",
+        "photographerUrl": "https://www.pexels.com/@olly/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "learn-apply",
+      "title": "Online learning slider: learn today, apply tomorrow",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Online learning page, photo slider"
+      ],
+      "aspect": "3/2",
+      "art": "online",
+      "required": false,
+      "file": "programs/executive-laptop-desk.webp",
+      "alt": "Thoughtful man in a suit reading his laptop screen at an office desk",
+      "caption": "Learn today, apply tomorrow",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 8428053,
+        "title": "Pensive Man Sitting Behind His Desk Using Laptop",
+        "pageUrl": "https://www.pexels.com/photo/pensive-man-sitting-behind-his-desk-using-laptop-8428053/",
+        "photographer": "Kampus Production",
+        "photographerUrl": "https://www.pexels.com/@kampus/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "3/2"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-executive",
+      "title": "Executive education: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Executive education page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/executive-boardroom-discussion.webp",
+      "alt": "Executives in discussion around a boardroom table",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 6949494,
+        "title": "Businesspeople at Conference in Boardroom",
+        "pageUrl": "https://www.pexels.com/photo/businesspeople-at-conference-in-boardroom-6949494/",
+        "photographer": "Werner Pfennig",
+        "photographerUrl": "https://www.pexels.com/@werner-pfennig/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-leadership",
+      "title": "Leadership education: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Leadership education page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/leader-team-meeting.webp",
+      "alt": "Leader standing to speak with colleagues at a meeting table",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 7644016,
+        "title": "Man Talking to Colleagues on the Meeting",
+        "pageUrl": "https://www.pexels.com/photo/man-talking-to-colleagues-on-the-meeting-7644016/",
+        "photographer": "MART PRODUCTION",
+        "photographerUrl": "https://www.pexels.com/@mart-production/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-ai",
+      "title": "Artificial intelligence education: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Artificial intelligence education page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/data-chart-laptop.webp",
+      "alt": "Laptop showing a data chart in a modern office",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 3861957,
+        "title": "Graph on Laptop Screen",
+        "pageUrl": "https://www.pexels.com/photo/graph-on-laptop-screen-3861957/",
+        "photographer": "ThisIsEngineering",
+        "photographerUrl": "https://www.pexels.com/@thisisengineering/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-healthcare",
+      "title": "Healthcare education: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Healthcare education page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/professionals-reviewing-papers.webp",
+      "alt": "Four professionals reviewing papers together in an office",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 8636601,
+        "title": "Group of Healthcare Professionals Having a Discussion",
+        "pageUrl": "https://www.pexels.com/photo/group-of-healthcare-professionals-having-a-discussion-8636601/",
+        "photographer": "Kampus Production",
+        "photographerUrl": "https://www.pexels.com/@kampus/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-corporate",
+      "title": "Corporate education and training: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Corporate education and training page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/training-session-presenter.webp",
+      "alt": "Presenter leading a training session with colleagues in a bright meeting room",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 39204838,
+        "title": "Business Meeting in Modern Office with Presentation",
+        "pageUrl": "https://www.pexels.com/photo/business-meeting-in-modern-office-with-presentation-39204838/",
+        "photographer": "Vitaly Gariev",
+        "photographerUrl": "https://www.pexels.com/@silverkblack/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-teach",
+      "title": "Teach with us: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Teach with us page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "faculty/instructor-recording-lesson.webp",
+      "alt": "Instructor recording a lesson to a phone camera in front of a whiteboard",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 6325952,
+        "title": "Photo Of Man Talking In Front Of Camera",
+        "pageUrl": "https://www.pexels.com/photo/photo-of-man-talking-in-front-of-camera-6325952/",
+        "photographer": "Vanessa Garcia",
+        "photographerUrl": "https://www.pexels.com/@vanessa-garcia/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
+    },
+    {
+      "id": "page-career",
+      "title": "Career development: main image",
+      "brief": "Licensed stock photo, illustrative only: never presented as GAU's own people or places.",
+      "placements": [
+        "Career development page"
+      ],
+      "aspect": "4/3",
+      "art": "lecture",
+      "required": false,
+      "file": "programs/career-conversation.webp",
+      "alt": "Two men in conversation at a table in a bright shared office",
+      "status": "approved",
+      "source": {
+        "provider": "Pexels",
+        "id": 935949,
+        "title": "Photo of Men Having Conversation",
+        "pageUrl": "https://www.pexels.com/photo/photo-of-men-having-conversation-935949/",
+        "photographer": "nappy",
+        "photographerUrl": "https://www.pexels.com/@nappy/",
+        "location": "Not stated",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "retrievedOn": "2026-12-16",
+        "crop": "4/3"
+      },
+      "approval": {
+        "by": "Zaka, for Dr. Davidson",
+        "on": "2026-12-16",
+        "basis": "Licensed stock photo, used as an illustration only (not shown as GAU's people or places). Added on Zaka's instruction of 16 Dec 2026 to add relevant images from the web."
+      }
     }
   ]
 }

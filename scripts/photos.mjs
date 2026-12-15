@@ -120,9 +120,10 @@ const lines = [
   "",
   "## Approval",
   "",
-  "Every image above was approved on 6 Dec 2026, and the campus illustrations on 10 Dec 2026 (Zaka, for Dr.",
-  "Davidson); each approval is recorded in `content/media.json`. A production build refuses any image whose status",
-  "is not `approved`. For the founder portrait, the approval also confirms permission to publish it on this site.",
+  "Every image above was approved on 6 Dec 2026, the first campus illustrations on 10 Dec 2026, and the illustration",
+  "gallery and the further stock photos on 16 Dec 2026 (Zaka, for Dr. Davidson); each approval is recorded in",
+  "`content/media.json`. A production build refuses any image whose status is not `approved`. For the founder",
+  "portrait, the approval also confirms permission to publish it on this site.",
   "",
 ];
 writeFileSync(path.join(root, "docs", "IMAGE-SOURCES.md"), lines.join("\n"));

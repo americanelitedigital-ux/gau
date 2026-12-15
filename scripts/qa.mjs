@@ -247,6 +247,84 @@ await check("Student portal links: menu, footer, sign-in, help and verification 
     if (!(await desk.locator(`main a[href='${href}']`).count())) throw new Error(`${url}: no link to ${href}`);
   }
 });
+// Image sliders (src/components/image-carousel.tsx): home illustration gallery and online learning photos
+const activeSlide = (p, sel) => p.locator(`${sel} [aria-roledescription=slide]`).evaluateAll((els) => els.findIndex((e) => e.dataset.active === "true"));
+await check("Image slider: arrows, dots, keyboard and pause work; only nearby pictures load", async () => {
+  const sel = "[aria-roledescription=carousel][aria-label='Campus illustrations']";
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  const slider = desk.locator(sel);
+  const slides = await slider.locator("[aria-roledescription=slide]").count();
+  if (slides !== 10) throw new Error(`${slides} slides, expected 10`);
+  // Every slide is an AI illustration, so every one carries the visible tag
+  const tags = await slider.locator("[aria-roledescription=slide] span", { hasText: /^Illustration$/ }).count();
+  if (tags !== slides) throw new Error(`${tags} Illustration tags for ${slides} slides`);
+  const imgsBefore = await slider.locator("img").count();
+  if (imgsBefore > 3) throw new Error(`${imgsBefore} pictures loaded before the slider moved (expected 3 at most)`);
+  await slider.scrollIntoViewIfNeeded();
+  await slider.getByRole("button", { name: "Next slide" }).click();
+  if ((await activeSlide(desk, sel)) !== 1) throw new Error("Next did not move to slide 2");
+  await slider.getByRole("button", { name: "Previous slide" }).click();
+  if ((await activeSlide(desk, sel)) !== 0) throw new Error("Previous did not move back to slide 1");
+  await slider.getByRole("button", { name: /^Show slide 5 of 10/ }).click();
+  if ((await activeSlide(desk, sel)) !== 4) throw new Error("Dot 5 did not show slide 5");
+  await slider.getByRole("button", { name: "Next slide" }).focus();
+  await desk.keyboard.press("ArrowRight");
+  if ((await activeSlide(desk, sel)) !== 5) throw new Error("Right arrow key did not move to slide 6");
+  await desk.keyboard.press("ArrowLeft");
+  if ((await activeSlide(desk, sel)) !== 4) throw new Error("Left arrow key did not move back");
+  await slider.getByRole("button", { name: "Pause slideshow" }).click();
+  if ((await slider.getAttribute("data-running")) !== "false") throw new Error("still playing after Pause");
+  await slider.getByRole("button", { name: "Play slideshow" }).click();
+  return `${slides} slides, ${imgsBefore} pictures loaded at first`;
+});
+await check("Image slider plays on its own, and stops for reduced motion", async () => {
+  const sel = "[aria-roledescription=carousel][aria-label='Studying online']";
+  await desk.goto(BASE + "/online-learning/", { waitUntil: "networkidle" });
+  await desk.locator(sel).scrollIntoViewIfNeeded();
+  await desk.mouse.move(5, 5); // pointer away from the slider, which pauses while pointed at
+  await desk.evaluate(() => document.activeElement?.blur()); // no keyboard focus inside it either
+  const start = await activeSlide(desk, sel);
+  await desk.waitForTimeout(7200);
+  const later = await activeSlide(desk, sel);
+  if (later === start) throw new Error("did not move on after 7 seconds");
+  const calm = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await calm.goto(BASE + "/online-learning/", { waitUntil: "networkidle" });
+  await calm.locator(sel).scrollIntoViewIfNeeded();
+  const label = await calm.locator(`${sel} button[aria-label$='slideshow']`).getAttribute("aria-label");
+  await calm.close();
+  if (label !== "Play slideshow") throw new Error(`with reduced motion the button says "${label}"`);
+  return `moved from slide ${start + 1} to ${later + 1}`;
+});
+await check("Image slider swipes on a phone", async () => {
+  const sel = "[aria-roledescription=carousel][aria-label='Campus illustrations']";
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const stage = mobile.locator(`${sel} > div`).first();
+  await stage.scrollIntoViewIfNeeded();
+  const box = await stage.boundingBox();
+  const y = box.y + box.height / 2;
+  await mobile.mouse.move(box.x + box.width * 0.8, y);
+  await mobile.mouse.down();
+  await mobile.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
+  await mobile.mouse.up();
+  const after = await activeSlide(mobile, sel);
+  await mobile.close();
+  if (after !== 1) throw new Error(`swipe left showed slide ${after + 1}, expected 2`);
+});
+await check("Pages with a picture beside the title: illustrations carry their tag", async () => {
+  const media = JSON.parse(readFileSync(path.join(root, "content", "media.json"), "utf8")).slots;
+  const pages = JSON.parse(readFileSync(path.join(root, "content", "pages.json"), "utf8")).pages.filter((p) => p.image && (STAGING || p.status === "approved"));
+  for (const p of pages) {
+    const slot = media.find((m) => m.id === p.image);
+    await desk.goto(BASE + `/${p.slug}/`, { waitUntil: "networkidle" });
+    const img = desk.locator(`main img[src='/images/${slot.file}']`);
+    if (!(await img.count())) throw new Error(`/${p.slug}/: picture ${slot.file} missing`);
+    if (!(await img.first().evaluate((i) => i.complete && i.naturalWidth > 0))) throw new Error(`/${p.slug}/: picture did not load`);
+    if (slot.label && !(await desk.locator("main span", { hasText: new RegExp(`^${slot.label}$`) }).count()))
+      throw new Error(`/${p.slug}/: no "${slot.label}" tag`);
+  }
+  return `${pages.length} pages`;
+});
 await check("Inquiry pages open an email to GAU with a subject", async () => {
   for (const url of ["/partnerships/", "/invite-our-founder/", "/help/"]) {
     await desk.goto(BASE + url, { waitUntil: "networkidle" });

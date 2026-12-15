@@ -18,6 +18,7 @@ import { ImageSlot } from "@/components/image-slot";
 import { Marquee } from "@/components/marquee";
 import { Claim } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
+import { SlotCarousel } from "@/components/slot-carousel";
 import { TrackTabs, type Track } from "@/components/track-tabs";
 import { formatPrice } from "@/lib/format";
 import { schoolStyle } from "@/lib/school-style";
@@ -36,6 +37,21 @@ const TRACKS: { slug: string; label: string }[] = [
 
 // One icon per goal in "Who we are" (content/home.json), in the same order
 const GOAL_ICONS = [BookIcon, ArrowUpRight, CheckCircle, AwardIcon, MonitorIcon, BuildingIcon];
+
+// Illustration gallery: the ten AI-generated campus illustrations supplied on 16 Dec 2026 (content/media.json).
+// Each keeps its visible "Illustration" tag, and the text above the slider says they are not real buildings.
+const GALLERY = [
+  "gallery-bridge-hall",
+  "gallery-observatory",
+  "gallery-conservatory",
+  "gallery-colonnade",
+  "gallery-gothic-hall",
+  "gallery-amphitheatre",
+  "gallery-hillside",
+  "gallery-glass-atrium",
+  "gallery-boathouse",
+  "gallery-clock-tower",
+];
 
 function numberWord(n: number): string {
   const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -455,6 +471,31 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* ---------------- Illustration gallery ---------------- */}
+      <section aria-labelledby="gallery-heading" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        <div className="reveal grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-14">
+          <div className="min-w-0">
+            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+              Illustration gallery
+            </p>
+            <h2 id="gallery-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
+              Imagine the <em>alliance</em>
+            </h2>
+          </div>
+          <p className="text-lg text-ink-muted lg:pb-1">
+            AI-generated illustrations of an imagined campus. They are not real buildings: GAU courses are taught online.
+          </p>
+        </div>
+        <div className="mt-10">
+          <SlotCarousel
+            ids={GALLERY}
+            label="Campus illustrations"
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]"
+          />
+        </div>
       </section>
 
       {/* ---------------- Mission and vision ---------------- */}

@@ -405,6 +405,23 @@
     animation: kenburns 22s ease-in-out infinite alternate;
   }
 
+  /* ---------- Image slider (src/components/image-carousel.tsx) ---------- */
+  /* The picture shown settles from a slight zoom while it fades in; it ends at its natural size, so a picture
+     fading out never jumps */
+  .carousel-zoom {
+    animation: carousel-zoom 7.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+  /* The active dot fills up while the slide is shown; it pauses whenever the slider pauses */
+  .carousel-progress {
+    transform-origin: left;
+    animation-name: carousel-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  .carousel-caption {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
   /* ---------- Menu links: underline slides in ---------- */
   .nav-underline {
     position: relative;
@@ -447,6 +464,22 @@
   }
   to {
     transform: scale(1.08) translate(-1%, -1%);
+  }
+}
+@keyframes carousel-zoom {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -516,6 +549,8 @@
   .animate-drift,
   .animate-float,
   .kenburns img,
+  .carousel-zoom,
+  .carousel-caption,
   .glow-border::after {
     animation: none !important;
   }

@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle, ExternalLink } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
-import { about, getCourse, getPage, getPages, getSchool, site, type PageLink } from "@/lib/content";
+import { about, getCourse, getMediaSlot, getPage, getPages, getSchool, site, type PageLink } from "@/lib/content";
 import { inquiryHref } from "@/lib/inquiry";
 
 // One template for the pages in content/pages.json (from the client's 60-page content package, 13 Dec 2026).
@@ -28,6 +28,8 @@ export default async function ContentPage({ params }: PageProps<"/[page]">) {
   if (!p) notFound();
   const courses = (p.courses?.slugs ?? []).map((s) => getCourse(s)).filter((c) => c !== undefined);
   const founder = p.quote === "founder" ? about().founder : null;
+  // A portrait (the founder) is shown small and upright; other pictures, landscape beside the title
+  const portrait = p.image ? getMediaSlot(p.image).aspect === "4/5" : false;
 
   return (
     <>
@@ -40,11 +42,18 @@ export default async function ContentPage({ params }: PageProps<"/[page]">) {
           </>
         }
         lead={p.lead}
+        asideClassName={p.image && !portrait ? "w-full sm:w-[26rem]" : ""}
         aside={
           p.image ? (
-            <div className="w-56 overflow-hidden rounded-2xl shadow-card ring-1 ring-black/5 sm:w-64">
-              <ImageSlot id={p.image} className="aspect-[4/5]" sizes="256px" priority />
-            </div>
+            portrait ? (
+              <div className="w-56 overflow-hidden rounded-2xl shadow-card ring-1 ring-black/5 sm:w-64">
+                <ImageSlot id={p.image} className="aspect-[4/5]" sizes="256px" priority />
+              </div>
+            ) : (
+              <div className="overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)] ring-1 ring-black/5">
+                <ImageSlot id={p.image} className="aspect-[4/3]" sizes="(min-width: 640px) 416px, 100vw" priority />
+              </div>
+            )
           ) : null
         }
       >

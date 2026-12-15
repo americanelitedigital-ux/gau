@@ -1,5 +1,22 @@
 # Changelog
 
+## 16 Dec 2026: image sliders and 23 new images
+
+- Home page: new "Imagine the alliance" gallery, a slider of the ten AI-generated campus illustrations supplied on
+  16 Dec 2026. Each keeps its visible "Illustration" tag, its alt text says it is an imagined campus, and the text above
+  the slider says they are not real buildings and that GAU courses are taught online.
+- Online learning page: new "Study where it suits you" slider of six licensed stock photos (Pexels).
+- Pictures beside the title on 15 content pages: eight of the new illustrations (alliance, educational philosophy,
+  faculty, peace and human development, scholarships, alumni, partnerships, invite our founder) and seven stock photos
+  (executive, leadership, AI and healthcare education, career development, corporate training, teach with us).
+- The slider (`src/components/image-carousel.tsx`) cross-fades with a slow settle-in zoom, plays every 6 seconds, and has
+  arrows, dots with a progress fill, swipe, arrow keys and a Pause button. It pauses while pointed at, while it has
+  keyboard focus, when off screen or in a hidden tab, and starts paused for visitors who ask for reduced motion. Only
+  the picture shown and its neighbours load.
+- Nothing was replaced or removed. Every new image is in `content/media.json` with its source and approval, and listed in
+  docs/IMAGE-SOURCES.md. Each stock photo was checked on its Pexels page on 16 Dec 2026 (free under the Pexels License,
+  no editorial-only or other restriction).
+
 ## 15 Dec 2026: links to the GAU student portal
 
 - The student portal is live at https://portal.globalallieduniversities.com (its own private project, `gau-portal`). The website now links to it from the
