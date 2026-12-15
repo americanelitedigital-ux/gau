@@ -151,6 +151,12 @@ collections:
               - { label: Universities button, name: schools, widget: string }
               - { label: Programs button, name: programs, widget: string }
               - { label: Start button, name: start, widget: string }
+          - label: AI disclaimer (bottom of the page, small print)
+            name: aiNotice
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: text }
+              - { label: Requested by, name: requested, widget: string, required: false }
 
       - name: about
         label: About page

@@ -1,5 +1,11 @@
 # Changelog
 
+## 16 Dec 2026: AI disclaimer on the homepage
+
+- At Dr. Davidson's request, the last line of the homepage now reads, word for word: "Some courses on this site were
+  compiled with the assistance of artificial intelligence." It is in font size 9 (9pt), below the Important information
+  section. The text is in `content/home.json` (`aiNotice`), editable in the staff editor.
+
 ## 16 Dec 2026: image sliders and 23 new images
 
 - Home page: new "Imagine the alliance" gallery, a slider of the ten AI-generated campus illustrations supplied on

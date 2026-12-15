@@ -311,6 +311,18 @@ await check("Image slider swipes on a phone", async () => {
   await mobile.close();
   if (after !== 1) throw new Error(`swipe left showed slide ${after + 1}, expected 2`);
 });
+await check("Homepage ends with Dr. Davidson's AI disclaimer in font size 9", async () => {
+  const text = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).aiNotice.text;
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  const last = await desk.evaluate(() => {
+    const ps = [...document.querySelectorAll("main p")].filter((p) => p.checkVisibility());
+    const p = ps[ps.length - 1];
+    return { text: p.textContent.trim(), size: getComputedStyle(p).fontSize };
+  });
+  if (last.text !== text) throw new Error(`last line is "${last.text.slice(0, 60)}"`);
+  if (last.size !== "12px") throw new Error(`font size ${last.size}, expected 9pt (12px)`);
+  return "9pt";
+});
 await check("Pages with a picture beside the title: illustrations carry their tag", async () => {
   const media = JSON.parse(readFileSync(path.join(root, "content", "media.json"), "utf8")).slots;
   const pages = JSON.parse(readFileSync(path.join(root, "content", "pages.json"), "utf8")).pages.filter((p) => p.image && (STAGING || p.status === "approved"));

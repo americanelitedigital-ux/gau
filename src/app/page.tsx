@@ -700,6 +700,8 @@ export default function HomePage() {
             Exchanges and refunds
           </Link>
         </p>
+        {/* Dr. Davidson's AI disclaimer (16 Dec 2026): the last line of the homepage, in font size 9 (content/home.json) */}
+        <p className="mt-8 text-[9pt] leading-snug text-ink-muted">{h.aiNotice.text}</p>
       </section>
     </>
   );
