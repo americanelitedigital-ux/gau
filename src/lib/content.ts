@@ -207,6 +207,8 @@ export interface ContentPage {
   quote?: "founder";
   image?: string;
   sections: { heading: string; id?: string; paragraphs?: string[]; bullets?: string[]; links?: PageLink[] }[];
+  /** Show GAU's family of institutions (all 15, from content/home.json) above the sections */
+  family?: boolean;
   courses?: { heading: string; intro?: string; slugs: string[]; more?: PageLink };
   inquiry?: { heading: string; subject: string; include: string[]; note?: string };
   disclosures?: string[];

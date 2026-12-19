@@ -141,11 +141,14 @@
         "lead": "Our global educational",
         "emphasis": "alliance"
       },
-      "description": "The universities, academies and institute in Global Allied Universities today, and how to ask about joining.",
+      "description": "All 15 educational institutions of Global Allied Universities, the schools that offer courses today, and how to ask about joining.",
       "lead": "Discover the proposed network of educational institutions and opportunities for collaboration across borders.",
       "sections": [
         {
-          "heading": "Universities",
+          "heading": "Schools with courses today",
+          "paragraphs": [
+            "Each of these has its own page with its courses."
+          ],
           "links": [
             {
               "label": "American Elite University (flagship)",
@@ -158,12 +161,7 @@
             {
               "label": "Global University of Health Sciences",
               "href": "/schools/guhs/"
-            }
-          ]
-        },
-        {
-          "heading": "Academies",
-          "links": [
+            },
             {
               "label": "American Academy of Executive Leadership and Administration",
               "href": "/schools/aacela/"
@@ -171,12 +169,7 @@
             {
               "label": "American Academy of PsychoSpiritual Medicine",
               "href": "/schools/psm/"
-            }
-          ]
-        },
-        {
-          "heading": "Institutes",
-          "links": [
+            },
             {
               "label": "American Elite Innovation and Technology Education Institute",
               "href": "/schools/aeit/"
@@ -187,7 +180,7 @@
           "heading": "How the alliance grows",
           "paragraphs": [
             "Our objective is to create an interconnected global educational ecosystem that makes practical knowledge accessible across geographical, cultural, and socioeconomic boundaries.",
-            "The six institutions above are the whole alliance today. Another institution is named on this website only after a written agreement."
+            "GAU has 15 educational institutions so far. The six listed under Schools with courses today offer courses online now; the others have no courses on this website yet. An outside institution is named on this website only after a written agreement."
           ],
           "links": [
             {
@@ -201,7 +194,8 @@
         "namesake",
         "transparency"
       ],
-      "image": "gallery-bridge-hall"
+      "image": "gallery-bridge-hall",
+      "family": true
     },
     {
       "slug": "faculty",

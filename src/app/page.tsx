@@ -15,6 +15,7 @@ import {
 } from "@/components/icons";
 import { CountUp } from "@/components/count-up";
 import { ImageSlot } from "@/components/image-slot";
+import { InstitutionFamily } from "@/components/institution-family";
 import { Marquee } from "@/components/marquee";
 import { Claim } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
@@ -69,6 +70,8 @@ export default function HomePage() {
     school: s,
     count: coursesForSchool(s.slug).length,
   }));
+  // All GAU institutions (content/home.json), not only the schools with courses
+  const institutionCount = h.structure.groups.reduce((n, g) => n + g.items.length, 0);
   const flagship = allSchools.find((s) => s.school.kind === "flagship")?.school;
   const otherSchools = allSchools.length - (flagship ? 1 : 0);
   // Featured = the courses the live sites feature today (no new selection is made here)
@@ -103,9 +106,9 @@ export default function HomePage() {
       label: "online courses",
     },
     {
-      value: String(allSchools.length),
-      count: allSchools.length,
-      label: "universities and schools",
+      value: String(institutionCount),
+      count: institutionCount,
+      label: "educational institutions",
     },
     {
       value: String(families.length),
@@ -439,22 +442,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ---------------- Our family of institutions: the client's list of 20 Dec 2026 (content/home.json) ---------------- */}
+      <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
+        <InstitutionFamily />
+      </div>
+
       {/* ---------------- The alliance: GAU's universities and schools ---------------- */}
       <section aria-labelledby="schools-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              {numberWord(allSchools.length)} universities and schools
+              {numberWord(allSchools.length)} with courses online today
             </p>
             <h2 id="schools-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
               {h.alliance.heading}
             </h2>
             <p className="mt-4 text-lg text-ink-muted">{h.alliance.objective}</p>
             <p className="mt-3 text-ink-muted">
-              {flagship
-                ? `${flagship.name} is the flagship, with ${numberWord(otherSchools).toLowerCase()} schools`
-                : `${numberWord(allSchools.length)} schools`}
-              , each writing for a different audience. School names are used as namesakes only.
+              {numberWord(allSchools.length)} of our institutions offer courses online today
+              {flagship ? `: ${flagship.name}, the flagship, and ${numberWord(otherSchools).toLowerCase()} more` : ""}, each writing for a
+              different audience. School names are used as namesakes only.
             </p>
           </div>
           <Link

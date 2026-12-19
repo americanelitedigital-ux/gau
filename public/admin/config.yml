@@ -104,6 +104,29 @@ collections:
                 widget: list
                 field: { label: Paragraph, name: paragraph, widget: text }
               - { label: Return-on-investment line, name: roi, widget: string }
+          - label: Family of institutions (all GAU institutions, shown on the home, schools and alliance pages)
+            name: structure
+            widget: object
+            fields:
+              - { label: Source note, name: source, widget: text }
+              - { label: Small heading, name: eyebrow, widget: string }
+              - { label: Main platform name, name: platform, widget: string }
+              - { label: Words after the total number, name: totalLabel, widget: string }
+              - label: Groups
+                name: groups
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Key, name: key, widget: select, options: [universities, academies, institutes] }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Kind (plural), name: kind, widget: string }
+                  - label: Institutions
+                    name: items
+                    widget: list
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { label: Area label (optional), name: label, widget: string, required: false }
+                      - { label: Name, name: name, widget: string }
           - label: Global educational alliance
             name: alliance
             widget: object

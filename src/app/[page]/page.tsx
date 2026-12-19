@@ -5,6 +5,7 @@ import { CourseCard, toSummary } from "@/components/course-card";
 import { DisclosurePanel } from "@/components/disclosure";
 import { ArrowRight, CheckCircle, ExternalLink } from "@/components/icons";
 import { ImageSlot } from "@/components/image-slot";
+import { InstitutionFamily } from "@/components/institution-family";
 import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
 import { about, getCourse, getMediaSlot, getPage, getPages, getSchool, site, type PageLink } from "@/lib/content";
@@ -91,6 +92,12 @@ export default async function ContentPage({ params }: PageProps<"/[page]">) {
               </p>
             ) : null}
           </section>
+        ) : null}
+
+        {p.family ? (
+          <div className="mb-14">
+            <InstitutionFamily />
+          </div>
         ) : null}
 
         <div className={`grid grid-cols-1 items-start gap-10 ${p.inquiry ? "lg:grid-cols-[1fr_24rem] lg:gap-14" : ""}`}>

@@ -33,6 +33,85 @@
     ],
     "roi": "Practical Education with ROI — Not Merely a Diploma on the Wall."
   },
+  "structure": {
+    "source": "The client’s list of GAU institutions, supplied 20 Dec 2026 (Zaka, for Dr. Davidson). Names used word for word; only the list numbering was corrected. The sixth university had no area label in the list, so none is shown.",
+    "eyebrow": "Our family of institutions",
+    "platform": "Global Allied Educational Institutions",
+    "totalLabel": "educational institutions so far",
+    "groups": [
+      {
+        "key": "universities",
+        "title": "Global Allied Universities",
+        "kind": "Private universities",
+        "items": [
+          {
+            "label": "Flagship",
+            "name": "American Elite University"
+          },
+          {
+            "label": "Leadership",
+            "name": "International University of Leadership and Human Development"
+          },
+          {
+            "label": "Healthcare",
+            "name": "Global University of Health Sciences"
+          },
+          {
+            "label": "Entireopathic",
+            "name": "Entireopathic University"
+          },
+          {
+            "label": "PsychoSpiritual Medicine",
+            "name": "International University of PsychoSpiritual Medicine and Behavioral Sciences"
+          },
+          {
+            "name": "American University of Sciences and Technology"
+          }
+        ]
+      },
+      {
+        "key": "academies",
+        "title": "Academies",
+        "kind": "Academies",
+        "items": [
+          {
+            "name": "Global Leadership Academy"
+          },
+          {
+            "name": "Academy of PsychoSpiritual Studies"
+          },
+          {
+            "name": "American Academy of Executive Leadership and Administration"
+          },
+          {
+            "name": "American Academy of PsychoSpiritual Medicine"
+          },
+          {
+            "name": "Global Academy of Executive Excellence"
+          },
+          {
+            "name": "Global Lion Pride Leadership Academy"
+          }
+        ]
+      },
+      {
+        "key": "institutes",
+        "title": "Educational institutes",
+        "kind": "Institutes",
+        "items": [
+          {
+            "name": "American Elite Institute"
+          },
+          {
+            "name": "American Elite Innovation and Technology Education Institute"
+          },
+          {
+            "name": "Institute of Healthcare Innovation"
+          }
+        ]
+      }
+    ]
+  },
   "alliance": {
     "heading": "Our global educational alliance",
     "objective": "Our objective is to create an interconnected global educational ecosystem that makes practical knowledge accessible across geographical, cultural, and socioeconomic boundaries."

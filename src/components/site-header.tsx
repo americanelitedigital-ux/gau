@@ -220,10 +220,10 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
                           </ul>
                           <div className="mt-3 flex items-center justify-between rounded-2xl bg-paper-deep px-4 py-3 text-sm">
                             <Link href="/schools/" onClick={() => setDropdown(null)} className="font-semibold text-ink">
-                              All universities and schools
+                              All schools with courses
                             </Link>
                             <Link href="/alliance/" onClick={() => setDropdown(null)} className="font-semibold text-ink">
-                              Our alliance
+                              All our institutions
                             </Link>
                             <Link href="/institutions/" onClick={() => setDropdown(null)} className="font-medium text-ink-muted">
                               Institutions directory
@@ -316,7 +316,7 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
                     </summary>
                     <ul className="pb-3">
                       {(m.schools
-                        ? [...schools.map((s) => ({ href: `/schools/${s.slug}/`, label: s.name, slug: s.slug as string | null })), { href: "/schools/", label: "All universities and schools", slug: null }, { href: "/alliance/", label: "Our alliance", slug: null }]
+                        ? [...schools.map((s) => ({ href: `/schools/${s.slug}/`, label: s.name, slug: s.slug as string | null })), { href: "/schools/", label: "All schools with courses", slug: null }, { href: "/alliance/", label: "All our institutions", slug: null }]
                         : (m.items ?? []).map((i) => ({ ...i, slug: null }))
                       ).map((i) => (
                         <li key={i.href}>

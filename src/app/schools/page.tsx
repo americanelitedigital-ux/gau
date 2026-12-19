@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DisclosurePanel } from "@/components/disclosure";
 import { ImageSlot } from "@/components/image-slot";
+import { InstitutionFamily } from "@/components/institution-family";
 import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
@@ -9,7 +10,7 @@ import { coursesForSchool, getSchools } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our schools",
-  description: "The six universities and schools of Global Allied Universities, and the audience each one serves.",
+  description: "The Global Allied Universities schools that offer courses online today, the audience each one serves, and all 15 GAU institutions.",
 };
 
 // The client's site plan lists universities, academies and institutes separately. Each school is placed by its own name.
@@ -25,14 +26,14 @@ export default function SchoolsPage() {
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Schools" }]}
-        eyebrow="Our universities and schools"
+        eyebrow="Schools with courses today"
         title={
           <>
-            {["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][schools.length] ?? schools.length} universities and schools,{" "}
+            {["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][schools.length] ?? schools.length} schools,{" "}
             <em>one alliance</em>
           </>
         }
-        lead={`${schools.find(({ school }) => school.kind === "flagship")?.school.name ?? "The flagship"}, the flagship, and ${["no", "one", "two", "three", "four", "five", "six", "seven"][schools.filter(({ school }) => school.kind === "school").length] ?? schools.filter(({ school }) => school.kind === "school").length} schools, each applying the same practical method to its own field. Choose the school closest to your work.`}
+        lead={`These GAU institutions offer courses online today: ${schools.find(({ school }) => school.kind === "flagship")?.school.name ?? "the flagship"}, the flagship, and ${["no", "one", "two", "three", "four", "five", "six", "seven"][schools.filter(({ school }) => school.kind === "school").length] ?? schools.filter(({ school }) => school.kind === "school").length} more, each applying the same practical method to its own field. Choose the school closest to your work.`}
         aside={
           <div className="hidden w-80 space-y-3 lg:block">
             <div className="shadow-card overflow-hidden rounded-2xl ring-1 ring-black/5">
@@ -63,6 +64,9 @@ export default function SchoolsPage() {
             </section>
           ) : null;
         })}
+        <div className="mt-20">
+          <InstitutionFamily />
+        </div>
         <p className="mt-14 text-ink-muted">
           <Link href="/alliance/" className="font-semibold text-ink underline underline-offset-2">
             About our alliance

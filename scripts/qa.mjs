@@ -323,6 +323,20 @@ await check("Homepage ends with Dr. Davidson's AI disclaimer in font size 9", as
   if (last.size !== "12px") throw new Error(`font size ${last.size}, expected 9pt (12px)`);
   return "9pt";
 });
+await check("All GAU institutions are listed the same way on the home, schools and alliance pages", async () => {
+  const groups = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).structure.groups;
+  const names = groups.flatMap((g) => g.items.map((i) => i.name));
+  for (const url of ["/", "/schools/", "/alliance/"]) {
+    await desk.goto(BASE + url, { waitUntil: "networkidle" });
+    const found = await desk.locator("#family li span.font-semibold").allTextContents();
+    const missing = names.filter((n) => !found.includes(n));
+    if (missing.length || found.length !== names.length) throw new Error(`${url}: ${found.length} names, missing ${missing.join(", ")}`);
+    // The total counts up once it scrolls into view
+    await desk.locator("#family .text-5xl").scrollIntoViewIfNeeded();
+    await desk.waitForFunction((n) => document.querySelector("#family .text-5xl")?.textContent?.trim() === n, String(names.length), { timeout: 5000 });
+  }
+  return `${names.length} institutions on 3 pages`;
+});
 await check("Pages with a picture beside the title: illustrations carry their tag", async () => {
   const media = JSON.parse(readFileSync(path.join(root, "content", "media.json"), "utf8")).slots;
   const pages = JSON.parse(readFileSync(path.join(root, "content", "pages.json"), "utf8")).pages.filter((p) => p.image && (STAGING || p.status === "approved"));

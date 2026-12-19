@@ -1,5 +1,20 @@
 # Changelog
 
+## 20 Dec 2026: GAU's family of 15 institutions
+
+- New section "Global Allied Educational Institutions" from the client's list of 20 Dec 2026: 15 educational
+  institutions so far, as 6 private universities (Global Allied Universities), 6 academies and 3 educational institutes.
+  Names are used word for word; only the list numbering was corrected. The text is in `content/home.json`
+  (`structure`), editable in the staff editor.
+- The section appears on the home page (above "Our global educational alliance"), at the bottom of Our schools, and on
+  the Alliance page, so all three always list the same institutions. A note under it repeats that names are namesakes
+  only and that GAU is not an accredited university.
+- Wording that no longer fitted was updated: the home page now counts 15 educational institutions and says six of them
+  offer courses online today (was "six universities and schools"); Our schools is now "Six schools, one alliance";
+  the Alliance page no longer says the six schools are the whole alliance; the menu links read "All schools with
+  courses" and "All our institutions".
+- QA: new check that all institutions are listed on the home, schools and alliance pages.
+
 ## 16 Dec 2026: AI disclaimer on the homepage
 
 - At Dr. Davidson's request, the last line of the homepage now reads, word for word: "Some courses on this site were
