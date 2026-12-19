@@ -6,11 +6,13 @@ import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
 import { getInstitutions, getSchools, isConfirmedRelationship, relationshipLabel } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Institutions",
   description: "GAU's schools, and any outside institutions GAU has a documented relationship with.",
-};
+  path: "/institutions/",
+});
 
 export default function InstitutionsPage() {
   const schools = getSchools();

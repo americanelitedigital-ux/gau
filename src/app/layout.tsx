@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StagingBanner } from "@/components/staging-banner";
 import { getSchools, home, site } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
+import { shareDefaults } from "@/lib/seo";
 
 // "Ask GAU" (backend B6): "basic" (free search), "on" (AI), "test" or "off"; set by the build, see server/assistant.mjs
 const assistantMode = process.env.NEXT_PUBLIC_ASSISTANT;
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://globalallieduniversities.com"),
   title: { default: site.brand.name, template: `%s · ${site.brand.name}` },
   description: "Online, non-degree professional courses. Enrollment and payment take place on Kajabi and Thinkific.",
+  // Link previews for pages without their own (each page normally sets its own with pageMeta in src/lib/seo.ts)
+  ...shareDefaults,
   // Staging builds tell search engines not to index anything
   robots: isStaging ? { index: false, follow: false } : undefined,
 };

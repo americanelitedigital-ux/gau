@@ -10,6 +10,7 @@ import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
 import { about, getCourse, getMediaSlot, getPage, getPages, getSchool, site, type PageLink } from "@/lib/content";
 import { inquiryHref } from "@/lib/inquiry";
+import { pageMeta } from "@/lib/seo";
 
 // One template for the pages in content/pages.json (from the client's 60-page content package, 13 Dec 2026).
 // Only approved pages are built for the live site; pending ones appear on preview builds with a review tag.
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[page]">): Promise<Metadata> {
   const p = getPage((await params).page);
-  return p ? { title: p.title, description: p.description } : {};
+  return p ? pageMeta({ title: p.title, description: p.description, path: `/${p.slug}/` }) : {};
 }
 
 export default async function ContentPage({ params }: PageProps<"/[page]">) {

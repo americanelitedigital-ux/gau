@@ -8,11 +8,13 @@ import { ImageSlot } from "@/components/image-slot";
 import { LinkedText } from "@/components/linked-text";
 import { faq, getCourses, platformLabel, site } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Admissions and enrollment",
   description: "How enrollment works, what you receive, and the exchange policy.",
-};
+  path: "/admissions/",
+});
 
 export default function AdmissionsPage() {
   const steps = site.enrollmentSteps;

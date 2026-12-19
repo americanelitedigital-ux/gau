@@ -6,11 +6,13 @@ import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { getCourses, getSchool } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free education",
   description: "GAU courses you can take without paying, and where to go next.",
-};
+  path: "/free-education/",
+});
 
 // Page 15 of the client's site plan (13 Dec 2026). Lists every approved course priced at $0, so it grows by itself
 // when GAU adds free courses.

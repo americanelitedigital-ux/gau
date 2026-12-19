@@ -12,6 +12,7 @@ import { coursesForSchool, getSchool, getSchools, platformLabel, site } from "@/
 import { formatPrice } from "@/lib/format";
 import { accentVars, schoolStyle } from "@/lib/school-style";
 import { isStaging } from "@/lib/site-mode";
+import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -24,7 +25,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/schools/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const school = getSchool(slug);
-  return school ? { title: school.name, description: school.profile.overview ?? `Profile, programs and courses of ${school.name}.` } : {};
+  return school
+    ? pageMeta({ title: school.name, description: school.profile.overview ?? `Profile, programs and courses of ${school.name}.`, path: `/schools/${school.slug}/` })
+    : {};
 }
 
 const SECTIONS = [

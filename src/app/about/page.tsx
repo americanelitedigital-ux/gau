@@ -6,11 +6,13 @@ import { ImageSlot } from "@/components/image-slot";
 import { Monogram } from "@/components/monogram";
 import { PageHero } from "@/components/page-hero";
 import { about, coursesForSchool, getCourses, getSchools, home, site } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: "Our mission, the Lion Pride Leadership Philosophy, our founder, and what Global Allied Universities is and is not.",
-};
+  path: "/about/",
+});
 
 // Text: who we are, mission, vision and educational philosophy come from content/home.json (the client's text of
 // 13 Dec 2026); everything else from content/about.json (GAU's own published wording).

@@ -5,11 +5,13 @@ import { DisclosurePanel } from "@/components/disclosure";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { coursesForSchool, getCourses, getSchool, getSchools } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Course catalog",
   description: "Search and filter every course by school and price.",
-};
+  path: "/courses/",
+});
 
 export default function CatalogPage() {
   const courses = getCourses().map((c) => toSummary(c, getSchool(c.schoolSlug)?.name ?? null));

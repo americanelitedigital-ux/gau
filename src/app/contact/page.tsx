@@ -7,11 +7,13 @@ import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
 import { inquiryHref } from "@/lib/inquiry";
 import { isStaging } from "@/lib/site-mode";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: `How to reach ${site.brand.name}: email, phone and the contact form.`,
-};
+  path: "/contact/",
+});
 
 // The form is shown on the public site only once it really delivers messages (Brevo connected and
 // NEXT_PUBLIC_CONTACT_FORM=live set on Vercel; see docs/BACKEND-PLAN.md). Staging always shows it, in test mode.

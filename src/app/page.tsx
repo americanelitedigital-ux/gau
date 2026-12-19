@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CourseCard, toSummary } from "@/components/course-card";
@@ -22,6 +23,7 @@ import { SchoolCard } from "@/components/school-card";
 import { SlotCarousel } from "@/components/slot-carousel";
 import { TrackTabs, type Track } from "@/components/track-tabs";
 import { formatPrice } from "@/lib/format";
+import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 import { schoolStyle } from "@/lib/school-style";
 import { coursesForSchool, getCourses, getSchool, getSchools, getTopicFamilies, home, site } from "@/lib/content";
 
@@ -57,6 +59,32 @@ const GALLERY = [
 function numberWord(n: number): string {
   const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
   return words[n] ?? String(n);
+}
+
+export const metadata: Metadata = pageMeta({ description: home().intro, path: "/" });
+
+/** Who GAU is, for search engines: only facts already shown on this site (name, address, logo, email, phone). */
+function organizationData() {
+  const s = site;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      name: s.brand.name,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon.png`,
+      description: home().intro,
+      email: s.contact.email,
+      telephone: s.contact.phone,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: s.brand.name,
+      url: `${SITE_URL}/`,
+      potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/courses/?q={search_term_string}`, "query-input": "required name=search_term_string" },
+    },
+  ];
 }
 
 export default function HomePage() {
@@ -159,6 +187,7 @@ export default function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationData()) }} />
       {/* ---------------- Hero: GAU's promise, the three calls to action, search, and the offerings at a glance ---------------- */}
       <section className="bg-hero-light relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />

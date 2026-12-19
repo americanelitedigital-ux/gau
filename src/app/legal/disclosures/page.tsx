@@ -5,11 +5,13 @@ import { PolicyNav } from "@/components/policy-nav";
 import { ReviewTag } from "@/components/review";
 import { getAllDisclosures } from "@/lib/content";
 import { assertPublishable, isStaging } from "@/lib/site-mode";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Disclosures",
   description: "Accreditation status, credit, results and exchange terms. Please read before you enroll.",
-};
+  path: "/legal/disclosures/",
+});
 
 // The footer notice repeats others in one line, so it is not listed again here
 const ORDER = ["transparency", "namesake", "bppe", "no-credit", "certificate", "results", "educational", "health", "skills-only", "author", "exchange"];

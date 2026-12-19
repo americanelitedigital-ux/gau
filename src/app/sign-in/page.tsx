@@ -4,11 +4,13 @@ import { Monogram } from "@/components/monogram";
 import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Student sign-in",
   description: "Find the right sign-in page for the platform where you enrolled.",
-};
+  path: "/sign-in/",
+});
 
 export default function SignInPage() {
   const options = [

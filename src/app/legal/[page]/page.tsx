@@ -6,6 +6,7 @@ import { PolicyNav } from "@/components/policy-nav";
 import { ReviewTag } from "@/components/review";
 import { getLegalPage, legalPageIds } from "@/lib/content";
 import { isStaging } from "@/lib/site-mode";
+import { pageMeta } from "@/lib/seo";
 
 // Terms, Privacy, Refunds and Accessibility, from content/legal.json. Disclosures has its own page.
 export const dynamicParams = false;
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/legal/[page]">): Promise<Metadata> {
   const { page } = await params;
   const p = getLegalPage(page);
-  return p ? { title: p.title, description: p.lead } : {};
+  return p ? pageMeta({ title: p.title, description: p.lead, path: `/legal/${page}/` }) : {};
 }
 
 export default async function LegalPage({ params }: PageProps<"/legal/[page]">) {

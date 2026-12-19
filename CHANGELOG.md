@@ -1,5 +1,18 @@
 # Changelog
 
+## 20 Dec 2026: link previews, search-engine basics and the enroll-button check
+
+- Link previews: every page now tells WhatsApp, LinkedIn, Facebook and X its title, description and address, with a
+  GAU share picture (`public/og/gau-share.png`, made by `npm run og-image` from the approved seal and the client's
+  tagline). Built with `pageMeta()` in `src/lib/seo.ts`.
+- Search engines: each page names its own canonical address. The home page describes GAU (name, address, logo,
+  email, phone: facts already on the site) and the catalog search; each course page describes its course (name,
+  description, school, price, online, where to enroll).
+- `npm run enroll:check`: read-only check that every Enroll button lands on the right page (the Thinkific course page,
+  or a Kajabi checkout at the course's price). Report in `qa-report/enroll/`. First run: 142 of 143 correct; the Kajabi
+  offer for "Purpose, Peace, and the Lion Leader Life" answers 404 (not changed here: it needs a decision).
+- QA: new check for the preview tags, canonical addresses and structured data.
+
 ## 20 Dec 2026: GAU's family of 15 institutions
 
 - New section "Global Allied Educational Institutions" from the client's list of 20 Dec 2026: 15 educational

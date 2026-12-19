@@ -8,11 +8,13 @@ import { ReviewTag } from "@/components/review";
 import { coursesForSchool, getCourses, getSchools, getTopicFamilies } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 import { schoolStyle } from "@/lib/school-style";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Programs",
   description: "Core topics and the audience versions each one is offered in, plus every school's programs.",
-};
+  path: "/programs/",
+});
 
 // Short audience labels for the version chips
 const AUDIENCE: Record<string, string> = {

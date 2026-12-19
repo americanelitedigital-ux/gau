@@ -323,6 +323,30 @@ await check("Homepage ends with Dr. Davidson's AI disclaimer in font size 9", as
   if (last.size !== "12px") throw new Error(`font size ${last.size}, expected 9pt (12px)`);
   return "9pt";
 });
+await check("Link previews and canonical addresses: each page has its own", async () => {
+  const course = JSON.parse(readFileSync(path.join(root, "content", "courses.json"), "utf8")).courses[0].slug;
+  const paths = ["/", "/about/", "/schools/", "/schools/aeu/", "/alliance/", "/legal/privacy/", `/courses/${course}/`];
+  for (const p of paths) {
+    await desk.goto(BASE + p, { waitUntil: "domcontentloaded" });
+    const head = await desk.evaluate(() => {
+      const m = (sel) => document.querySelector(sel)?.getAttribute("content") ?? document.querySelector(sel)?.getAttribute("href") ?? null;
+      return { canonical: m('link[rel="canonical"]'), url: m('meta[property="og:url"]'), title: m('meta[property="og:title"]'), image: m('meta[property="og:image"]'), card: m('meta[name="twitter:card"]'), title2: document.title };
+    });
+    const want = "https://globalallieduniversities.com" + p;
+    if (head.canonical !== want || head.url !== want) throw new Error(`${p}: canonical ${head.canonical}, og:url ${head.url}`);
+    if (!head.title || !head.image?.endsWith("/og/gau-share.png") || head.card !== "summary_large_image") throw new Error(`${p}: preview tags missing`);
+  }
+  const img = await desk.request.get(BASE + "/og/gau-share.png");
+  if (img.status() !== 200) throw new Error(`share image answered ${img.status()}`);
+  // Structured data: GAU on the home page, the course on a course page
+  await desk.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  const org = JSON.parse(await desk.locator('script[type="application/ld+json"]').first().textContent());
+  if (org[0]["@type"] !== "EducationalOrganization") throw new Error("no organization data on the home page");
+  await desk.goto(BASE + `/courses/${course}/`, { waitUntil: "domcontentloaded" });
+  const c = JSON.parse(await desk.locator('script[type="application/ld+json"]').first().textContent());
+  if (c["@type"] !== "Course" || !c.offers?.url) throw new Error("no course data on the course page");
+  return `${paths.length} pages`;
+});
 await check("All GAU institutions are listed the same way on the home, schools and alliance pages", async () => {
   const groups = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).structure.groups;
   const names = groups.flatMap((g) => g.items.map((i) => i.name));

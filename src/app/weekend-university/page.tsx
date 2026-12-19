@@ -5,11 +5,13 @@ import { DisclosurePanel } from "@/components/disclosure";
 import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { getCourses, getSchool, home, site } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Weekend University",
   description: "GAU's weekend intensive programs: online, self-paced, with a certificate of completion.",
-};
+  path: "/weekend-university/",
+});
 
 // Page 16 of the client's site plan (13 Dec 2026). The programs listed are the weekend intensives on sale today.
 export default function WeekendUniversityPage() {

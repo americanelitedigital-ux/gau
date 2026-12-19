@@ -6,14 +6,16 @@ import { ImageSlot } from "@/components/image-slot";
 import { PageHero } from "@/components/page-hero";
 import { SlotCarousel } from "@/components/slot-carousel";
 import { about, getCourses } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 // Photo slider: licensed stock photos (content/media.json), illustrative only; they never stand for GAU's own students
 const STUDY_PHOTOS = ["learn-notes", "learn-video-call", "learn-tutorial", "learn-window", "learn-senior", "learn-apply"];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Online learning",
   description: "How GAU courses are delivered today, and what you need to take one.",
-};
+  path: "/online-learning/",
+});
 
 export default function OnlineLearningPage() {
   const courses = getCourses();

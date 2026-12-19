@@ -11,6 +11,7 @@ import { ReviewTag } from "@/components/review";
 import { enrollUrl, FLAGS, formatPrice, getCourse, getCourses, getSchool, otherVersions, platformLabel, site } from "@/lib/content";
 import { accentVars } from "@/lib/school-style";
 import { isStaging } from "@/lib/site-mode";
+import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 
 // One page per course in content/courses.json, built ahead of time. Unknown addresses show the 404 page.
 export const dynamicParams = false;
@@ -25,10 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const { slug } = await params;
   const course = getCourse(slug);
   if (!course) return {};
-  return {
+  return pageMeta({
     title: course.title,
     description: course.description ?? `${course.format}. ${formatPrice(course.priceUsd)}, enrollment on ${platformLabel(course.platform)}.`,
-  };
+    path: `/courses/${course.slug}/`,
+  });
 }
 
 export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {
@@ -64,8 +66,23 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       : []),
   ];
 
+  // For search engines: only what this page shows (name, description, school, price, online, where to enroll)
+  const description = course.description ?? `${course.format}. ${formatPrice(course.priceUsd)}, enrollment on ${platformLabel(course.platform)}.`;
+  const courseData = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description,
+    url: `${SITE_URL}/courses/${course.slug}/`,
+    provider: { "@type": "Organization", name: school?.name ?? site.brand.name, url: `${SITE_URL}/schools/${course.schoolSlug}/` },
+    isAccessibleForFree: course.priceUsd === 0,
+    offers: { "@type": "Offer", category: course.priceUsd === 0 ? "Free" : "Paid", price: course.priceUsd, priceCurrency: "USD", url: enrollUrl(course) },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online" },
+  };
+
   return (
     <div style={accentVars(course.schoolSlug)}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(courseData) }} />
       {/* Hero band */}
       <section className="bg-hero-light relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />

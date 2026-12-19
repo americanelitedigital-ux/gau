@@ -7,11 +7,13 @@ import { PageHero } from "@/components/page-hero";
 import { ReviewTag } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
 import { coursesForSchool, getSchools } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Our schools",
   description: "The Global Allied Universities schools that offer courses online today, the audience each one serves, and all 15 GAU institutions.",
-};
+  path: "/schools/",
+});
 
 // The client's site plan lists universities, academies and institutes separately. Each school is placed by its own name.
 const KINDS = [
