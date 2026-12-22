@@ -112,6 +112,18 @@
       }
     ]
   },
+  "gallery": {
+    "requested": "Dr. Davidson’s message of 22 Dec 2026 (WhatsApp, relayed by Zaka): the text for the Illustration Gallery, used word for word. The last paragraph is the disclaimer; it is shown directly under the pictures.",
+    "eyebrow": "Illustration gallery",
+    "brand": "Global Allied Universities",
+    "heading": "A Vision of Excellence. An Imagination Without Boundaries.",
+    "paragraphs": [
+      "This Illustration Gallery is inspired by the imagination and vision of our Founding Dean, Professor Daniel Shane Davidson. These artistic representations demonstrate what Global Allied Universities stand for: A better world through academic excellence, intellectual ingenuity, scientific discovery, technological innovation, medical advancement, ethical leadership, human prosperity, planetary healing, balanced global ecosystem, and world peace.",
+      "Each image reflects our dean’s vision of educational institutions where tradition embrace innovation, knowledge empower humanity, and education transcend geographical boundaries.",
+      "Rooted in Global Excellence. Inspired by Global Progress. Dedicated to the Betterment of Humanity, Global Allied Universities is committed to bringing the best of academic leaders together globally to create a three-hundred degrees winning situation wherein the students win, the academic institutions win, and the world wins."
+    ],
+    "disclaimer": "These conceptual artistic renderings represent the university’s educational philosophy and aspirations, rather than existing physical campus facilities. Global Allied Universities currently operate online."
+  },
   "alliance": {
     "heading": "Our global educational alliance",
     "objective": "Our objective is to create an interconnected global educational ecosystem that makes practical knowledge accessible across geographical, cultural, and socioeconomic boundaries."

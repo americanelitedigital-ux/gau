@@ -127,6 +127,19 @@ collections:
                     fields:
                       - { label: Area label (optional), name: label, widget: string, required: false }
                       - { label: Name, name: name, widget: string }
+          - label: Illustration gallery (text above and below the pictures)
+            name: gallery
+            widget: object
+            fields:
+              - { label: Requested by, name: requested, widget: text, required: false }
+              - { label: Small heading, name: eyebrow, widget: string }
+              - { label: Name above the heading, name: brand, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - { label: Disclaimer under the pictures, name: disclaimer, widget: text }
           - label: Global educational alliance
             name: alliance
             widget: object

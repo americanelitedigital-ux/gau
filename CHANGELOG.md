@@ -1,5 +1,13 @@
 # Changelog
 
+## 22 Dec 2026: Dr. Davidson's text for the Illustration Gallery
+
+- The home page gallery now uses Dr. Davidson's text of 22 Dec 2026, word for word: "Global Allied Universities",
+  the heading "A Vision of Excellence. An Imagination Without Boundaries.", three paragraphs, and his disclaimer
+  ("These conceptual artistic renderings … currently operate online."), shown in a note directly under the pictures.
+  It replaces the earlier line "AI-generated illustrations of an imagined campus…". Each picture keeps its visible
+  "Illustration" tag. The text is in `content/home.json` (`gallery`), editable in the staff editor.
+
 ## 20 Dec 2026: link previews, search-engine basics and the enroll-button check
 
 - Link previews: every page now tells WhatsApp, LinkedIn, Facebook and X its title, description and address, with a

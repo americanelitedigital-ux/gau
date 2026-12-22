@@ -11,6 +11,7 @@ import {
   BuildingIcon,
   CheckCircle,
   ClockIcon,
+  InfoCircle,
   MonitorIcon,
   SearchIcon,
 } from "@/components/icons";
@@ -42,7 +43,8 @@ const TRACKS: { slug: string; label: string }[] = [
 const GOAL_ICONS = [BookIcon, ArrowUpRight, CheckCircle, AwardIcon, MonitorIcon, BuildingIcon];
 
 // Illustration gallery: the ten AI-generated campus illustrations supplied on 16 Dec 2026 (content/media.json).
-// Each keeps its visible "Illustration" tag, and the text above the slider says they are not real buildings.
+// Each keeps its visible "Illustration" tag. The text is Dr. Davidson's of 22 Dec 2026 (content/home.json, "gallery"); its
+// disclaimer (conceptual renderings, not real campus facilities; GAU operates online) sits directly under the slider.
 const GALLERY = [
   "gallery-bridge-hall",
   "gallery-observatory",
@@ -511,18 +513,22 @@ export default function HomePage() {
 
       {/* ---------------- Illustration gallery ---------------- */}
       <section aria-labelledby="gallery-heading" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="reveal grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-14">
-          <div className="min-w-0">
-            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              Illustration gallery
-            </p>
-            <h2 id="gallery-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
-              Imagine the <em>alliance</em>
-            </h2>
-          </div>
-          <p className="text-lg text-ink-muted lg:pb-1">
-            AI-generated illustrations of an imagined campus. They are not real buildings: GAU courses are taught online.
+        <div className="reveal">
+          <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+            {h.gallery.eyebrow}
           </p>
+          <p className="mt-4 font-display text-lg font-extrabold text-brand-ink">{h.gallery.brand}</p>
+          <h2 id="gallery-heading" className="mt-1 max-w-4xl text-4xl text-ink sm:text-5xl">
+            {h.gallery.heading}
+          </h2>
+          <div className="mt-6 grid gap-x-14 gap-y-4 text-lg text-ink-muted lg:grid-cols-2">
+            <p>{h.gallery.paragraphs[0]}</p>
+            <div className="space-y-4">
+              {h.gallery.paragraphs.slice(1).map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="mt-10">
           <SlotCarousel
@@ -532,6 +538,10 @@ export default function HomePage() {
             aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]"
           />
         </div>
+        <p className="mt-6 flex gap-3 rounded-2xl border-l-4 border-brand bg-paper-deep p-5 text-ink">
+          <InfoCircle className="mt-0.5 size-5 shrink-0 text-brand-ink" />
+          <span>{h.gallery.disclaimer}</span>
+        </p>
       </section>
 
       {/* ---------------- Mission and vision ---------------- */}
