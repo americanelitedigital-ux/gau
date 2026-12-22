@@ -1,0 +1,788 @@
+{
+  "status": "approved",
+  "approval": {
+    "by": "Zaka, for Dr. Davidson",
+    "on": "2026-12-23",
+    "basis": "Master prompt of 23 Dec 2026: use all supplied images in the gallery. Pictures from Dr. Davidson's four WhatsApp folders of 22 Dec 2026."
+  },
+  "source": "All 110 different pictures in the four folders, plus the ten of 16 Dec 2026. Every picture is an AI-generated illustration of an imagined campus and carries a visible tag. Not supplied at full size, only as small thumbnails in screenshots: Engineering Plaza and Women Pioneers Garden. Files are made by npm run gallery.",
+  "tag": "AI illustration",
+  "chapters": [
+    {
+      "id": "grand-halls",
+      "title": "Grand Halls",
+      "names": "Descriptive names written for the website; the pictures came without names",
+      "items": [
+        {
+          "id": "hillside-campus-at-dusk",
+          "name": "Hillside Campus at Dusk",
+          "file": "gallery/hillside-campus-at-dusk",
+          "alt": "Illustration of an imagined campus: a hillside campus at dusk with stone halls, a clock tower, a stream and an iron gate"
+        },
+        {
+          "id": "misty-lakeside-campus",
+          "name": "Misty Lakeside Campus",
+          "file": "gallery/misty-lakeside-campus",
+          "alt": "Illustration of an imagined campus: grey stone towers above a misty lake with an arched bridge"
+        },
+        {
+          "id": "grand-gate-and-long-garden",
+          "name": "Grand Gate and Long Garden",
+          "file": "gallery/grand-gate-and-long-garden",
+          "alt": "Illustration of an imagined campus: a carved stone gateway opening on a long reflecting pool between Gothic halls"
+        },
+        {
+          "id": "domed-hall-and-garden-path",
+          "name": "Domed Hall and Garden Path",
+          "file": "gallery/domed-hall-and-garden-path",
+          "alt": "Illustration of an imagined campus: a domed blue-stone hall with a garden path and fountain"
+        },
+        {
+          "id": "domed-hall-and-armillary-fountain",
+          "name": "Domed Hall and Armillary Fountain",
+          "file": "gallery/domed-hall-and-armillary-fountain",
+          "alt": "Illustration of an imagined campus: a domed marble entrance with an armillary sphere fountain"
+        },
+        {
+          "id": "stone-hall-in-autumn",
+          "name": "Stone Hall in Autumn",
+          "file": "gallery/stone-hall-in-autumn",
+          "alt": "Illustration of an imagined campus: a grey stone hall with a white portico among autumn trees"
+        },
+        {
+          "id": "gothic-bell-tower-hall",
+          "name": "Gothic Bell Tower Hall",
+          "file": "gallery/gothic-bell-tower-hall",
+          "alt": "Illustration of an imagined campus: a Gothic hall with a central bell tower"
+        },
+        {
+          "id": "marble-colonnade-and-eagle-pool",
+          "name": "Marble Colonnade and Eagle Pool",
+          "file": "gallery/marble-colonnade-and-eagle-pool",
+          "alt": "Illustration of an imagined campus: a golden marble colonnade behind a bronze eagle and a lily pool"
+        },
+        {
+          "id": "brick-tower-and-eagle-globe",
+          "name": "Brick Tower and Eagle Globe",
+          "file": "gallery/brick-tower-and-eagle-globe",
+          "alt": "Illustration of an imagined campus: a tall brick tower behind a bronze eagle on a globe"
+        },
+        {
+          "id": "domed-rotunda",
+          "name": "Domed Rotunda",
+          "file": "gallery/domed-rotunda",
+          "alt": "Illustration of an imagined campus: a white domed rotunda between red-brick wings"
+        },
+        {
+          "id": "red-sandstone-towers",
+          "name": "Red Sandstone Towers",
+          "file": "gallery/red-sandstone-towers",
+          "alt": "Illustration of an imagined campus: a red sandstone hall with round towers and a great arch"
+        },
+        {
+          "id": "timber-lodge-in-the-pines",
+          "name": "Timber Lodge in the Pines",
+          "file": "gallery/timber-lodge-in-the-pines",
+          "alt": "Illustration of an imagined campus: a timber and stone lodge among pine trees"
+        },
+        {
+          "id": "crescent-hall",
+          "name": "Crescent Hall",
+          "file": "gallery/crescent-hall",
+          "alt": "Illustration of an imagined campus: a white cupola hall with curving wings"
+        },
+        {
+          "id": "white-marble-hall",
+          "name": "White Marble Hall",
+          "file": "gallery/white-marble-hall",
+          "alt": "Illustration of an imagined campus: a white marble hall above a terraced fountain"
+        },
+        {
+          "id": "reflecting-pool-front-view",
+          "name": "Reflecting Pool, Front View",
+          "file": "gallery/reflecting-pool-front-view",
+          "alt": "Illustration of an imagined campus: a red-brick hall with navy banners across a reflecting pool"
+        },
+        {
+          "id": "reflecting-pool-garden-view",
+          "name": "Reflecting Pool, Garden View",
+          "file": "gallery/reflecting-pool-garden-view",
+          "alt": "Illustration of an imagined campus: the same brick hall seen from the garden beside the pool"
+        },
+        {
+          "id": "brick-hall-with-the-open-book",
+          "name": "Brick Hall with the Open Book",
+          "file": "gallery/brick-hall-with-the-open-book",
+          "alt": "Illustration of an imagined campus: a brick hall with navy banners and an open-book sculpture"
+        },
+        {
+          "id": "brick-hall-with-the-open-book-front-view",
+          "name": "Brick Hall with the Open Book, Front View",
+          "file": "gallery/brick-hall-with-the-open-book-front-view",
+          "alt": "Illustration of an imagined campus: a brick hall seen from the front with an open-book sculpture"
+        },
+        {
+          "id": "brick-hall-and-curved-colonnade",
+          "name": "Brick Hall and Curved Colonnade",
+          "file": "gallery/brick-hall-and-curved-colonnade",
+          "alt": "Illustration of an imagined campus: a brick hall joined to a curved white colonnade"
+        },
+        {
+          "id": "gothic-hall-with-green-spires",
+          "name": "Gothic Hall with Green Spires",
+          "file": "gallery/gothic-hall-with-green-spires",
+          "alt": "Illustration of an imagined campus: a grey Gothic hall with green copper spires"
+        },
+        {
+          "id": "green-copper-domes-and-bronze-tree",
+          "name": "Green Copper Domes and Bronze Tree",
+          "file": "gallery/green-copper-domes-and-bronze-tree",
+          "alt": "Illustration of an imagined campus: a stone hall with green copper domes and a bronze tree sculpture"
+        },
+        {
+          "id": "clock-tower-and-the-turning-pages",
+          "name": "Clock Tower and the Turning Pages",
+          "file": "gallery/clock-tower-and-the-turning-pages",
+          "alt": "Illustration of an imagined campus: a clock tower hall with a sculpture of turning book pages"
+        },
+        {
+          "id": "globe-in-open-hands",
+          "name": "Globe in Open Hands",
+          "file": "gallery/globe-in-open-hands",
+          "alt": "Illustration of an imagined campus: a columned hall with a bronze globe held in two hands"
+        },
+        {
+          "id": "quill-court",
+          "name": "Quill Court",
+          "file": "gallery/quill-court",
+          "alt": "Illustration of an imagined campus: a limestone hall with a bronze quill sculpture"
+        },
+        {
+          "id": "star-court",
+          "name": "Star Court",
+          "file": "gallery/star-court",
+          "alt": "Illustration of an imagined campus: an arcaded cream hall with a silver star sculpture"
+        },
+        {
+          "id": "desert-adobe-hall",
+          "name": "Desert Adobe Hall",
+          "file": "gallery/desert-adobe-hall",
+          "alt": "Illustration of an imagined campus: an adobe hall with desert plants and red cliffs behind"
+        },
+        {
+          "id": "brick-hall-with-the-sundial-garden-view",
+          "name": "Brick Hall with the Sundial, Garden View",
+          "file": "gallery/brick-hall-with-the-sundial-garden-view",
+          "alt": "Illustration of an imagined campus: a brick hall under tall trees with a stone sundial"
+        },
+        {
+          "id": "brick-hall-with-the-sundial",
+          "name": "Brick Hall with the Sundial",
+          "file": "gallery/brick-hall-with-the-sundial",
+          "alt": "Illustration of an imagined campus: a brick hall seen from the front with a stone sundial"
+        },
+        {
+          "id": "white-columns-and-the-torch",
+          "name": "White Columns and the Torch",
+          "file": "gallery/white-columns-and-the-torch",
+          "alt": "Illustration of an imagined campus: a white-columned hall beside a bronze figure holding a torch"
+        },
+        {
+          "id": "white-colonial-hall",
+          "name": "White Colonial Hall",
+          "file": "gallery/white-colonial-hall",
+          "alt": "Illustration of an imagined campus: a white colonial hall with green shutters and arcades"
+        },
+        {
+          "id": "art-deco-tower",
+          "name": "Art Deco Tower",
+          "file": "gallery/art-deco-tower",
+          "alt": "Illustration of an imagined campus: a cream art deco tower with a winged bronze figure"
+        },
+        {
+          "id": "grand-entrance-plaza",
+          "name": "Grand Entrance Plaza",
+          "file": "gallery/grand-entrance-plaza",
+          "alt": "Illustration of an imagined campus: a grand plaza with statues, fountains and a dark marble sign"
+        },
+        {
+          "id": "curved-portico-hall",
+          "name": "Curved Portico Hall",
+          "file": "gallery/curved-portico-hall",
+          "alt": "Illustration of an imagined campus: a brick hall with a curved white portico and navy banners"
+        },
+        {
+          "id": "brick-hall-with-the-quill",
+          "name": "Brick Hall with the Quill",
+          "file": "gallery/brick-hall-with-the-quill",
+          "alt": "Illustration of an imagined campus: a brick hall with arcades and a bronze quill sculpture"
+        },
+        {
+          "id": "brick-hall-with-the-quill-garden-view",
+          "name": "Brick Hall with the Quill, Garden View",
+          "file": "gallery/brick-hall-with-the-quill-garden-view",
+          "alt": "Illustration of an imagined campus: an arcaded brick hall seen from the garden, with a bronze quill"
+        },
+        {
+          "id": "brick-hall-with-the-seated-scholar",
+          "name": "Brick Hall with the Seated Scholar",
+          "file": "gallery/brick-hall-with-the-seated-scholar",
+          "alt": "Illustration of an imagined campus: a brick hall with a bronze statue of a seated scholar"
+        },
+        {
+          "id": "brick-hall-with-the-seated-scholar-garden-view",
+          "name": "Brick Hall with the Seated Scholar, Garden View",
+          "file": "gallery/brick-hall-with-the-seated-scholar-garden-view",
+          "alt": "Illustration of an imagined campus: a brick hall under tall trees with a seated scholar statue"
+        },
+        {
+          "id": "brick-hall-with-the-armillary-sphere",
+          "name": "Brick Hall with the Armillary Sphere",
+          "file": "gallery/brick-hall-with-the-armillary-sphere",
+          "alt": "Illustration of an imagined campus: a brick hall with a bronze armillary sphere"
+        },
+        {
+          "id": "white-hall-and-eagle-garden",
+          "name": "White Hall and Eagle Garden",
+          "file": "gallery/white-hall-and-eagle-garden",
+          "alt": "Illustration of an imagined campus: a white columned hall above a round garden with a bronze eagle"
+        },
+        {
+          "id": "bell-court",
+          "name": "Bell Court",
+          "file": "gallery/bell-court",
+          "alt": "Illustration of an imagined campus: a brick hall with a white steeple and a bronze bell"
+        },
+        {
+          "id": "autumn-bell-hall",
+          "name": "Autumn Bell Hall",
+          "file": "gallery/autumn-bell-hall",
+          "alt": "Illustration of an imagined campus: a brick hall framed by red autumn leaves, with a bronze bell"
+        },
+        {
+          "id": "spanish-mission-hall",
+          "name": "Spanish Mission Hall",
+          "file": "gallery/spanish-mission-hall",
+          "alt": "Illustration of an imagined campus: a white Spanish-style hall with twin bell towers and palms"
+        }
+      ]
+    },
+    {
+      "id": "campus-and-grounds",
+      "title": "Campus and Grounds",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "evening-monument-promenade",
+          "name": "Evening Monument Promenade",
+          "file": "gallery/evening-monument-promenade",
+          "alt": "Illustration of an imagined campus: bronze statues and lamps along a promenade at nightfall"
+        },
+        {
+          "id": "peace-and-humanity-garden",
+          "name": "Peace and Humanity Garden",
+          "file": "gallery/peace-and-humanity-garden",
+          "alt": "Illustration of an imagined campus: a bronze dove, a globe held in hands and a reflecting pool"
+        },
+        {
+          "id": "technology-and-innovation-garden",
+          "name": "Technology and Innovation Garden",
+          "file": "gallery/technology-and-innovation-garden",
+          "alt": "Illustration of an imagined campus: bronze statues of inventors around a round fountain"
+        },
+        {
+          "id": "grand-american-heritage-plaza",
+          "name": "Grand American Heritage Plaza",
+          "file": "gallery/grand-american-heritage-plaza",
+          "alt": "Illustration of an imagined campus: two bronze statesmen beside a fountain and flags"
+        },
+        {
+          "id": "space-exploration-plaza",
+          "name": "Space Exploration Plaza",
+          "file": "gallery/space-exploration-plaza",
+          "alt": "Illustration of an imagined campus: a bronze astronaut and a rocket monument by the water"
+        },
+        {
+          "id": "founding-fathers-rose-garden",
+          "name": "Founding Fathers Rose Garden",
+          "file": "gallery/founding-fathers-rose-garden",
+          "alt": "Illustration of an imagined campus: bronze statesmen among red roses under old trees"
+        },
+        {
+          "id": "american-wildlife-garden",
+          "name": "American Wildlife Garden",
+          "file": "gallery/american-wildlife-garden",
+          "alt": "Illustration of an imagined campus: a bronze bison, eagle and elk around a stream"
+        },
+        {
+          "id": "public-service-memorial",
+          "name": "Public Service Memorial",
+          "file": "gallery/public-service-memorial",
+          "alt": "Illustration of an imagined campus: a bronze group of public servants on a carved base"
+        },
+        {
+          "id": "knowledge-garden",
+          "name": "Knowledge Garden",
+          "file": "gallery/knowledge-garden",
+          "alt": "Illustration of an imagined campus: marble and bronze scholars beside an open-book monument"
+        },
+        {
+          "id": "botanical-research-garden",
+          "name": "Botanical Research Garden",
+          "file": "gallery/botanical-research-garden",
+          "alt": "Illustration of an imagined campus: a glasshouse, a domed pavilion and a bronze botanist"
+        },
+        {
+          "id": "healing-courtyard",
+          "name": "Healing Courtyard",
+          "file": "gallery/healing-courtyard",
+          "alt": "Illustration of an imagined campus: bronze figures of care in a quiet planted courtyard"
+        },
+        {
+          "id": "innovation-plaza",
+          "name": "Innovation Plaza",
+          "file": "gallery/innovation-plaza",
+          "alt": "Illustration of an imagined campus: three bronze inventors around a fountain"
+        },
+        {
+          "id": "einstein-and-curie-science-walk",
+          "name": "Einstein and Curie Science Walk",
+          "file": "gallery/einstein-and-curie-science-walk",
+          "alt": "Illustration of an imagined campus: bronze statues of two scientists along a garden path"
+        },
+        {
+          "id": "grand-hall-of-american-heritage",
+          "name": "Grand Hall of American Heritage",
+          "file": "gallery/grand-hall-of-american-heritage",
+          "alt": "Illustration of an imagined campus: a long marble colonnade with bronze statues"
+        },
+        {
+          "id": "lion-pride-leadership-garden",
+          "name": "Lion Pride Leadership Garden",
+          "file": "gallery/lion-pride-leadership-garden",
+          "alt": "Illustration of an imagined campus: a bronze lion before a tiered fountain"
+        },
+        {
+          "id": "medical-discovery-garden",
+          "name": "Medical Discovery Garden",
+          "file": "gallery/medical-discovery-garden",
+          "alt": "Illustration of an imagined campus: a bronze doctor and child beside a fountain"
+        },
+        {
+          "id": "academic-lake-and-classical-bridge",
+          "name": "Academic Lake and Classical Bridge",
+          "file": "gallery/academic-lake-and-classical-bridge",
+          "alt": "Illustration of an imagined campus: a white arched bridge over a lake with swans"
+        },
+        {
+          "id": "philosophy-garden",
+          "name": "Philosophy Garden",
+          "file": "gallery/philosophy-garden",
+          "alt": "Illustration of an imagined campus: marble philosophers beside a pond and a rose arbor"
+        },
+        {
+          "id": "future-technology-garden",
+          "name": "Future Technology Garden",
+          "file": "gallery/future-technology-garden",
+          "alt": "Illustration of an imagined campus: two bronze figures raising a glowing atom"
+        },
+        {
+          "id": "mathematical-discovery-courtyard",
+          "name": "Mathematical Discovery Courtyard",
+          "file": "gallery/mathematical-discovery-courtyard",
+          "alt": "Illustration of an imagined campus: an arcaded courtyard with an armillary sphere"
+        },
+        {
+          "id": "liberty-bell-garden",
+          "name": "Liberty Bell Garden",
+          "file": "gallery/liberty-bell-garden",
+          "alt": "Illustration of an imagined campus: a bronze bell under a marble arch and an eagle fountain"
+        },
+        {
+          "id": "biomedicine-garden",
+          "name": "Biomedicine Garden",
+          "file": "gallery/biomedicine-garden",
+          "alt": "Illustration of an imagined campus: a bronze DNA helix rising above a fountain"
+        },
+        {
+          "id": "civic-justice-and-liberty-garden",
+          "name": "Civic Justice and Liberty Garden",
+          "file": "gallery/civic-justice-and-liberty-garden",
+          "alt": "Illustration of an imagined campus: bronze figures of justice and liberty by broad steps"
+        },
+        {
+          "id": "fountain-canal-garden",
+          "name": "Fountain Canal Garden",
+          "file": "gallery/fountain-canal-garden",
+          "alt": "Illustration of an imagined campus: a long fountain canal seen from a marble balustrade"
+        },
+        {
+          "id": "amelia-earhart-aviation-garden",
+          "name": "Amelia Earhart Aviation Garden",
+          "file": "gallery/amelia-earhart-aviation-garden",
+          "alt": "Illustration of an imagined campus: a bronze aviator beside a propeller monument"
+        },
+        {
+          "id": "science-garden",
+          "name": "Science Garden",
+          "file": "gallery/science-garden",
+          "alt": "Illustration of an imagined campus: a giant bronze microscope beside a tree-lined walk"
+        },
+        {
+          "id": "astronomy-observatory-garden",
+          "name": "Astronomy Observatory Garden",
+          "file": "gallery/astronomy-observatory-garden",
+          "alt": "Illustration of an imagined campus: an observatory dome with a bronze telescope"
+        },
+        {
+          "id": "arts-garden-and-amphitheater",
+          "name": "Arts Garden and Amphitheater",
+          "file": "gallery/arts-garden-and-amphitheater",
+          "alt": "Illustration of an imagined campus: a garden amphitheater with bronze artists and a lyre"
+        }
+      ]
+    },
+    {
+      "id": "global-digital-university",
+      "title": "Global Digital University",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "global-welcome-atrium",
+          "name": "Global Welcome Atrium",
+          "file": "gallery/global-welcome-atrium",
+          "alt": "Illustration of an imagined campus: a glass atrium with a glowing world map"
+        },
+        {
+          "id": "digital-gateway",
+          "name": "Digital Gateway",
+          "file": "gallery/digital-gateway",
+          "alt": "Illustration of an imagined campus: a glowing entrance hall with a world map"
+        },
+        {
+          "id": "global-connections-gallery",
+          "name": "Global Connections Gallery",
+          "file": "gallery/global-connections-gallery",
+          "alt": "Illustration of an imagined campus: two people walking along a glass gallery"
+        },
+        {
+          "id": "virtual-admissions",
+          "name": "Virtual Admissions",
+          "file": "gallery/virtual-admissions",
+          "alt": "Illustration of an imagined campus: advisers at curved desks in a glass hall"
+        },
+        {
+          "id": "online-student-onboarding",
+          "name": "Online Student Onboarding",
+          "file": "gallery/online-student-onboarding",
+          "alt": "Illustration of an imagined campus: people using a row of touch screens"
+        },
+        {
+          "id": "university-information-center",
+          "name": "University Information Center",
+          "file": "gallery/university-information-center",
+          "alt": "Illustration of an imagined campus: two people at an information screen"
+        },
+        {
+          "id": "global-learning-network",
+          "name": "Global Learning Network",
+          "file": "gallery/global-learning-network",
+          "alt": "Illustration of an imagined campus: a circular hall around a glowing world map"
+        },
+        {
+          "id": "digital-student-lounge",
+          "name": "Digital Student Lounge",
+          "file": "gallery/digital-student-lounge",
+          "alt": "Illustration of an imagined campus: people talking on sofas at dusk"
+        }
+      ]
+    },
+    {
+      "id": "online-education-and-teaching",
+      "title": "Online Education and Teaching",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "virtual-lecture-theatre",
+          "name": "Virtual Lecture Theatre",
+          "file": "gallery/virtual-lecture-theatre",
+          "alt": "Illustration of an imagined campus: a speaker on stage before a seated audience"
+        },
+        {
+          "id": "professor-broadcast-studio",
+          "name": "Professor Broadcast Studio",
+          "file": "gallery/professor-broadcast-studio",
+          "alt": "Illustration of an imagined campus: a presenter at a desk in a broadcast studio"
+        },
+        {
+          "id": "interactive-seminar-room",
+          "name": "Interactive Seminar Room",
+          "file": "gallery/interactive-seminar-room",
+          "alt": "Illustration of an imagined campus: a seminar with people joining on screen"
+        },
+        {
+          "id": "leadership-masterclass",
+          "name": "Leadership Masterclass",
+          "file": "gallery/leadership-masterclass",
+          "alt": "Illustration of an imagined campus: a speaker before an evening audience"
+        },
+        {
+          "id": "global-webinar-theatre",
+          "name": "Global Webinar Theatre",
+          "file": "gallery/global-webinar-theatre",
+          "alt": "Illustration of an imagined campus: a presenter speaking to people on a video wall"
+        },
+        {
+          "id": "professional-course-production",
+          "name": "Professional Course Production",
+          "file": "gallery/professional-course-production",
+          "alt": "Illustration of an imagined campus: a studio camera filming a presenter"
+        },
+        {
+          "id": "virtual-classroom",
+          "name": "Virtual Classroom",
+          "file": "gallery/virtual-classroom",
+          "alt": "Illustration of an imagined campus: a class watching a presentation at long desks"
+        },
+        {
+          "id": "faculty-discussion-studio",
+          "name": "Faculty Discussion Studio",
+          "file": "gallery/faculty-discussion-studio",
+          "alt": "Illustration of an imagined campus: three people in discussion at a curved desk"
+        }
+      ]
+    },
+    {
+      "id": "technology-innovation-and-leadership",
+      "title": "Technology, Innovation and Leadership",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "ai-teaching-lab",
+          "name": "AI Teaching Lab",
+          "file": "gallery/ai-teaching-lab",
+          "alt": "Illustration of an imagined campus: an instructor helping at a screen of glowing networks"
+        },
+        {
+          "id": "data-science-lab",
+          "name": "Data Science Lab",
+          "file": "gallery/data-science-lab",
+          "alt": "Illustration of an imagined campus: two people studying charts on wide screens"
+        },
+        {
+          "id": "technology-innovation-hub",
+          "name": "Technology Innovation Hub",
+          "file": "gallery/technology-innovation-hub",
+          "alt": "Illustration of an imagined campus: people at tall transparent screens"
+        },
+        {
+          "id": "digital-research-library",
+          "name": "Digital Research Library",
+          "file": "gallery/digital-research-library",
+          "alt": "Illustration of an imagined campus: readers at long tables among lit shelves"
+        },
+        {
+          "id": "knowledge-archive",
+          "name": "Knowledge Archive",
+          "file": "gallery/knowledge-archive",
+          "alt": "Illustration of an imagined campus: a person at a touch screen beside a wall of records"
+        },
+        {
+          "id": "entrepreneurship-innovation-center",
+          "name": "Entrepreneurship Innovation Center",
+          "file": "gallery/entrepreneurship-innovation-center",
+          "alt": "Illustration of an imagined campus: a team around a glowing glass table"
+        },
+        {
+          "id": "business-strategy-simulation",
+          "name": "Business Strategy Simulation",
+          "file": "gallery/business-strategy-simulation",
+          "alt": "Illustration of an imagined campus: a group reviewing charts at a glass table"
+        },
+        {
+          "id": "digital-healthcare-leadership",
+          "name": "Digital Healthcare Leadership",
+          "file": "gallery/digital-healthcare-leadership",
+          "alt": "Illustration of an imagined campus: a presenter explaining a healthcare diagram"
+        },
+        {
+          "id": "lion-pride-leadership-learning",
+          "name": "Lion Pride Leadership Learning",
+          "file": "gallery/lion-pride-leadership-learning",
+          "alt": "Illustration of an imagined campus: a round-table meeting beside a bronze lion"
+        }
+      ]
+    },
+    {
+      "id": "executive-and-professional-development",
+      "title": "Executive and Professional Development",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "executive-boardroom",
+          "name": "Executive Boardroom",
+          "file": "gallery/executive-boardroom",
+          "alt": "Illustration of an imagined campus: a long boardroom table in the evening"
+        },
+        {
+          "id": "global-partnerships-room",
+          "name": "Global Partnerships Room",
+          "file": "gallery/global-partnerships-room",
+          "alt": "Illustration of an imagined campus: a meeting in a glass-walled room"
+        },
+        {
+          "id": "remote-faculty-collaboration",
+          "name": "Remote Faculty Collaboration",
+          "file": "gallery/remote-faculty-collaboration",
+          "alt": "Illustration of an imagined campus: a meeting with colleagues on a video wall"
+        },
+        {
+          "id": "digital-career-development",
+          "name": "Digital Career Development",
+          "file": "gallery/digital-career-development",
+          "alt": "Illustration of an imagined campus: a career conversation over a laptop"
+        },
+        {
+          "id": "entrepreneur-mentoring",
+          "name": "Entrepreneur Mentoring",
+          "file": "gallery/entrepreneur-mentoring",
+          "alt": "Illustration of an imagined campus: a mentor and an entrepreneur at a laptop"
+        }
+      ]
+    },
+    {
+      "id": "education-without-boundaries",
+      "title": "Education Without Boundaries",
+      "names": "Dr. Davidson's own names, from the list in his screenshots of 22 Dec 2026",
+      "items": [
+        {
+          "id": "online-student-home-study",
+          "name": "Online Student Home Study",
+          "file": "gallery/online-student-home-study",
+          "alt": "Illustration of an imagined campus: a learner watching a lesson at a home desk"
+        },
+        {
+          "id": "remote-executive-learning",
+          "name": "Remote Executive Learning",
+          "file": "gallery/remote-executive-learning",
+          "alt": "Illustration of an imagined campus: a professional studying above a city at dusk"
+        },
+        {
+          "id": "global-remote-learners",
+          "name": "Global Remote Learners",
+          "file": "gallery/global-remote-learners",
+          "alt": "Illustration of an imagined campus: a teacher greeting learners on a video wall"
+        },
+        {
+          "id": "accessible-online-education",
+          "name": "Accessible Online Education",
+          "file": "gallery/accessible-online-education",
+          "alt": "Illustration of an imagined campus: a learner in a wheelchair studying at a desk"
+        },
+        {
+          "id": "online-student-success",
+          "name": "Online Student Success",
+          "file": "gallery/online-student-success",
+          "alt": "Illustration of an imagined campus: a smiling learner completing a course"
+        },
+        {
+          "id": "digital-assessment-center",
+          "name": "Digital Assessment Center",
+          "file": "gallery/digital-assessment-center",
+          "alt": "Illustration of an imagined campus: people working at separate glass desks"
+        },
+        {
+          "id": "certification-gallery",
+          "name": "Certification Gallery",
+          "file": "gallery/certification-gallery",
+          "alt": "Illustration of an imagined campus: visitors looking at a displayed certificate"
+        },
+        {
+          "id": "virtual-graduation-studio",
+          "name": "Virtual Graduation Studio",
+          "file": "gallery/virtual-graduation-studio",
+          "alt": "Illustration of an imagined campus: a graduation host on stage before a video wall"
+        },
+        {
+          "id": "global-alumni-network",
+          "name": "Global Alumni Network",
+          "file": "gallery/global-alumni-network",
+          "alt": "Illustration of an imagined campus: three people talking beside a world map"
+        },
+        {
+          "id": "the-future-of-online-education",
+          "name": "The Future of Online Education",
+          "file": "gallery/the-future-of-online-education",
+          "alt": "Illustration of an imagined campus: a great atrium open to the sunset"
+        }
+      ]
+    },
+    {
+      "id": "first-collection",
+      "title": "The First Collection",
+      "names": "Descriptive names written for the website (16 Dec 2026)",
+      "items": [
+        {
+          "id": "first-hillside",
+          "name": "Terraced halls on a hillside",
+          "file": "illustrations/gau-campus-hillside",
+          "alt": "Illustration of an imagined campus: arcaded halls with the GAU seal, rising in terraces up a wooded hillside"
+        },
+        {
+          "id": "first-observatory",
+          "name": "Observatory at dusk",
+          "file": "illustrations/gau-campus-observatory",
+          "alt": "Illustration of an imagined campus: a domed observatory with the GAU seal under an evening sky"
+        },
+        {
+          "id": "first-bridge-hall",
+          "name": "A hall bridging the river",
+          "file": "illustrations/gau-campus-bridge-hall",
+          "alt": "Illustration of an imagined campus: a stone hall carrying the GAU seal, built on arches across a calm river"
+        },
+        {
+          "id": "first-conservatory",
+          "name": "Glasshouse and lily pond",
+          "file": "illustrations/gau-campus-conservatory",
+          "alt": "Illustration of an imagined campus: a domed glasshouse marked “Global Allied Universities” behind a lily pond and roses"
+        },
+        {
+          "id": "first-colonnade",
+          "name": "Colonnade around an old oak",
+          "file": "illustrations/gau-campus-colonnade",
+          "alt": "Illustration of an imagined campus: a circular colonnade with the GAU seal around an old oak tree, above a reflecting pool"
+        },
+        {
+          "id": "first-gothic-hall",
+          "name": "A hall with stained-glass windows",
+          "file": "illustrations/gau-campus-gothic-hall",
+          "alt": "Illustration of an imagined campus: a brick and stone hall with a tall stained-glass window and the GAU seal above its doorway"
+        },
+        {
+          "id": "first-amphitheatre",
+          "name": "Open-air amphitheatre",
+          "file": "illustrations/gau-campus-amphitheatre",
+          "alt": "Illustration of an imagined campus: an open-air amphitheatre with a pipe organ and a grand piano under an arch bearing the GAU seal"
+        },
+        {
+          "id": "first-glass-atrium",
+          "name": "Brick and glass atrium",
+          "file": "illustrations/gau-campus-glass-atrium",
+          "alt": "Illustration of an imagined campus: a brick building with a glass atrium, a large GAU seal and a bronze sculpture in the courtyard"
+        },
+        {
+          "id": "first-boathouse",
+          "name": "Boathouse on the lake",
+          "file": "illustrations/gau-campus-boathouse",
+          "alt": "Illustration of an imagined campus: a boathouse with the GAU seal on a misty lake, with rowing boats and swans"
+        },
+        {
+          "id": "first-clock-tower",
+          "name": "Clock tower and courtyard",
+          "file": "illustrations/gau-campus-clock-tower",
+          "alt": "Illustration of an imagined campus: a clock tower with the GAU seal beside an arcaded courtyard"
+        }
+      ]
+    }
+  ]
+}

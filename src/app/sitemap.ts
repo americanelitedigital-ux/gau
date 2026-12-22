@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/admissions/",
     "/online-learning/",
     "/about/",
+    "/gallery/",
     "/institutions/",
     "/sign-in/",
     "/contact/",

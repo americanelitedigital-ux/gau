@@ -117,6 +117,19 @@ export function checkContent({ production = false, today = new Date() } = {}) {
     );
   }
 
+  // Illustration gallery: every picture has its name, its alt text, a visible tag and both web files
+  const gallery = load("gallery.json");
+  const pictures = gallery.chapters.flatMap((c) => c.items);
+  if (gallery.status !== "approved") blockers.push("The illustration gallery (content/gallery.json) is not approved");
+  if (!/illustration/i.test(gallery.tag ?? "")) errors.push("The illustration gallery has no visible AI illustration tag");
+  if (new Set(pictures.map((p) => p.id)).size !== pictures.length) errors.push("The illustration gallery repeats a picture id");
+  for (const p of pictures) {
+    if (!p.name || !/^illustration/i.test(p.alt ?? "")) errors.push(`Gallery picture ${p.id} has no name, or its alt text does not start with "Illustration"`);
+    for (const f of [`${p.file}.webp`, `${p.file}-640.webp`])
+      if (!existsSync(path.join(root, "public", "images", f))) errors.push(`Gallery picture ${p.id}: public/images/${f} not found (run npm run gallery)`);
+  }
+  console.log(`Illustration gallery: ${pictures.length} pictures in ${gallery.chapters.length} chapters`);
+
   // Logos: GAU's own seals from its live sites; each needs a file, alt text and a recorded source, and approval
   const { logos } = load("logos.json");
   const schoolIds = new Set(["gau", ...schoolSlugs]);

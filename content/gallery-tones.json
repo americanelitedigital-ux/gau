@@ -1,0 +1,602 @@
+{
+ "hillside-campus-at-dusk": [
+  "#907963",
+  "#6f5438",
+  "#6d523d"
+ ],
+ "misty-lakeside-campus": [
+  "#78868f",
+  "#4e5956",
+  "#4d5853"
+ ],
+ "grand-gate-and-long-garden": [
+  "#868381",
+  "#7d6a49",
+  "#785943"
+ ],
+ "domed-hall-and-garden-path": [
+  "#79868f",
+  "#7f7366",
+  "#736a55"
+ ],
+ "domed-hall-and-armillary-fountain": [
+  "#8a98aa",
+  "#73706c",
+  "#7d776d"
+ ],
+ "stone-hall-in-autumn": [
+  "#9a93a2",
+  "#896a56",
+  "#776245"
+ ],
+ "gothic-bell-tower-hall": [
+  "#95a3b1",
+  "#9a8076",
+  "#8e734e"
+ ],
+ "marble-colonnade-and-eagle-pool": [
+  "#918f97",
+  "#8a6d4b",
+  "#7e6f4e"
+ ],
+ "brick-tower-and-eagle-globe": [
+  "#79777d",
+  "#6a5945",
+  "#77664e"
+ ],
+ "domed-rotunda": [
+  "#828d9d",
+  "#82736e",
+  "#7b7362"
+ ],
+ "red-sandstone-towers": [
+  "#9099ae",
+  "#826861",
+  "#745f4d"
+ ],
+ "timber-lodge-in-the-pines": [
+  "#7e797b",
+  "#5d4c3b",
+  "#7a715b"
+ ],
+ "crescent-hall": [
+  "#90a5c4",
+  "#948885",
+  "#877a63"
+ ],
+ "white-marble-hall": [
+  "#7c90a6",
+  "#928d86",
+  "#878a7e"
+ ],
+ "reflecting-pool-front-view": [
+  "#7a8c97",
+  "#8e8170",
+  "#807d6b"
+ ],
+ "reflecting-pool-garden-view": [
+  "#7b8b9d",
+  "#8c7b69",
+  "#7b7765"
+ ],
+ "brick-hall-with-the-open-book": [
+  "#7c858f",
+  "#886e5d",
+  "#827861"
+ ],
+ "brick-hall-with-the-open-book-front-view": [
+  "#7b878b",
+  "#836f5c",
+  "#837c62"
+ ],
+ "brick-hall-and-curved-colonnade": [
+  "#838c92",
+  "#87725b",
+  "#79745f"
+ ],
+ "gothic-hall-with-green-spires": [
+  "#8a9cb3",
+  "#6e6860",
+  "#7d7364"
+ ],
+ "green-copper-domes-and-bronze-tree": [
+  "#8498ab",
+  "#76706b",
+  "#807864"
+ ],
+ "clock-tower-and-the-turning-pages": [
+  "#839aac",
+  "#7f7873",
+  "#7f7669"
+ ],
+ "globe-in-open-hands": [
+  "#919ba7",
+  "#897a69",
+  "#857a6b"
+ ],
+ "quill-court": [
+  "#82a4cd",
+  "#848381",
+  "#887b63"
+ ],
+ "star-court": [
+  "#8296b5",
+  "#877a71",
+  "#7b6d58"
+ ],
+ "desert-adobe-hall": [
+  "#887f84",
+  "#a27c56",
+  "#99765c"
+ ],
+ "brick-hall-with-the-sundial-garden-view": [
+  "#768595",
+  "#887360",
+  "#7c7760"
+ ],
+ "brick-hall-with-the-sundial": [
+  "#7b888e",
+  "#897665",
+  "#827b68"
+ ],
+ "white-columns-and-the-torch": [
+  "#7e8da3",
+  "#776b67",
+  "#7c7262"
+ ],
+ "white-colonial-hall": [
+  "#a0a5ae",
+  "#908782",
+  "#7a735e"
+ ],
+ "art-deco-tower": [
+  "#8495b2",
+  "#928f8c",
+  "#807561"
+ ],
+ "grand-entrance-plaza": [
+  "#7a8d9e",
+  "#8a8277",
+  "#6f6c69"
+ ],
+ "curved-portico-hall": [
+  "#798998",
+  "#88745e",
+  "#757058"
+ ],
+ "brick-hall-with-the-quill": [
+  "#788a95",
+  "#8d7a66",
+  "#837b66"
+ ],
+ "brick-hall-with-the-quill-garden-view": [
+  "#768795",
+  "#88735e",
+  "#7a7258"
+ ],
+ "brick-hall-with-the-seated-scholar": [
+  "#7e8d97",
+  "#877663",
+  "#807a64"
+ ],
+ "brick-hall-with-the-seated-scholar-garden-view": [
+  "#858d91",
+  "#8d755f",
+  "#7a745c"
+ ],
+ "brick-hall-with-the-armillary-sphere": [
+  "#7a8e9e",
+  "#857462",
+  "#7c745f"
+ ],
+ "white-hall-and-eagle-garden": [
+  "#8895ab",
+  "#9a9392",
+  "#91908a"
+ ],
+ "bell-court": [
+  "#7c93af",
+  "#82797a",
+  "#866f5e"
+ ],
+ "autumn-bell-hall": [
+  "#9c7d81",
+  "#7a5f55",
+  "#745e4c"
+ ],
+ "spanish-mission-hall": [
+  "#9aa9bc",
+  "#978477",
+  "#746353"
+ ],
+ "evening-monument-promenade": [
+  "#5b5e77",
+  "#745444",
+  "#7c5e51"
+ ],
+ "peace-and-humanity-garden": [
+  "#777d84",
+  "#806e5a",
+  "#796554"
+ ],
+ "technology-and-innovation-garden": [
+  "#82898d",
+  "#745e48",
+  "#7e6d58"
+ ],
+ "grand-american-heritage-plaza": [
+  "#828e9c",
+  "#836d5c",
+  "#8a7666"
+ ],
+ "space-exploration-plaza": [
+  "#7e90a5",
+  "#7d6b5d",
+  "#806f61"
+ ],
+ "founding-fathers-rose-garden": [
+  "#7e7b6d",
+  "#74614e",
+  "#77664f"
+ ],
+ "american-wildlife-garden": [
+  "#848683",
+  "#746046",
+  "#75654c"
+ ],
+ "public-service-memorial": [
+  "#85847e",
+  "#7b624d",
+  "#8d7866"
+ ],
+ "knowledge-garden": [
+  "#777666",
+  "#887360",
+  "#83715d"
+ ],
+ "botanical-research-garden": [
+  "#7b7972",
+  "#78634c",
+  "#7e6d57"
+ ],
+ "healing-courtyard": [
+  "#848a8b",
+  "#816f5b",
+  "#88765b"
+ ],
+ "innovation-plaza": [
+  "#84857a",
+  "#7e6c5a",
+  "#827060"
+ ],
+ "einstein-and-curie-science-walk": [
+  "#818c99",
+  "#776652",
+  "#7e6d5b"
+ ],
+ "grand-hall-of-american-heritage": [
+  "#84898e",
+  "#8e7d72",
+  "#8d7569"
+ ],
+ "lion-pride-leadership-garden": [
+  "#81888c",
+  "#7b6856",
+  "#837060"
+ ],
+ "medical-discovery-garden": [
+  "#808687",
+  "#7f6b59",
+  "#7c6b5c"
+ ],
+ "academic-lake-and-classical-bridge": [
+  "#758181",
+  "#7b6b54",
+  "#796d61"
+ ],
+ "philosophy-garden": [
+  "#6e6752",
+  "#796653",
+  "#7c6c5e"
+ ],
+ "future-technology-garden": [
+  "#7d8390",
+  "#7b6754",
+  "#746154"
+ ],
+ "mathematical-discovery-courtyard": [
+  "#878584",
+  "#7f6853",
+  "#7e6b56"
+ ],
+ "liberty-bell-garden": [
+  "#727772",
+  "#807261",
+  "#87786b"
+ ],
+ "biomedicine-garden": [
+  "#798289",
+  "#7a6856",
+  "#756454"
+ ],
+ "civic-justice-and-liberty-garden": [
+  "#7c8c9d",
+  "#8a7566",
+  "#8c7666"
+ ],
+ "fountain-canal-garden": [
+  "#76735e",
+  "#7b694b",
+  "#917e6b"
+ ],
+ "amelia-earhart-aviation-garden": [
+  "#85868a",
+  "#7d6852",
+  "#806e5d"
+ ],
+ "science-garden": [
+  "#847b6c",
+  "#7b674d",
+  "#82755e"
+ ],
+ "astronomy-observatory-garden": [
+  "#738ba8",
+  "#827260",
+  "#7d6955"
+ ],
+ "arts-garden-and-amphitheater": [
+  "#7f8180",
+  "#745c48",
+  "#826b5c"
+ ],
+ "global-welcome-atrium": [
+  "#1c4454",
+  "#31545c",
+  "#2b4d58"
+ ],
+ "digital-gateway": [
+  "#244c5d",
+  "#3b4a48",
+  "#4a5a5b"
+ ],
+ "global-connections-gallery": [
+  "#264047",
+  "#2c4e57",
+  "#385155"
+ ],
+ "virtual-admissions": [
+  "#234955",
+  "#405053",
+  "#485051"
+ ],
+ "online-student-onboarding": [
+  "#274652",
+  "#364a4e",
+  "#484441"
+ ],
+ "university-information-center": [
+  "#224857",
+  "#39555a",
+  "#404b4e"
+ ],
+ "global-learning-network": [
+  "#243840",
+  "#254650",
+  "#364d52"
+ ],
+ "digital-student-lounge": [
+  "#2e4f5b",
+  "#3d4e4e",
+  "#3f3c3a"
+ ],
+ "virtual-lecture-theatre": [
+  "#253942",
+  "#274551",
+  "#2e3133"
+ ],
+ "professor-broadcast-studio": [
+  "#26393f",
+  "#24414c",
+  "#2e373b"
+ ],
+ "interactive-seminar-room": [
+  "#304449",
+  "#3a494e",
+  "#3e3a3a"
+ ],
+ "leadership-masterclass": [
+  "#1c3b46",
+  "#263941",
+  "#21282c"
+ ],
+ "global-webinar-theatre": [
+  "#283e46",
+  "#354c52",
+  "#354549"
+ ],
+ "professional-course-production": [
+  "#1d3339",
+  "#223f47",
+  "#3a3937"
+ ],
+ "virtual-classroom": [
+  "#324247",
+  "#3a4c52",
+  "#3b4348"
+ ],
+ "faculty-discussion-studio": [
+  "#1d343e",
+  "#2a3a41",
+  "#303231"
+ ],
+ "ai-teaching-lab": [
+  "#244954",
+  "#314446",
+  "#454c4b"
+ ],
+ "data-science-lab": [
+  "#224452",
+  "#2f4b54",
+  "#353a3d"
+ ],
+ "technology-innovation-hub": [
+  "#2d4a55",
+  "#3e5153",
+  "#45585c"
+ ],
+ "digital-research-library": [
+  "#2b4c5b",
+  "#3f4b4a",
+  "#464b49"
+ ],
+ "knowledge-archive": [
+  "#223f4a",
+  "#2c4245",
+  "#36484b"
+ ],
+ "entrepreneurship-innovation-center": [
+  "#344243",
+  "#3e4745",
+  "#2b3432"
+ ],
+ "business-strategy-simulation": [
+  "#274653",
+  "#394c51",
+  "#383d3f"
+ ],
+ "digital-healthcare-leadership": [
+  "#1f414c",
+  "#254149",
+  "#2f3031"
+ ],
+ "lion-pride-leadership-learning": [
+  "#233f4b",
+  "#2e454a",
+  "#373636"
+ ],
+ "executive-boardroom": [
+  "#234048",
+  "#2e4145",
+  "#313431"
+ ],
+ "global-partnerships-room": [
+  "#27424d",
+  "#2b4b53",
+  "#2f3f43"
+ ],
+ "remote-faculty-collaboration": [
+  "#284850",
+  "#3b4a4d",
+  "#332f2e"
+ ],
+ "digital-career-development": [
+  "#2c4c55",
+  "#3f4d4e",
+  "#393f42"
+ ],
+ "entrepreneur-mentoring": [
+  "#294850",
+  "#405153",
+  "#475050"
+ ],
+ "online-student-home-study": [
+  "#344750",
+  "#4b4e4e",
+  "#433d3d"
+ ],
+ "remote-executive-learning": [
+  "#3b5567",
+  "#323b3e",
+  "#26282c"
+ ],
+ "global-remote-learners": [
+  "#294550",
+  "#374d54",
+  "#3d4346"
+ ],
+ "accessible-online-education": [
+  "#3c4245",
+  "#3a3939",
+  "#3f3532"
+ ],
+ "online-student-success": [
+  "#444b42",
+  "#31413f",
+  "#313130"
+ ],
+ "digital-assessment-center": [
+  "#214453",
+  "#36474a",
+  "#353e41"
+ ],
+ "certification-gallery": [
+  "#19414d",
+  "#384f51",
+  "#484f4c"
+ ],
+ "virtual-graduation-studio": [
+  "#2b3d43",
+  "#344449",
+  "#313c3e"
+ ],
+ "global-alumni-network": [
+  "#224653",
+  "#314a4d",
+  "#374b4e"
+ ],
+ "the-future-of-online-education": [
+  "#40525b",
+  "#425254",
+  "#3f4c4e"
+ ],
+ "first-hillside": [
+  "#9fa2a5",
+  "#7d6b53",
+  "#785e3d"
+ ],
+ "first-observatory": [
+  "#3a476a",
+  "#806559",
+  "#734e35"
+ ],
+ "first-bridge-hall": [
+  "#948b8b",
+  "#8e6841",
+  "#7b603b"
+ ],
+ "first-conservatory": [
+  "#9499a0",
+  "#7b6240",
+  "#735439"
+ ],
+ "first-colonnade": [
+  "#91837d",
+  "#96704c",
+  "#715844"
+ ],
+ "first-gothic-hall": [
+  "#7c655a",
+  "#815b3d",
+  "#7e5a3a"
+ ],
+ "first-amphitheatre": [
+  "#ae8a78",
+  "#94643b",
+  "#a2715a"
+ ],
+ "first-glass-atrium": [
+  "#877a74",
+  "#7f5d35",
+  "#836347"
+ ],
+ "first-boathouse": [
+  "#7c6e5c",
+  "#866143",
+  "#8b664b"
+ ],
+ "first-clock-tower": [
+  "#91a5bf",
+  "#988675",
+  "#846143"
+ ]
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CourseCard, toSummary } from "@/components/course-card";
 import { DisclosurePanel } from "@/components/disclosure";
 import {
@@ -11,19 +11,20 @@ import {
   BuildingIcon,
   CheckCircle,
   ClockIcon,
-  InfoCircle,
   MonitorIcon,
   SearchIcon,
 } from "@/components/icons";
 import { CountUp } from "@/components/count-up";
+import { GalleryIntro } from "@/components/gallery-intro";
+import { GalleryStage } from "@/components/gallery-stage";
 import { ImageSlot } from "@/components/image-slot";
 import { InstitutionFamily } from "@/components/institution-family";
 import { Marquee } from "@/components/marquee";
 import { Claim } from "@/components/review";
 import { SchoolCard } from "@/components/school-card";
-import { SlotCarousel } from "@/components/slot-carousel";
 import { TrackTabs, type Track } from "@/components/track-tabs";
 import { formatPrice } from "@/lib/format";
+import { getGallery } from "@/lib/gallery";
 import { jsonLd, pageMeta, SITE_URL } from "@/lib/seo";
 import { schoolStyle } from "@/lib/school-style";
 import { coursesForSchool, getCourses, getSchool, getSchools, getTopicFamilies, home, site } from "@/lib/content";
@@ -41,27 +42,6 @@ const TRACKS: { slug: string; label: string }[] = [
 
 // One icon per goal in "Who we are" (content/home.json), in the same order
 const GOAL_ICONS = [BookIcon, ArrowUpRight, CheckCircle, AwardIcon, MonitorIcon, BuildingIcon];
-
-// Illustration gallery: the ten AI-generated campus illustrations supplied on 16 Dec 2026 (content/media.json).
-// Each keeps its visible "Illustration" tag. The text is Dr. Davidson's of 22 Dec 2026 (content/home.json, "gallery"); its
-// disclaimer (conceptual renderings, not real campus facilities; GAU operates online) sits directly under the slider.
-const GALLERY = [
-  "gallery-bridge-hall",
-  "gallery-observatory",
-  "gallery-conservatory",
-  "gallery-colonnade",
-  "gallery-gothic-hall",
-  "gallery-amphitheatre",
-  "gallery-hillside",
-  "gallery-glass-atrium",
-  "gallery-boathouse",
-  "gallery-clock-tower",
-];
-
-function numberWord(n: number): string {
-  const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-  return words[n] ?? String(n);
-}
 
 export const metadata: Metadata = pageMeta({ description: home().intro, path: "/" });
 
@@ -102,8 +82,6 @@ export default function HomePage() {
   }));
   // All GAU institutions (content/home.json), not only the schools with courses
   const institutionCount = h.structure.groups.reduce((n, g) => n + g.items.length, 0);
-  const flagship = allSchools.find((s) => s.school.kind === "flagship")?.school;
-  const otherSchools = allSchools.length - (flagship ? 1 : 0);
   // Featured = the courses the live sites feature today (no new selection is made here)
   const featured = courses.filter((c) => c.featuredOnLiveSite);
   const intensives = courses.filter((c) => c.typeLabel === "Certification").length;
@@ -111,6 +89,7 @@ export default function HomePage() {
   const prices = courses.map((c) => c.priceUsd).filter((p) => p > 0);
   const freeCount = courses.length - prices.length;
   const steps = site.enrollmentSteps;
+  const gallery = getGallery();
 
   const tracks: Track[] = TRACKS.flatMap(({ slug, label }) => {
     const school = getSchool(slug);
@@ -190,30 +169,20 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationData()) }} />
-      {/* ---------------- Hero: GAU's promise, the three calls to action, search, and the offerings at a glance ---------------- */}
-      <section className="bg-hero-light relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="bg-grid-light pointer-events-none absolute inset-0" />
-        {/* Soft drifting colour glows behind the hero */}
-        <div
-          aria-hidden="true"
-          className="animate-drift pointer-events-none absolute -top-40 right-[10%] size-[32rem] rounded-full bg-brand/15 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-drift pointer-events-none absolute -bottom-48 left-[-6rem] size-[30rem] rounded-full bg-violet/15 blur-[120px] [--d:-6s]"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-drift pointer-events-none absolute top-1/3 left-1/2 size-[18rem] rounded-full bg-pink/10 blur-[100px] [--d:-11s]"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:pt-16">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      {/* ---------------- Hero: GAU's promise over an illustrated campus at dusk, with the calls to action, search and the
+          offerings at a glance ---------------- */}
+      <section className="on-dark relative isolate overflow-hidden bg-night text-white">
+        <ImageSlot id="home-scene" priority sizes="100vw" position="60% 40%" className="hero-scene absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
+        <span aria-hidden="true" className="absolute top-3 right-3 rounded bg-night/75 px-2 py-0.5 text-xs text-white">
+          AI illustration
+        </span>
+        <div className="mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:pt-20">
+          <div className="grid grid-cols-1 items-end gap-12 lg:min-h-[36rem] lg:grid-cols-[1.75fr_1fr]">
             <div className="min-w-0">
-              <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-sm font-semibold text-brand-ink">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-                {h.identity}
-              </p>
-              <h1 className="animate-rise mt-5 text-[2.5rem] leading-[1.05] text-ink [--d:100ms] min-[400px]:text-5xl sm:text-6xl lg:text-[3.6rem]">
+              <p className="animate-rise text-base text-brand-soft sm:text-lg">{h.identity}</p>
+              <h1 className="animate-rise mt-4 text-[2.9rem] leading-[1.02] text-white [--d:100ms] min-[400px]:text-[3.3rem] sm:text-7xl lg:text-[5rem]">
                 <Claim
                   status={h.status as "approved" | "pending"}
                   reviewRef="Homepage copy supplied by GAU; content/home.json"
@@ -230,19 +199,12 @@ export default function HomePage() {
                         preserveAspectRatio="none"
                         className="absolute -bottom-2 left-0 h-3 w-full overflow-visible"
                       >
-                        <defs>
-                          <linearGradient id="underline-g" x1="0" x2="1">
-                            <stop offset="0" stopColor="#dc8215" />
-                            <stop offset="0.6" stopColor="#ff5c9d" />
-                            <stop offset="1" stopColor="#b57bff" />
-                          </linearGradient>
-                        </defs>
                         <path
                           className="draw-stroke"
                           d="M3 10 C 70 3, 140 2, 200 6 S 280 12, 297 5"
                           fill="none"
-                          stroke="url(#underline-g)"
-                          strokeWidth="5"
+                          stroke="var(--color-brand)"
+                          strokeWidth="4"
                           strokeLinecap="round"
                           pathLength={100}
                         />
@@ -251,18 +213,20 @@ export default function HomePage() {
                   </em>
                 </Claim>
               </h1>
-              <p className="animate-rise mt-6 text-sm font-bold tracking-[0.08em] text-brand-ink uppercase [--d:150ms]">
-                {h.tagline}
-              </p>
-              <p className="animate-rise mt-3 max-w-xl text-lg leading-relaxed text-ink-muted [--d:200ms]">{h.intro}</p>
+              <p className="animate-rise mt-8 text-lg font-semibold text-white [--d:150ms]">{h.tagline}</p>
+              <p className="animate-rise mt-2 max-w-2xl text-lg leading-relaxed text-white/80 [--d:200ms]">{h.intro}</p>
 
               {/* The three calls to action from GAU's copy */}
               <div className="animate-rise mt-8 flex flex-wrap gap-3 [--d:250ms]">
-                <CtaLink href="/courses/" primary>
+                <CtaLink href="/courses/" primary dark>
                   {h.ctas.start}
                 </CtaLink>
-                <CtaLink href="/schools/">{h.ctas.schools}</CtaLink>
-                <CtaLink href="/programs/">{h.ctas.programs}</CtaLink>
+                <CtaLink href="/schools/" dark>
+                  {h.ctas.schools}
+                </CtaLink>
+                <CtaLink href="/programs/" dark>
+                  {h.ctas.programs}
+                </CtaLink>
               </div>
 
               <form
@@ -272,7 +236,7 @@ export default function HomePage() {
                 aria-label="Search courses"
                 className="animate-rise mt-6 max-w-xl [--d:300ms]"
               >
-                <div className="shadow-card flex items-center gap-2 rounded-xl border border-line bg-white p-1.5 pl-4 transition focus-within:border-brand-ink">
+                <div className="flex items-center gap-2 rounded-lg bg-white p-1.5 pl-4 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)] focus-within:ring-3 focus-within:ring-brand-soft">
                   <SearchIcon className="size-5 shrink-0 text-ink-muted" />
                   <label htmlFor="hero-q" className="sr-only">
                     Search courses
@@ -282,11 +246,11 @@ export default function HomePage() {
                     name="q"
                     type="search"
                     placeholder="What do you want to learn?"
-                    className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted/80 focus:outline-none"
+                    className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="min-h-12 shrink-0 rounded-lg border border-brand-ink px-5 font-semibold text-brand-ink transition hover:bg-brand-tint sm:px-6"
+                    className="min-h-12 shrink-0 rounded-md bg-indigo-900 px-5 font-semibold text-white transition hover:bg-indigo-800 sm:px-6"
                   >
                     Search
                   </button>
@@ -294,69 +258,32 @@ export default function HomePage() {
               </form>
             </div>
 
-            {/* Image mosaic */}
-            <div className="parallax-up grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
-              {/* Photos fade in one after another; the main picture slowly zooms and tilts toward the pointer;
-                  the two small cards float gently */}
-              <div className="animate-zoom-in col-span-2 [--d:150ms]">
-                <MosaicCard
-                  slot="home-hero"
-                  href="/courses/"
-                  caption={`Browse all ${courses.length} courses`}
-                  className="aspect-[16/10]"
-                  priority
-                  tilt
-                  kenburns
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                />
-              </div>
-              <div className="animate-zoom-in [--d:320ms]">
-                <MosaicCard
-                  slot="home-online"
-                  href="/online-learning/"
-                  caption="How online learning works"
-                  className="animate-float aspect-[4/3]"
-                  small
-                  sizes="(min-width: 1024px) 280px, 50vw"
-                />
-              </div>
-              <div className="animate-zoom-in [--d:460ms]">
-                <MosaicCard
-                  slot="home-programs"
-                  href="/programs/"
-                  caption="Programs by topic"
-                  className="animate-float aspect-[4/3]"
-                  style={{ animationDelay: "-3.5s" }}
-                  small
-                  sizes="(min-width: 1024px) 280px, 50vw"
-                />
-              </div>
-            </div>
+            {/* Three ways in, set low so the campus stays in view */}
+            <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              <HeroTile slot="home-hero" href="/courses/" caption={`Browse all ${courses.length} courses`} delay="[--d:350ms]" />
+              <HeroTile slot="home-online" href="/online-learning/" caption="How online learning works" delay="[--d:450ms]" />
+              <HeroTile slot="home-programs" href="/programs/" caption="Programs by topic" delay="[--d:550ms]" />
+            </ul>
           </div>
 
           {/* The offerings at a glance */}
-          <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-line pt-9 md:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-line md:pl-8" : ""}`}>
+              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-white/20 md:pl-8" : ""}`}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span
-                    className={`block font-display text-4xl sm:text-5xl ${i === 0 ? "text-brand-deep" : "text-ink"}`}
-                  >
+                  <span className="block font-display text-4xl text-brand-soft sm:text-5xl">
                     {s.count !== undefined ? <CountUp value={s.count} /> : s.value}
                   </span>
-                  <span className="mt-1 block text-sm text-ink-muted">{s.label}</span>
+                  <span className="mt-1 block text-sm text-white/80">{s.label}</span>
                 </dd>
               </div>
             ))}
           </dl>
           {/* The disclaimers sit at the bottom of the page; this link keeps them one step away */}
-          <p className="mt-8 text-sm text-ink-muted">
+          <p className="mt-8 text-sm text-white/80">
             Online, non-degree professional certificate courses.{" "}
-            <a
-              href="#important-information"
-              className="font-semibold text-ink underline underline-offset-2 hover:text-brand-ink"
-            >
+            <a href="#important-information" className="font-semibold text-white underline underline-offset-2 hover:text-brand-soft">
               Important information about GAU
             </a>
           </p>
@@ -367,7 +294,7 @@ export default function HomePage() {
       <section aria-labelledby="who-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
           <div className="reveal min-w-0">
-            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+            <p className="text-lg text-brand-ink">
               {site.brand.name}
             </p>
             <h2 id="who-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
@@ -375,18 +302,18 @@ export default function HomePage() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-muted">{h.who.paragraph}</p>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-x-10 sm:grid-cols-2">
             {h.who.goals.map((g, i) => {
               const Icon = GOAL_ICONS[i] ?? CheckCircle;
               return (
-                <li key={g} className="reveal shadow-card flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+                <li key={g} className="reveal flex items-start gap-4 border-t border-line py-5">
                   <span
                     aria-hidden="true"
                     className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-ink [&_svg]:size-5"
                   >
                     <Icon />
                   </span>
-                  <span className="pt-1.5 font-semibold text-ink">{g}</span>
+                  <span className="pt-1.5 text-lg leading-snug text-ink">{g}</span>
                 </li>
               );
             })}
@@ -402,7 +329,7 @@ export default function HomePage() {
       {/* ---------------- Ways in: the educational offerings ---------------- */}
       <section aria-labelledby="start-heading" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <div className="reveal max-w-2xl">
-          <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+          <p className="text-lg text-brand-ink">
             What you can study
           </p>
           <h2 id="start-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
@@ -454,6 +381,20 @@ export default function HomePage() {
         </ul>
       </section>
 
+      {/* ---------------- Illustration gallery: every picture supplied, in one slow journey (content/gallery.json) ---------------- */}
+      <section aria-labelledby="gallery-heading" className="on-dark mt-28 bg-night text-white">
+        <GalleryIntro id="gallery-heading" />
+        <GalleryStage {...gallery} />
+        <p className="pb-16 text-center">
+          <Link
+            href="/gallery/"
+            className="inline-flex min-h-12 items-center gap-2 font-semibold text-brand-soft underline underline-offset-4 hover:text-white"
+          >
+            See all {gallery.pictures.length} pictures by name <ArrowRight className="size-4" />
+          </Link>
+        </p>
+      </section>
+
       {/* ---------------- Educational philosophy ---------------- */}
       <section aria-labelledby="philosophy-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
         <div className="reveal grid grid-cols-1 gap-8 rounded-3xl bg-paper-deep p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14">
@@ -475,25 +416,18 @@ export default function HomePage() {
 
       {/* ---------------- Our family of institutions: the client's list of 20 Dec 2026 (content/home.json) ---------------- */}
       <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
-        <InstitutionFamily />
+        <InstitutionFamily note={false} />
       </div>
 
       {/* ---------------- The alliance: GAU's universities and schools ---------------- */}
       <section aria-labelledby="schools-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-              {numberWord(allSchools.length)} with courses online today
-            </p>
-            <h2 id="schools-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
+            <h2 id="schools-heading" className="text-4xl text-ink sm:text-5xl">
               {h.alliance.heading}
             </h2>
             <p className="mt-4 text-lg text-ink-muted">{h.alliance.objective}</p>
-            <p className="mt-3 text-ink-muted">
-              {numberWord(allSchools.length)} of our institutions offer courses online today
-              {flagship ? `: ${flagship.name}, the flagship, and ${numberWord(otherSchools).toLowerCase()} more` : ""}, each writing for a
-              different audience. School names are used as namesakes only.
-            </p>
+            <p className="mt-4 text-xl font-semibold text-ink">{h.alliance.online}</p>
           </div>
           <Link
             href="/schools/"
@@ -502,55 +436,22 @@ export default function HomePage() {
             {h.ctas.schools} <ArrowRight className="size-4" />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {allSchools.map(({ school, count }, i) => (
-            <li key={school.slug} className={`reveal ${i === 0 ? "md:col-span-2" : ""}`}>
+            <li key={school.slug} className={`reveal ${i < 2 ? "md:col-span-2" : ""}`}>
               <SchoolCard school={school} count={count} featured={i === 0} />
             </li>
           ))}
         </ul>
       </section>
 
-      {/* ---------------- Illustration gallery ---------------- */}
-      <section aria-labelledby="gallery-heading" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="reveal">
-          <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
-            {h.gallery.eyebrow}
-          </p>
-          <p className="mt-4 font-display text-lg font-extrabold text-brand-ink">{h.gallery.brand}</p>
-          <h2 id="gallery-heading" className="mt-1 max-w-4xl text-4xl text-ink sm:text-5xl">
-            {h.gallery.heading}
-          </h2>
-          <div className="mt-6 grid gap-x-14 gap-y-4 text-lg text-ink-muted lg:grid-cols-2">
-            <p>{h.gallery.paragraphs[0]}</p>
-            <div className="space-y-4">
-              {h.gallery.paragraphs.slice(1).map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-10">
-          <SlotCarousel
-            ids={GALLERY}
-            label="Campus illustrations"
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]"
-          />
-        </div>
-        <p className="mt-6 flex gap-3 rounded-2xl border-l-4 border-brand bg-paper-deep p-5 text-ink">
-          <InfoCircle className="mt-0.5 size-5 shrink-0 text-brand-ink" />
-          <span>{h.gallery.disclaimer}</span>
-        </p>
-      </section>
-
       {/* ---------------- Mission and vision ---------------- */}
       <section aria-label="Mission and vision" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {[h.mission, h.vision].map((m) => (
-            <div key={m.heading} className="reveal shadow-card rounded-3xl border border-line bg-white p-7 sm:p-10">
+            <div key={m.heading} className="reveal border-t-2 border-brand pt-7">
               <h2 className="text-3xl text-ink sm:text-4xl">{m.heading}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-muted">{m.statement}</p>
+              <p className="mt-4 text-xl leading-relaxed text-ink-muted">{m.statement}</p>
             </div>
           ))}
         </div>
@@ -580,7 +481,7 @@ export default function HomePage() {
               {h.realWorld.slogan} <em>{h.realWorld.emphasis}</em>
             </p>
           </div>
-          <h3 className="mt-16 text-sm font-bold tracking-[0.14em] text-ink-muted uppercase">How enrollment works</h3>
+          <h3 className="mt-16 font-display text-3xl font-normal text-ink">How enrollment works</h3>
           <ol className="relative mt-8 grid gap-10 md:grid-cols-4 md:gap-6">
             <div
               aria-hidden="true"
@@ -627,8 +528,7 @@ export default function HomePage() {
           <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
             <div className="reveal grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr]">
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-soft uppercase">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-400" />
+                <p className="text-lg text-brand-soft">
                   Choose your track
                 </p>
                 <h2 id="tracks-heading" className="mt-3 text-4xl text-white sm:text-5xl">
@@ -650,7 +550,7 @@ export default function HomePage() {
         <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+              <p className="text-lg text-brand-ink">
                 Featured
               </p>
               <h2 id="featured-heading" className="mt-3 text-4xl text-ink sm:text-5xl">
@@ -765,10 +665,12 @@ function CtaLink({
   primary?: boolean;
   dark?: boolean;
 }) {
-  const style = primary
+  const style = primary && dark
+    ? "btn-shine bg-brand-soft text-indigo-950 hover:bg-white"
+    : primary
     ? "btn-shine bg-brand-ink text-white shadow-[0_10px_24px_-10px_rgb(168_95_12/0.9)] hover:bg-brand-press"
     : dark
-      ? "border border-white/30 text-white hover:bg-white/10"
+      ? "border border-white/45 bg-night/30 text-white hover:border-white hover:bg-white/10"
       : "border border-line bg-white text-ink hover:border-brand-ink hover:text-brand-ink";
   return (
     <Link
@@ -781,56 +683,18 @@ function CtaLink({
   );
 }
 
-/** A picture with a caption card and gold accent bar, linking to a section of the site. */
-function MosaicCard({
-  slot,
-  href,
-  caption,
-  className,
-  small = false,
-  priority = false,
-  sizes,
-  style,
-  tilt = false,
-  kenburns = false,
-}: {
-  slot: string;
-  href: string;
-  caption: string;
-  className?: string;
-  small?: boolean;
-  priority?: boolean;
-  sizes?: string;
-  style?: CSSProperties;
-  /** Gentle 3D tilt toward the pointer (not combined with the float animation, which also moves the card) */
-  tilt?: boolean;
-  /** Very slow zoom on the photo */
-  kenburns?: boolean;
-}) {
+/** One of the three ways in at the foot of the hero: a small picture and where it leads. */
+function HeroTile({ slot, href, caption, delay }: { slot: string; href: string; caption: string; delay: string }) {
   return (
-    <Link
-      href={href}
-      style={style}
-      data-tilt={tilt ? "" : undefined}
-      className={`shadow-card group relative block overflow-hidden rounded-2xl no-underline ring-1 ring-black/5 ${className}`}
-    >
-      <ImageSlot
-        id={slot}
-        priority={priority}
-        sizes={sizes}
-        className={`absolute inset-0 transition duration-700 group-hover:scale-[1.03] ${kenburns ? "kenburns" : ""}`}
-      />
-      <span
-        className={`absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-xl bg-white/95 text-ink shadow-lg backdrop-blur ${
-          small ? "px-4 py-3 text-sm" : "px-5 py-4"
-        }`}
+    <li className={`animate-rise ${delay}`}>
+      <Link
+        href={href}
+        className="group flex h-full items-center gap-4 rounded-lg border border-white/20 bg-night/70 p-2 pr-5 text-white no-underline backdrop-blur-md transition hover:border-brand-soft hover:bg-night/90"
       >
-        <span className="relative font-semibold">
-          <span aria-hidden="true" className="absolute -top-2 left-0 h-1 w-10 rounded-full bg-brand" />
-          {caption}
-        </span>
-        <ArrowUpRight className="size-4 shrink-0 text-brand-ink transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
-    </Link>
+        <ImageSlot id={slot} sizes="112px" className="h-18 w-28 shrink-0 rounded-md" />
+        <span className="min-w-0 flex-1 leading-snug font-semibold">{caption}</span>
+        <ArrowUpRight className="size-5 shrink-0 text-brand-soft transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Link>
+    </li>
   );
 }

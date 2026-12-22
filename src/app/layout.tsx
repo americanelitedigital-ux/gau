@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AssistantWidget } from "@/components/assistant-widget";
 import { BackToTop } from "@/components/back-to-top";
+import { MusicDock } from "@/components/music-control";
 import { InteractiveEffects } from "@/components/interactive-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -13,7 +14,7 @@ import { shareDefaults } from "@/lib/seo";
 // "Ask GAU" (backend B6): "basic" (free search), "on" (AI), "test" or "off"; set by the build, see server/assistant.mjs
 const assistantMode = process.env.NEXT_PUBLIC_ASSISTANT;
 
-// Fonts: the system stack defined in globals.css (Segoe UI on Windows), so no web fonts are downloaded.
+// Fonts: headings use the self-hosted font declared in globals.css; everything else is the system font.
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://globalallieduniversities.com"),
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <BackToTop />
         {(assistantMode === "basic" || assistantMode === "test" || assistantMode === "on") && <AssistantWidget mode={assistantMode} />}
+        <MusicDock />
         <InteractiveEffects />
         <StagingBanner />
       </body>

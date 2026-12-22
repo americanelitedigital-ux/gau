@@ -136,3 +136,15 @@ export function Crest({ className }: IconProps) {
     </svg>
   );
 }
+export const NoteIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M9 18V6l11-2v12" />
+    <circle cx="6.5" cy="18" r="2.5" />
+    <circle cx="17.5" cy="16" r="2.5" />
+  </svg>
+);
+export const ExpandIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+  </svg>
+);

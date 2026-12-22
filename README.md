@@ -39,11 +39,13 @@ npm run dev          # live-reloading preview at http://localhost:3000
 npm run build        # staging build into the "out" folder
 npm run preview      # serve the built "out" folder at http://localhost:4173
 npm run qa           # links, layout, accessibility and feature checks (uses installed Microsoft Edge)
+                     # faster in two halves side by side: QA_PART=pages and QA_PART=features
 npm run check        # summary of what is still unapproved (check:production lists anything blocking launch)
 npm run build:production  # production build (what Vercel builds from main)
 npm run catalog:check     # compare the course list with the live sites (add -- --update to record prices and links)
 npm run reports      # Word and PDF reports for Dr. Davidson (PDF needs Microsoft Word)
 npm run photos       # download, crop and optimise the photos listed in content/media.json
+npm run gallery      # web versions of the illustration gallery pictures listed in content/gallery.json
 npm run logos        # download and prepare GAU's seals listed in content/logos.json, and the browser icons
 npm run speed        # Lighthouse page speed of the online preview (or: npm run speed -- <address>)
 npm test             # automated tests for the contact form server (no network, Brevo replaced by a stand-in)

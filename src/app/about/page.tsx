@@ -46,7 +46,7 @@ export default function AboutPage() {
         <section aria-labelledby="mission" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <ImageSlot id="about-hero" className="aspect-[16/11] rounded-2xl shadow-[0_30px_60px_-30px_rgb(12_26_51/0.45)]" priority />
           <div className="min-w-0">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Our mission</p>
+            <p className="text-lg text-brand-ink">Our mission</p>
             <h2 id="mission" className="mt-3 scroll-mt-32 text-3xl leading-snug text-ink sm:text-4xl">
               {h.mission.statement}
             </h2>
@@ -99,7 +99,7 @@ export default function AboutPage() {
 
         {/* The formula */}
         <section aria-labelledby="formula">
-          <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">The formula</p>
+          <p className="text-lg text-brand-ink">The formula</p>
           <h2 id="formula" className="mt-3 max-w-3xl text-4xl text-ink">
             {a.formula.heading}
           </h2>
@@ -144,7 +144,7 @@ export default function AboutPage() {
             <ImageSlot id="founder-portrait" className="aspect-[4/5] rounded-2xl shadow-card" sizes="(min-width: 1024px) 320px, 100vw" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Founder</p>
+            <p className="text-lg text-brand-ink">Founder</p>
             <h2 id="founder" className="mt-3 text-4xl text-ink">
               {a.founder.name}
             </h2>
@@ -181,7 +181,7 @@ export default function AboutPage() {
             Faculty
           </h2>
           <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">{a.faculty.heading}</p>
+            <p className="text-lg text-brand-ink">{a.faculty.heading}</p>
             <p className="mt-3 text-lg text-ink">{a.faculty.intro}</p>
             <p className="mt-3 text-ink-muted">{a.faculty.method}</p>
             <Link href="/courses/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline">

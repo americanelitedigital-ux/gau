@@ -16,6 +16,7 @@
     "catalog:check": "node scripts/catalog-check.mjs",
     "reports": "node scripts/make-reports.mjs",
     "photos": "node scripts/photos.mjs",
+    "gallery": "node scripts/gallery.mjs",
     "logos": "node scripts/logos.mjs",
     "og-image": "node scripts/og-image.mjs",
     "enroll:check": "node scripts/enroll-check.mjs"

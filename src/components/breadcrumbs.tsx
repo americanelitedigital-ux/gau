@@ -10,14 +10,14 @@ export function Breadcrumbs({
   const dark = tone === "dark";
   return (
     <nav aria-label="Breadcrumb" className="text-sm">
-      <ol className={`flex flex-wrap items-center gap-x-2 ${dark ? "text-white/55" : "text-ink-muted"}`}>
+      <ol className={`flex flex-wrap items-center gap-x-2 ${dark ? "text-white/70" : "text-ink-muted"}`}>
         {items.map((item, i) => (
           <li key={i} className="flex min-w-0 items-center gap-2">
             {i > 0 ? <span aria-hidden="true">/</span> : null}
             {item.href ? (
               <Link
                 href={item.href}
-                className={`inline-flex min-h-10 items-center no-underline hover:underline ${dark ? "text-white/70 hover:text-white" : "text-ink-muted hover:text-ink"}`}
+                className={`inline-flex min-h-10 items-center no-underline hover:underline ${dark ? "text-white/80 hover:text-white" : "text-ink-muted hover:text-ink"}`}
               >
                 {item.label}
               </Link>

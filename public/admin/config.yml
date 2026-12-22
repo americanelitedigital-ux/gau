@@ -112,6 +112,8 @@ collections:
               - { label: Small heading, name: eyebrow, widget: string }
               - { label: Main platform name, name: platform, widget: string }
               - { label: Words after the total number, name: totalLabel, widget: string }
+              - { label: Line under the universities heading, name: lead, widget: string }
+              - { label: Heading above the academies and institutes, name: wider, widget: string }
               - label: Groups
                 name: groups
                 widget: list
@@ -127,7 +129,7 @@ collections:
                     fields:
                       - { label: Area label (optional), name: label, widget: string, required: false }
                       - { label: Name, name: name, widget: string }
-          - label: Illustration gallery (text above and below the pictures)
+          - label: Illustration gallery (text above the pictures)
             name: gallery
             widget: object
             fields:
@@ -139,13 +141,14 @@ collections:
                 name: paragraphs
                 widget: list
                 field: { label: Paragraph, name: paragraph, widget: text }
-              - { label: Disclaimer under the pictures, name: disclaimer, widget: text }
+              - { label: Disclaimer directly above the pictures, name: disclaimer, widget: text }
           - label: Global educational alliance
             name: alliance
             widget: object
             fields:
               - { label: Heading, name: heading, widget: string }
               - { label: Objective, name: objective, widget: text }
+              - { label: Online education statement, name: online, widget: string }
           - label: Mission
             name: mission
             widget: object

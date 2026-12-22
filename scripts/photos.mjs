@@ -112,6 +112,12 @@ const lines = [
         `| \`${s.file}\` (and \`-900\` size) | ${esc(s.placements.join(", "))} | ${s.source.aiGenerated ? "**AI illustration**: " : ""}${s.source.url ? `[${esc(s.source.title)}](${s.source.url})` : esc(s.source.title)} | ${s.source.localFile ? `\`${s.source.localFile}\`` : s.source.pageUrl} | ${esc(s.source.license)} | ${s.source.retrievedOn} |`,
     ),
   "",
+  "## Illustration gallery",
+  "",
+  "The gallery pictures are listed in `content/gallery.json` (names, alt text, approval) and made by `npm run gallery` from",
+  "`assets/originals/gallery/`. All are AI-generated illustrations supplied by Dr. Davidson on 22 Dec 2026; the AI tool was",
+  "not stated. Every one carries a visible “AI illustration” tag.",
+  "",
   "## Slots without a photograph",
   "",
   ...(media.slots.some((s) => !s.file)

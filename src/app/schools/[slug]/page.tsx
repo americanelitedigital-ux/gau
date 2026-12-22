@@ -211,7 +211,7 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
             Faculty
           </h2>
           <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-            <p className="text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Founder and lead author</p>
+            <p className="text-lg text-brand-ink">Founder and lead author</p>
             <p className="mt-2 font-display text-2xl text-ink">
               <Claim status={site.founder.status as "pending"} reviewRef={site.founder.reviewRef}>
                 {site.founder.titleAsShownOnLiveSites}

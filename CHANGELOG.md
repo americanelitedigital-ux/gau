@@ -1,5 +1,29 @@
 # Changelog
 
+## 23 Dec 2026: six-diamond redesign
+
+From the client's master prompt of 23 Dec 2026.
+
+- **Illustration gallery**: all 110 different pictures from Dr. Davidson's four WhatsApp folders (247 files, most of them
+  repeats or phone screenshots) plus the ten of 16 Dec: 120 in total, in eight chapters. 68 carry his own names, read from
+  his screenshots; the 42 Grand Halls came without names and have descriptive ones. The list is `content/gallery.json`; web
+  files are made by `npm run gallery`. Engineering Plaza and Women Pioneers Garden were only supplied as thumbnails.
+- The gallery is now a room with real depth (`src/components/gallery-stage.tsx`): pictures come forward from the right,
+  left, above or from in front of the visitor, and sink back or pass by. Only five are on the page at a time. New page
+  `/gallery/` lists every picture with its name (menu: About us).
+- **Disclaimer**: Dr. Davidson's text of 22 Dec now stands directly above the pictures, as a plaque.
+- **Music** (`src/lib/music.ts`): three CC0 piano recordings, off until the visitor turns them on; fades, continues from page
+  to page, pauses in a hidden tab, remembered for the session. Sources: `docs/MUSIC-SOURCES.md`.
+- **Institutions**: Global Allied Universities is shown as six private universities, American Elite University first as the
+  flagship, the others under Leadership, Healthcare, Naturopathic Medicine, PsychoSpiritual Medicine, and Science and
+  Technology. School labels now say University, Academy or Institute.
+- The exact line "Six of our institutions offer courses online today." replaces the paragraph that repeated the names. On the
+  home page the namesake note under the institutions is gone too: the same words are in Important information below.
+- **Design**: a full-width illustrated hero, Libre Caslon Display for headings (self-hosted, 24 KB), dark headers on inner
+  pages, and quieter section headings. No new packages.
+- Checks: the content check covers the gallery; QA has new checks for the gallery, music, disclaimer and statement, checks
+  three pages at a time, and can run in two halves (`QA_PART=pages`, `QA_PART=features`).
+
 ## 22 Dec 2026: Dr. Davidson's text for the Illustration Gallery
 
 - The home page gallery now uses Dr. Davidson's text of 22 Dec 2026, word for word: "Global Allied Universities",

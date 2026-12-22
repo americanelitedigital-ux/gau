@@ -72,7 +72,7 @@ export default function ContactPage() {
         <div className={`grid gap-5 ${showForm ? "" : "sm:grid-cols-2"}`}>
           {ways.map((w) => (
             <div key={w.label} className="rounded-2xl border border-line bg-white p-6">
-              <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">{w.label}</h2>
+              <h2 className="font-sans text-lg font-normal text-brand-ink">{w.label}</h2>
               <a href={w.href} className="mt-2 block font-display text-2xl break-all text-ink no-underline hover:underline">
                 {w.value}
               </a>
@@ -80,7 +80,7 @@ export default function ContactPage() {
             </div>
           ))}
           <div className={`rounded-2xl border border-line bg-white p-6 ${showForm ? "" : "sm:col-span-2"}`}>
-            <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">What is it about?</h2>
+            <h2 className="font-sans text-lg font-normal text-brand-ink">What is it about?</h2>
             <ul className={`mt-3 grid gap-x-6 ${showForm ? "" : "sm:grid-cols-2"}`}>
               {TOPICS.map((t) => {
                 const style = "inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline";
@@ -101,7 +101,7 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className={`rounded-2xl bg-paper-deep p-6 ${showForm ? "" : "sm:col-span-2"}`}>
-            <h2 className="font-sans text-sm font-bold tracking-[0.14em] text-brand-ink uppercase">Already enrolled?</h2>
+            <h2 className="font-sans text-lg font-normal text-brand-ink">Already enrolled?</h2>
             <p className="mt-2 text-ink-muted">
               Your course, progress and certificate are on the platform where you enrolled. Sign in there first.
             </p>

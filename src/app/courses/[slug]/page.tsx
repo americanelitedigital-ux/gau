@@ -96,7 +96,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 <span className="text-sm font-semibold group-hover:underline">{school.name}</span>
               </Link>
             ) : (
-              <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">
+              <p className="text-lg text-brand-ink">
                 {course.typeLabel === "Certification" ? "Weekend intensive" : "Course"}
               </p>
             )}
@@ -185,7 +185,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       {versions.length ? (
         <section aria-labelledby="versions-heading" className="border-t border-line bg-paper-deep">
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-            <p className="inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-ink uppercase">Same topic, other audiences</p>
+            <p className="text-lg text-brand-ink">Same topic, other audiences</p>
             <h2 id="versions-heading" className="mt-3 text-4xl text-ink">
               Other versions of <em>this course</em>
             </h2>

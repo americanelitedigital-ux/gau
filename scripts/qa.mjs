@@ -6,6 +6,9 @@
 //  3. Feature checks: search, school filter, hero search, Schools menu, mobile menu, review-marks switch,
 //     browser-tab icons.
 //
+// To save time the two halves can run side by side: QA_PART=pages (1 and 2) and QA_PART=features (3); each writes its
+// own report in qa-report/pages/ or qa-report/features/.
+//
 // Results: qa-report/REPORT.md and screenshots in qa-report/screens/. Nothing leaves this computer.
 
 import { spawn } from "node:child_process";
@@ -16,8 +19,9 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "out");
-const reportDir = path.join(root, "qa-report");
-const PORT = 4174;
+const PART = process.env.QA_PART; // "pages", "features" or unset for everything
+const reportDir = path.join(root, "qa-report", PART ?? "");
+const PORT = PART === "features" ? 4175 : 4174;
 const BASE = `http://localhost:${PORT}`;
 const require = createRequire(import.meta.url);
 
@@ -95,7 +99,7 @@ const PAGES = [
   "/courses/weekend-ai-workflow-implementation-specialist/", "/courses/lion-pride-leadership-certification/", "/programs/", "/weekend-university/", "/free-education/", "/schools/",
   ...JSON.parse(readFileSync(path.join(root, "content", "pages.json"), "utf8")).pages.filter((p) => STAGING || p.status === "approved").map((p) => `/${p.slug}/`),
   "/schools/aeu/", "/schools/iulhd/", "/schools/aeit/", "/schools/aacela/", "/schools/guhs/", "/schools/psm/",
-  "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/",
+  "/gallery/", "/admissions/", "/online-learning/", "/about/", "/institutions/", "/sign-in/", "/contact/",
   "/legal/disclosures/", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/",
   ...(STAGING ? ["/review/"] : []),
 ];
@@ -110,7 +114,8 @@ log("\n| Page | Loads | Browser errors | Sideways scroll | Accessibility issues 
 log("|---|---|---|---|---|");
 const axeDetails = [];
 const imageRows = [];
-for (const url of PAGES) {
+const pageRows = [];
+async function checkPage(url, order) {
   let loads = true;
   const errors = [];
   const overflow = [];
@@ -133,8 +138,10 @@ for (const url of PAGES) {
           await new Promise((r) => setTimeout(r, 60));
         }
         window.scrollTo(0, 0);
+        // Ask for any picture the scroll passed too quickly, so a slow computer is not mistaken for a broken file
+        document.querySelectorAll("img[loading=lazy]").forEach((i) => i.checkVisibility() && (i.loading = "eager"));
       });
-      await page.waitForLoadState("networkidle");
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete || !i.checkVisibility()), null, { timeout: 45000 }).catch(() => {});
       const img = await page.evaluate(() => {
         // Photos need alt text; logos (data-logo) are decorative beside the name they belong to, so their alt is empty
         const imgs = [...document.querySelectorAll("main img:not([data-logo])")];
@@ -144,7 +151,8 @@ for (const url of PAGES) {
           count: imgs.length,
           logos: logos.length,
           broken: [...imgs, ...logos].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
-          noAlt: imgs.filter((i) => !i.getAttribute("alt")).length,
+          // data-double: the sharp copy laid over a gallery picture that already has its alt text
+          noAlt: imgs.filter((i) => !i.getAttribute("alt") && !i.closest("[aria-hidden=true], [data-double]")).length,
           illustrations: document.querySelectorAll("main [data-art]").length,
           chosenFiles: [...imgs, ...logos].map((i) => new URL(i.currentSrc || i.src).pathname),
         };
@@ -158,9 +166,10 @@ for (const url of PAGES) {
       const shot = (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replaceAll("/", "_")) + `-${name}.png`;
       await page.screenshot({ path: path.join(reportDir, "screens", shot), fullPage: name === "desktop" });
       if (img.broken.length || img.noAlt || img.illustrations) failures++;
-      imageRows.push(
+      imageRows.push([
+        order,
         `| ${url} | ${name} | ${img.count} | ${img.logos} | ${img.broken.length ? img.broken.join(", ") : 0} | ${img.noAlt} | ${img.illustrations} | ${img.kb} | ${img.chosen} |`,
-      );
+      ]);
     }
     if (name === "desktop") {
       await page.addScriptTag({ content: axeSource });
@@ -173,8 +182,16 @@ for (const url of PAGES) {
     await page.close();
   }
   if (!loads || errors.length || overflow.length || axeCount !== "0") failures++;
-  log(`| ${url} | ${loads ? "yes" : "NO"} | ${errors.length ? errors.slice(0, 2).join("; ") : "none"} | ${overflow.length ? overflow.join(", ") : "none"} | ${axeCount} |`);
+  pageRows[order] = `| ${url} | ${loads ? "yes" : "NO"} | ${errors.length ? errors.slice(0, 2).join("; ") : "none"} | ${overflow.length ? overflow.join(", ") : "none"} | ${axeCount} |`;
 }
+// Three pages at a time
+const queue = PART === "features" ? [] : PAGES.map((url, order) => [url, order]);
+await Promise.all(
+  Array.from({ length: 3 }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await checkPage(...next);
+  }),
+);
+pageRows.forEach((r) => log(r));
 if (axeDetails.length) {
   log("\nAccessibility issues found:");
   axeDetails.forEach((d) => log(`- ${d}`));
@@ -184,12 +201,13 @@ log("\n### Images (phone and desktop)");
 log("\nEvery photo and logo must load, every photo must have alt text, and no illustration may remain. Logos are the GAU and school seals (decorative, beside their names). \"Small files\" = images the browser chose at 900px.");
 log("\n| Page | Width | Photos | Logos | Broken | Missing alt | Illustrations left | Image KB loaded | Small files |");
 log("|---|---|---|---|---|---|---|---|---|");
-imageRows.forEach((r) => log(r));
+imageRows.sort((a, b) => a[0] - b[0]).forEach(([, row]) => log(row));
 
 // ---------- 3. Feature checks ----------
 log("\n## 3. Feature checks");
 const checks = [];
 async function check(name, fn) {
+  if (PART === "pages") return;
   try {
     const detail = await fn();
     checks.push(`- PASS ${name}${detail ? `: ${detail}` : ""}`);
@@ -247,36 +265,142 @@ await check("Student portal links: menu, footer, sign-in, help and verification 
     if (!(await desk.locator(`main a[href='${href}']`).count())) throw new Error(`${url}: no link to ${href}`);
   }
 });
-// Image sliders (src/components/image-carousel.tsx): home illustration gallery and online learning photos
-const activeSlide = (p, sel) => p.locator(`${sel} [aria-roledescription=slide]`).evaluateAll((els) => els.findIndex((e) => e.dataset.active === "true"));
-await check("Image slider: arrows, dots, keyboard and pause work; only nearby pictures load", async () => {
-  const sel = "[aria-roledescription=carousel][aria-label='Campus illustrations']";
-  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
-  const slider = desk.locator(sel);
-  const slides = await slider.locator("[aria-roledescription=slide]").count();
-  if (slides !== 10) throw new Error(`${slides} slides, expected 10`);
-  // Every slide is an AI illustration, so every one carries the visible tag
-  const tags = await slider.locator("[aria-roledescription=slide] span", { hasText: /^Illustration$/ }).count();
-  if (tags !== slides) throw new Error(`${tags} Illustration tags for ${slides} slides`);
-  const imgsBefore = await slider.locator("img").count();
-  if (imgsBefore > 3) throw new Error(`${imgsBefore} pictures loaded before the slider moved (expected 3 at most)`);
-  await slider.scrollIntoViewIfNeeded();
-  await slider.getByRole("button", { name: "Next slide" }).click();
-  if ((await activeSlide(desk, sel)) !== 1) throw new Error("Next did not move to slide 2");
-  await slider.getByRole("button", { name: "Previous slide" }).click();
-  if ((await activeSlide(desk, sel)) !== 0) throw new Error("Previous did not move back to slide 1");
-  await slider.getByRole("button", { name: /^Show slide 5 of 10/ }).click();
-  if ((await activeSlide(desk, sel)) !== 4) throw new Error("Dot 5 did not show slide 5");
-  await slider.getByRole("button", { name: "Next slide" }).focus();
-  await desk.keyboard.press("ArrowRight");
-  if ((await activeSlide(desk, sel)) !== 5) throw new Error("Right arrow key did not move to slide 6");
-  await desk.keyboard.press("ArrowLeft");
-  if ((await activeSlide(desk, sel)) !== 4) throw new Error("Left arrow key did not move back");
-  await slider.getByRole("button", { name: "Pause slideshow" }).click();
-  if ((await slider.getAttribute("data-running")) !== "false") throw new Error("still playing after Pause");
-  await slider.getByRole("button", { name: "Play slideshow" }).click();
-  return `${slides} slides, ${imgsBefore} pictures loaded at first`;
+// Illustration gallery (src/components/gallery-stage.tsx)
+const galleryData = JSON.parse(readFileSync(path.join(root, "content", "gallery.json"), "utf8"));
+const galleryItems = galleryData.chapters.flatMap((c) => c.items);
+const galleryName = (p) => p.locator("[data-gallery] [data-picture-name]").textContent();
+await check("Gallery: every picture supplied is on the gallery page with its name, its tag and a working file", async () => {
+  await desk.goto(BASE + "/gallery/", { waitUntil: "networkidle" });
+  const shown = await desk.locator("main ul button").evaluateAll((bs) => bs.map((b) => ({ name: b.lastElementChild.textContent.trim(), src: b.querySelector("img").getAttribute("src"), tag: b.querySelector("span span").textContent.trim() })));
+  if (shown.length !== galleryItems.length) throw new Error(`${shown.length} pictures, expected ${galleryItems.length}`);
+  for (const [i, item] of galleryItems.entries()) {
+    if (shown[i].name !== item.name) throw new Error(`"${shown[i].name}" shown, expected "${item.name}"`);
+    if (shown[i].tag !== galleryData.tag) throw new Error(`${item.id}: tag missing`);
+  }
+  // Both files of every picture really decode in the browser
+  const bad = await desk.evaluate(async (files) => {
+    const failed = [];
+    const queue = [...files];
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let f = queue.shift(); f; f = queue.shift()) {
+        const img = new Image();
+        img.src = `/images/${f}`;
+        await img.decode().then(() => Math.abs(img.naturalWidth / img.naturalHeight - 16 / 9) > 0.02 && failed.push(`${f} is not 16:9`), () => failed.push(f));
+      }
+    }));
+    return failed;
+  }, galleryItems.flatMap((i) => [`${i.file}.webp`, `${i.file}-640.webp`]));
+  if (bad.length) throw new Error(`did not load: ${bad.join(", ")}`);
+  await desk.locator("main ul button").nth(50).click();
+  await desk.waitForFunction((n) => document.querySelector("[data-picture-name]").textContent.trim() === n, galleryItems[50].name, { timeout: 5000 });
+  return `${shown.length} pictures, ${galleryItems.length * 2} files`;
 });
+await check("Gallery: arrows, keyboard, chapters and pause work; only nearby pictures are on the page", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  const g = desk.locator("[data-gallery]");
+  if (await g.locator("img").count()) throw new Error("gallery pictures loaded before the visitor came near");
+  await g.scrollIntoViewIfNeeded();
+  await g.locator("figure[data-active] img").first().waitFor();
+  const cards = await g.locator("figure").count();
+  if (cards !== 5) throw new Error(`${cards} pictures on the page at once, expected 5`);
+  if ((await g.locator(".gallery-tag").count()) !== cards) throw new Error("a picture has no AI illustration tag");
+  const at = async () => Number(await g.getAttribute("data-index"));
+  await g.getByRole("button", { name: "Pause the gallery" }).click();
+  const start = await at();
+  await g.getByRole("button", { name: "Next picture" }).click();
+  if ((await at()) !== start + 1) throw new Error("Next did not move on");
+  await g.getByRole("button", { name: "Previous picture" }).click();
+  if ((await at()) !== start) throw new Error("Previous did not move back");
+  await desk.keyboard.press("ArrowRight");
+  if ((await at()) !== start + 1) throw new Error("Right arrow key did not move on");
+  if ((await g.getAttribute("data-running")) !== "false") throw new Error("still playing after Pause");
+  for (const c of galleryData.chapters) {
+    await g.getByRole("button", { name: new RegExp(`^${c.title}`) }).click();
+    if ((await galleryName(desk)).trim() !== c.items[0].name) throw new Error(`chapter ${c.title} does not start with ${c.items[0].name}`);
+  }
+  return `${galleryData.chapters.length} chapters`;
+});
+await check("Gallery plays on its own with real depth, and stays still for reduced motion", async () => {
+  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  await p.locator("[data-gallery]").scrollIntoViewIfNeeded();
+  const before = await galleryName(p);
+  await p.waitForFunction((n) => document.querySelector("[data-picture-name]").textContent !== n, before, { timeout: 16000 });
+  // Waiting pictures hang at different depths (the z part of their 3D position)
+  const depths = await p.locator("figure.gallery-card").evaluateAll((els) => els.map((e) => Math.round(new DOMMatrix(getComputedStyle(e).transform).m43)));
+  if (new Set(depths).size < 4) throw new Error(`depths ${depths.join(", ")}`);
+  await p.close();
+  const calm = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await calm.goto(BASE + "/", { waitUntil: "networkidle" });
+  await calm.locator("[data-gallery]").scrollIntoViewIfNeeded();
+  if (!(await calm.getByRole("button", { name: "Play the gallery" }).count())) throw new Error("plays although reduced motion is set");
+  if ((await calm.locator("[data-gallery]").getAttribute("data-running")) !== "false") throw new Error("running with reduced motion");
+  await calm.close();
+  return `depths ${depths.join(", ")}`;
+});
+await check("Gallery swipes on a phone", async () => {
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const room = mobile.locator(".gallery-room");
+  await room.scrollIntoViewIfNeeded();
+  await mobile.getByRole("button", { name: "Pause the gallery" }).click();
+  await room.scrollIntoViewIfNeeded();
+  const start = Number(await mobile.locator("[data-gallery]").getAttribute("data-index"));
+  const box = await room.boundingBox();
+  const y = box.y + box.height * 0.4;
+  await mobile.mouse.move(box.x + box.width * 0.8, y);
+  await mobile.mouse.down();
+  await mobile.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
+  await mobile.mouse.up();
+  const after = Number(await mobile.locator("[data-gallery]").getAttribute("data-index"));
+  await mobile.close();
+  if (after !== start + 1) throw new Error(`swipe left showed picture ${after + 1}, expected ${start + 2}`);
+});
+await check("Dr. Davidson's gallery disclaimer stands directly above the pictures, on the home and gallery pages", async () => {
+  const text = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).gallery.disclaimer;
+  for (const url of ["/", "/gallery/"]) {
+    await desk.goto(BASE + url, { waitUntil: "networkidle" });
+    const n = await desk.getByText(text, { exact: true }).count();
+    if (n !== 1) throw new Error(`${url}: disclaimer shown ${n} times`);
+    const gap = await desk.evaluate(() => document.querySelector(".gallery").getBoundingClientRect().top - document.querySelector("[data-gallery-disclaimer]").getBoundingClientRect().bottom);
+    if (gap < 0 || gap > 80) throw new Error(`${url}: ${Math.round(gap)}px between the disclaimer and the pictures`);
+  }
+});
+await check("Music: silent until asked, plays, continues on the next page, stops, and is remembered", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  const files = [];
+  p.on("request", (r) => /\.mp3/.test(r.url()) && files.push(r.url()));
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  if (files.length) throw new Error("music downloaded before the visitor asked for it");
+  const dock = p.locator("button.fixed[data-music-toggle]");
+  const playing = () => p.locator("button.fixed .music-bars[data-playing]").waitFor({ timeout: 8000 });
+  await dock.click();
+  await playing();
+  await p.locator("header").getByRole("link", { name: "Free education" }).click();
+  await p.waitForURL("**/free-education/");
+  await playing();
+  await p.reload({ waitUntil: "networkidle" });
+  if ((await dock.getAttribute("aria-pressed")) !== "true") throw new Error("choice forgotten after a reload");
+  await p.locator("main h1").click();
+  await playing();
+  await dock.click();
+  await dock.waitFor({ state: "detached" }); // off again: the button only stays on pages with the gallery
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  if ((await dock.getAttribute("aria-pressed")) !== "false") throw new Error("music on again after the visitor turned it off");
+  const tracks = [...readFileSync(path.join(root, "src", "lib", "music.ts"), "utf8").matchAll(/src: "([^"]+)"/g)].map((m) => m[1]);
+  for (const t of tracks) if ((await p.request.head(BASE + t)).status() !== 200) throw new Error(`${t} missing`);
+  await ctx.close();
+  return `${tracks.length} recordings`;
+});
+await check("The online education statement is word for word, once, and the old paragraph is gone", async () => {
+  await desk.goto(BASE + "/", { waitUntil: "networkidle" });
+  const n = await desk.getByText("Six of our institutions offer courses online today.", { exact: true }).count();
+  if (n !== 1) throw new Error(`shown ${n} times`);
+  if (await desk.getByText(/each writing for a different audience/).count()) throw new Error("old paragraph still there");
+});
+// Image slider (src/components/image-carousel.tsx): online learning photos
+const activeSlide = (p, sel) => p.locator(`${sel} [aria-roledescription=slide]`).evaluateAll((els) => els.findIndex((e) => e.dataset.active === "true"));
 await check("Image slider plays on its own, and stops for reduced motion", async () => {
   const sel = "[aria-roledescription=carousel][aria-label='Studying online']";
   await desk.goto(BASE + "/online-learning/", { waitUntil: "networkidle" });
@@ -294,22 +418,6 @@ await check("Image slider plays on its own, and stops for reduced motion", async
   await calm.close();
   if (label !== "Play slideshow") throw new Error(`with reduced motion the button says "${label}"`);
   return `moved from slide ${start + 1} to ${later + 1}`;
-});
-await check("Image slider swipes on a phone", async () => {
-  const sel = "[aria-roledescription=carousel][aria-label='Campus illustrations']";
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
-  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
-  const stage = mobile.locator(`${sel} > div`).first();
-  await stage.scrollIntoViewIfNeeded();
-  const box = await stage.boundingBox();
-  const y = box.y + box.height / 2;
-  await mobile.mouse.move(box.x + box.width * 0.8, y);
-  await mobile.mouse.down();
-  await mobile.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
-  await mobile.mouse.up();
-  const after = await activeSlide(mobile, sel);
-  await mobile.close();
-  if (after !== 1) throw new Error(`swipe left showed slide ${after + 1}, expected 2`);
 });
 await check("Homepage ends with Dr. Davidson's AI disclaimer in font size 9", async () => {
   const text = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).aiNotice.text;
@@ -352,12 +460,11 @@ await check("All GAU institutions are listed the same way on the home, schools a
   const names = groups.flatMap((g) => g.items.map((i) => i.name));
   for (const url of ["/", "/schools/", "/alliance/"]) {
     await desk.goto(BASE + url, { waitUntil: "networkidle" });
-    const found = await desk.locator("#family li span.font-semibold").allTextContents();
+    const found = await desk.locator("#family h3 a, #family li p, #family li:not(:has(p))").allTextContents();
     const missing = names.filter((n) => !found.includes(n));
     if (missing.length || found.length !== names.length) throw new Error(`${url}: ${found.length} names, missing ${missing.join(", ")}`);
-    // The total counts up once it scrolls into view
-    await desk.locator("#family .text-5xl").scrollIntoViewIfNeeded();
-    await desk.waitForFunction((n) => document.querySelector("#family .text-5xl")?.textContent?.trim() === n, String(names.length), { timeout: 5000 });
+    const text = await desk.locator("#family").textContent();
+    if (!text.includes(`${names.length} educational institutions so far`) || !text.includes("Six private universities so far")) throw new Error(`${url}: totals missing`);
   }
   return `${names.length} institutions on 3 pages`;
 });
@@ -549,5 +656,5 @@ server.kill();
 
 log(`\n## Summary\n\n${failures ? `${failures} check group(s) need attention.` : "All checks passed."}`);
 writeFileSync(path.join(reportDir, "REPORT.md"), lines.join("\n") + "\n");
-console.log(`\nReport written to qa-report/REPORT.md`);
+console.log(`\nReport written to ${path.relative(root, path.join(reportDir, "REPORT.md"))}`);
 process.exit(failures ? 1 : 0);

@@ -18,7 +18,7 @@ type Menu = { label: string; href?: string; items?: Item[]; schools?: true; alig
 const MENUS: Menu[] = [
   {
     label: "About us",
-    match: ["/about/", "/founder-message/", "/educational-philosophy/", "/faculty/", "/peace-and-human-development/"],
+    match: ["/about/", "/founder-message/", "/educational-philosophy/", "/faculty/", "/peace-and-human-development/", "/gallery/"],
     items: [
       { href: "/about/", label: "Who we are" },
       { href: "/about/#mission", label: "Mission and vision" },
@@ -27,6 +27,7 @@ const MENUS: Menu[] = [
       { href: "/about/#philosophy", label: "Leadership philosophy" },
       { href: "/faculty/", label: "Our faculty" },
       { href: "/peace-and-human-development/", label: "Peace and human development" },
+      { href: "/gallery/", label: "Illustration gallery" },
     ],
   },
   { label: "Our institutions", schools: true, match: ["/schools/", "/institutions/", "/alliance/"] },
@@ -123,7 +124,7 @@ export function SiteHeader({ brandName, identity, schools }: { brandName: string
     "nav-underline inline-flex min-h-10 items-center gap-1 px-1.5 text-[15px] 2xl:px-2.5 whitespace-nowrap font-medium text-ink/80 no-underline transition-colors hover:text-brand-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink";
 
   return (
-    <header className="header-elevate sticky top-0 z-40 bg-white/95 text-ink backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="header-elevate sticky top-0 z-40 bg-white/97 text-ink backdrop-blur">
       {/* Reading-progress bar (scroll-driven CSS; hidden where unsupported or with reduced motion) */}
       <div
         aria-hidden="true"
