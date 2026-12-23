@@ -1491,38 +1491,38 @@
     },
     {
       "id": "home-scene",
-      "title": "Home page hero: hillside campus at dusk",
+      "title": "Home page banner: Global Allied Universities campus",
       "brief": "GAU campus illustration (AI-generated), always shown with its visible Illustration tag.",
       "placements": [
-        "Home page, hero"
+        "Home page, top banner"
       ],
       "aspect": "16/9",
       "art": "campus",
       "required": false,
-      "file": "illustrations/gau-campus-dusk-hero.webp",
-      "alt": "Illustration of an imagined campus: a hillside of stone halls at dusk, with a clock tower, a stream and an iron gate. GAU courses are taught online.",
+      "file": "illustrations/gau-campus-banner.webp",
+      "alt": "Illustration of an imagined campus: a domed hall with the name Global Allied Universities above its columns, wide stone steps, waterfalls, a bridge over a stream, and students in the rose gardens. GAU courses are taught online.",
       "label": "AI illustration",
       "status": "approved",
       "source": {
         "provider": "GAU",
-        "id": "campus-illustration-hillside-campus-at-dusk",
-        "title": "AI-generated campus illustration (hillside-campus-at-dusk), supplied for the website",
-        "localFile": "assets/originals/gallery/hillside-campus-at-dusk.jpg",
+        "id": "campus-illustration-banner",
+        "title": "AI-generated campus illustration (top banner), supplied for the website",
+        "localFile": "assets/originals/gau-campus-banner.jpg",
         "pageUrl": null,
         "aiGenerated": true,
-        "quality": 62,
+        "quality": 66,
         "photographer": "Not applicable (AI-generated; tool not stated)",
         "photographerUrl": null,
         "location": "Imagined; not a real place and not a GAU campus",
-        "license": "Supplied to Zaka for this website (Dr. Davidson’s WhatsApp pictures of 22 Dec 2026); AI tool not stated",
+        "license": "Supplied to Zaka for this website (WhatsApp picture of 24 Dec 2026); AI tool not stated",
         "licenseUrl": null,
-        "retrievedOn": "2026-12-23",
+        "retrievedOn": "2026-12-24",
         "crop": "16/9"
       },
       "approval": {
         "by": "Zaka, for Dr. Davidson",
-        "on": "2026-12-23",
-        "basis": "Master prompt of 23 Dec 2026: use all supplied images and raise the visual standard of the site. Shown with a visible AI illustration tag."
+        "on": "2026-12-24",
+        "basis": "Asked for as the top banner of the website on 24 Dec 2026. Shown with a visible AI illustration tag."
       }
     },
     {

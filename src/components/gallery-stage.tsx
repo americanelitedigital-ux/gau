@@ -30,10 +30,13 @@ const useReducedMotion = () =>
 const large = (p: GalleryPicture) => `/images/${p.file}.webp`;
 const small = (p: GalleryPicture) => `/images/${p.file}-640.webp`;
 
-/** All chapters woven together evenly, so gardens, halls and evening interiors take turns */
+/** The first chapter opens the journey, in its own order; the others follow, woven together evenly so that gardens,
+    halls and evening interiors take turns */
 function weave(pictures: GalleryPicture[], chapters: GalleryChapter[]): GalleryPicture[] {
+  const lead = chapters[0]?.id;
   const seen: Record<string, number> = {};
-  return pictures
+  const rest = pictures
+    .filter((p) => p.chapter !== lead)
     .map((p) => {
       const count = chapters.find((c) => c.id === p.chapter)?.count ?? 1;
       const nth = seen[p.chapter] ?? 0;
@@ -42,6 +45,7 @@ function weave(pictures: GalleryPicture[], chapters: GalleryChapter[]): GalleryP
     })
     .sort((a, b) => a.at - b.at)
     .map((x) => x.p);
+  return [...pictures.filter((p) => p.chapter === lead), ...rest];
 }
 
 type Move = "right" | "left" | "front" | "above";

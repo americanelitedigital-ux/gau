@@ -55,10 +55,11 @@ export function MusicDock() {
     <button
       type="button"
       data-music-toggle=""
+      data-music-dock=""
       aria-pressed={m.on}
       aria-label={m.on ? "Background music is on. Turn it off" : "Background music is off. Turn it on"}
       onClick={toggleMusic}
-      className={`fixed right-4 bottom-4 z-30 inline-flex h-12 min-w-12 items-center justify-center gap-2.5 rounded-full text-sm sm:px-4 font-semibold shadow-[0_12px_28px_-10px_rgb(17_24_39/0.55)] ring-1 transition hover:-translate-y-0.5 sm:right-auto sm:bottom-6 sm:left-6 ${
+      className={`fixed right-4 bottom-20 z-30 inline-flex h-12 min-w-12 items-center justify-center gap-2.5 rounded-full text-sm sm:px-4 font-semibold shadow-[0_12px_28px_-10px_rgb(17_24_39/0.55)] ring-1 transition hover:-translate-y-0.5 sm:right-6 sm:bottom-6 sm:w-26 ${
         m.on ? "bg-brand-soft text-indigo-950 ring-brand-soft" : "bg-indigo-950 text-white ring-white/20"
       }`}
     >

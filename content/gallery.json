@@ -2,12 +2,58 @@
   "status": "approved",
   "approval": {
     "by": "Zaka, for Dr. Davidson",
-    "on": "2026-12-23",
-    "basis": "Master prompt of 23 Dec 2026: use all supplied images in the gallery. Pictures from Dr. Davidson's four WhatsApp folders of 22 Dec 2026."
+    "on": "2026-12-24",
+    "basis": "Master prompt of 23 Dec 2026: use all supplied images in the gallery. Pictures from Dr. Davidson's four WhatsApp folders of 22 Dec 2026. Six pictures added on 24 Dec 2026 at Zaka’s request: the banner picture and the five in the WhatsApp folder of 24 Dec 2026."
   },
-  "source": "All 110 different pictures in the four folders, plus the ten of 16 Dec 2026. Every picture is an AI-generated illustration of an imagined campus and carries a visible tag. Not supplied at full size, only as small thumbnails in screenshots: Engineering Plaza and Women Pioneers Garden. Files are made by npm run gallery.",
+  "source": "All 110 different pictures in the four folders, the ten of 16 Dec 2026, and six added on 24 Dec 2026. Every picture is an AI-generated illustration of an imagined campus and carries a visible tag. Not supplied at full size, only as small thumbnails in screenshots: Engineering Plaza and Women Pioneers Garden. Files are made by npm run gallery.",
   "tag": "AI illustration",
   "chapters": [
+    {
+      "id": "global-allied-universities",
+      "title": "Global Allied Universities",
+      "names": "Descriptive names written for the website; the pictures came without names",
+      "items": [
+        {
+          "id": "gau-grand-campus",
+          "name": "Grand Campus and Waterfalls",
+          "file": "illustrations/gau-campus-banner",
+          "alt": "Illustration of an imagined campus: a domed hall marked “Global Allied Universities” above wide stone steps, waterfalls and rose gardens"
+        },
+        {
+          "id": "gau-green-dome-courtyard",
+          "name": "Green Dome Courtyard",
+          "file": "gallery/green-dome-courtyard",
+          "alt": "Illustration of an imagined campus: students in a garden courtyard with a fountain, before a domed hall marked “Global Allied Universities”"
+        },
+        {
+          "id": "gau-grand-portico",
+          "name": "Grand Portico and Roses",
+          "file": "gallery/grand-portico-and-roses",
+          "alt": "Illustration of an imagined campus: a columned hall marked “Global Allied Universities” with navy and red banners, and roses in front"
+        },
+        {
+          "id": "gau-fountain-court",
+          "name": "Fountain Court",
+          "file": "gallery/fountain-court",
+          "alt": "Illustration of an imagined campus: a stone building marked “Global Allied Universities” behind a fountain",
+          "original": "assets/originals/gau-campus-illustration-fountain.jpg"
+        },
+        {
+          "id": "gau-entrance-archway",
+          "name": "Entrance Archway",
+          "file": "gallery/entrance-archway",
+          "alt": "Illustration of an imagined campus: an archway gate marked “Global Allied Universities” opening onto a lawn",
+          "original": "assets/originals/gau-campus-illustration-archway.jpg"
+        },
+        {
+          "id": "gau-campus-from-above",
+          "name": "Campus from Above",
+          "file": "gallery/campus-from-above",
+          "alt": "Illustration of an imagined campus: the campus seen from above, with a domed hall, gardens and a gate marked “Global Allied Universities”",
+          "original": "assets/originals/gau-campus-illustration-aerial.jpg"
+        }
+      ]
+    },
     {
       "id": "grand-halls",
       "title": "Grand Halls",

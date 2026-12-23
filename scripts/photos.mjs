@@ -115,7 +115,7 @@ const lines = [
   "## Illustration gallery",
   "",
   "The gallery pictures are listed in `content/gallery.json` (names, alt text, approval) and made by `npm run gallery` from",
-  "`assets/originals/gallery/`. All are AI-generated illustrations supplied by Dr. Davidson on 22 Dec 2026; the AI tool was",
+  "`assets/originals/gallery/`. All are AI-generated illustrations, supplied from 16 to 24 Dec 2026; the AI tool was",
   "not stated. Every one carries a visible “AI illustration” tag.",
   "",
   "## Slots without a photograph",

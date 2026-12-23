@@ -508,6 +508,18 @@
   }
 }
 
+/* Where the music button is shown, "Back to top" makes room: above it on phones, beside it on wider screens.
+   Outside the layers, so it wins over the button's own position classes. */
+body:has([data-music-dock]) .back-to-top {
+  bottom: 9rem;
+}
+@media (width >= 40rem) {
+  body:has([data-music-dock]) .back-to-top {
+    right: 8.75rem;
+    bottom: 1.5rem;
+  }
+}
+
 /* ---------- Scroll-driven: hero parallax, back-to-top button and its progress ring ---------- */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -560,32 +572,54 @@
 }
 
 /* ==========================================================================================
-   Hero: an illustrated campus at dusk, with a slow camera move
+   Hero: the campus banner. The picture keeps its own colours at the top; only its foot fades into the page's
+   night blue, where the words begin
    ========================================================================================== */
 @layer components {
+  .hero {
+    --scene: 90vw;
+    --words: 0.7;
+  }
+  @media (width >= 40rem) {
+    .hero {
+      --scene: 72vw;
+      --words: 0.6;
+    }
+  }
+  @media (width >= 64rem) {
+    .hero {
+      /* The whole width of the picture; its foot is trimmed when the window is low */
+      --scene: min(56.25vw, max(34rem, 100svh - 7rem));
+      --words: 0.52;
+    }
+  }
+  .hero-picture {
+    height: var(--scene);
+  }
+  .hero-words {
+    padding-top: calc(var(--scene) * var(--words));
+  }
+  .hero-title {
+    text-shadow: 0 2px 18px rgb(11 8 38 / 0.7);
+  }
   .hero-scene img {
-    animation: hero-push 26s ease-in-out infinite alternate;
-    transform-origin: 70% 45%;
+    animation: hero-push 30s ease-in-out infinite alternate;
+    transform-origin: 42% 0%;
   }
   /* The tag is drawn above the shade instead (src/app/page.tsx), where it stays readable */
   .hero-scene > span {
     display: none;
   }
-  /* Darkens the side the words stand on, and the foot, so white text always has contrast */
+  /* Starts just above the words, so white text always has contrast and the building stays bright */
   .hero-shade {
-    background:
-      linear-gradient(to right, rgb(11 8 38 / 0.96) 0%, rgb(11 8 38 / 0.9) 34%, rgb(11 8 38 / 0.42) 62%, rgb(11 8 38 / 0.12) 100%),
-      linear-gradient(to top, rgb(11 8 38 / 0.95) 0%, rgb(11 8 38 / 0.35) 30%, transparent 55%);
-  }
-  .hero-light {
-    background: radial-gradient(42% 60% at 82% 12%, rgb(255 179 71 / 0.42), transparent 70%);
-    mix-blend-mode: screen;
-    animation: breathe 11s ease-in-out infinite;
-  }
-  @media (width < 64rem) {
-    .hero-shade {
-      background: linear-gradient(to bottom, rgb(11 8 38 / 0.72) 0%, rgb(11 8 38 / 0.88) 30%, rgb(11 8 38 / 0.94) 100%);
-    }
+    --at: calc(var(--words) * 100%);
+    background: linear-gradient(
+      to bottom,
+      transparent calc(var(--at) - 16%),
+      rgb(11 8 38 / 0.78) var(--at),
+      rgb(11 8 38 / 0.9) calc(var(--at) + 16%),
+      var(--color-night) 100%
+    );
   }
 }
 @keyframes hero-push {
@@ -593,7 +627,7 @@
     transform: scale(1);
   }
   to {
-    transform: scale(1.12);
+    transform: scale(1.06);
   }
 }
 @keyframes breathe {
@@ -986,7 +1020,6 @@
   .carousel-caption,
   .glow-border::after,
   .hero-scene img,
-  .hero-light,
   .gallery-beams,
   .gallery-dust i,
   .gallery-sheen,

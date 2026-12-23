@@ -1,5 +1,17 @@
 # Changelog
 
+## 24 Dec 2026: new top banner
+
+- The picture supplied on 24 Dec (the campus with "Global Allied Universities" on its main hall) is the banner of the home
+  page. It keeps its own colours; the headline now stands at its foot instead of over the building, on one line on wide
+  screens. The earlier dusk picture stays in the gallery.
+- The Music button moved from the bottom left to the bottom right, so it no longer covers "Start Learning Today" on
+  laptops; on phones Ask GAU now sits lowest, clear of the text; `npm run qa` checks this at eight screen sizes.
+- Illustration gallery: a new opening chapter, "Global Allied Universities", with six pictures that carry the GAU name: the
+  banner picture, two new ones, and three that were only on other pages (About, Admissions, home page foot). They play
+  first; the other chapters follow, mixed as before. 126 in total, in nine chapters.
+- Gallery text: "Dedicated to the Betterment of Humanity." now ends with a full stop.
+
 ## 23 Dec 2026: new phone number
 
 - Phone is now 213-269-4000 everywhere (it was +1 (310) 766-6600): footer, contact page, school pages, FAQ and policies. The footer shows

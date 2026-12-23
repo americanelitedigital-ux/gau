@@ -169,55 +169,57 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationData()) }} />
-      {/* ---------------- Hero: GAU's promise over an illustrated campus at dusk, with the calls to action, search and the
-          offerings at a glance ---------------- */}
-      <section className="on-dark relative isolate overflow-hidden bg-night text-white">
-        <ImageSlot id="home-scene" priority sizes="100vw" position="60% 40%" className="hero-scene absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
+      {/* ---------------- Hero: the campus banner, clear at the top so the building and its name are in full view; GAU's
+          promise stands at its foot, with the calls to action, search and the offerings at a glance ---------------- */}
+      <section className="hero on-dark relative isolate overflow-hidden bg-night text-white">
+        <div className="hero-picture absolute inset-x-0 top-0 -z-10 overflow-hidden">
+          <ImageSlot id="home-scene" priority sizes="(min-width: 1024px) 100vw, 160vw" position="30% 0%" className="hero-scene absolute inset-0" />
+          <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
+        </div>
         <span aria-hidden="true" className="absolute top-3 right-3 rounded bg-night/75 px-2 py-0.5 text-xs text-white">
           AI illustration
         </span>
-        <div className="mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:pt-20">
-          <div className="grid grid-cols-1 items-end gap-12 lg:min-h-[36rem] lg:grid-cols-[1.75fr_1fr]">
+        <div className="hero-words mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+          {/* On wide screens the same words already stand in the bar at the top of the page */}
+          <p className="animate-rise text-base text-brand-soft sm:text-lg lg:hidden">{h.identity}</p>
+          <h1 className="hero-title animate-rise mt-2 text-[clamp(2.1rem,10.6vw,3.75rem)] leading-[1.06] text-balance text-white [--d:100ms] sm:text-6xl xl:text-[3.6rem]">
+            <Claim
+              status={h.status as "approved" | "pending"}
+              reviewRef="Homepage copy supplied by GAU; content/home.json"
+            >
+              {h.headline.lead} {/* The underline sits under the last two words, which never wrap apart */}
+              <em>
+                {emphasisStart}{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  {emphasisEnd}
+                  {/* Hand-drawn underline that draws itself after the headline appears */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 14"
+                    preserveAspectRatio="none"
+                    className="absolute -bottom-2 left-0 h-3 w-full overflow-visible"
+                  >
+                    <path
+                      className="draw-stroke"
+                      d="M3 10 C 70 3, 140 2, 200 6 S 280 12, 297 5"
+                      fill="none"
+                      stroke="var(--color-brand)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      pathLength={100}
+                    />
+                  </svg>
+                </span>
+              </em>
+            </Claim>
+          </h1>
+          <div data-hero-main="" className="mt-7 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
             <div className="min-w-0">
-              <p className="animate-rise text-base text-brand-soft sm:text-lg">{h.identity}</p>
-              <h1 className="animate-rise mt-4 text-[2.9rem] leading-[1.02] text-white [--d:100ms] min-[400px]:text-[3.3rem] sm:text-7xl lg:text-[5rem]">
-                <Claim
-                  status={h.status as "approved" | "pending"}
-                  reviewRef="Homepage copy supplied by GAU; content/home.json"
-                >
-                  {h.headline.lead} {/* The underline sits under the last two words, which never wrap apart */}
-                  <em>
-                    {emphasisStart}{" "}
-                    <span className="relative inline-block whitespace-nowrap">
-                      {emphasisEnd}
-                      {/* Hand-drawn underline that draws itself after the headline appears */}
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 300 14"
-                        preserveAspectRatio="none"
-                        className="absolute -bottom-2 left-0 h-3 w-full overflow-visible"
-                      >
-                        <path
-                          className="draw-stroke"
-                          d="M3 10 C 70 3, 140 2, 200 6 S 280 12, 297 5"
-                          fill="none"
-                          stroke="var(--color-brand)"
-                          strokeWidth="4"
-                          strokeLinecap="round"
-                          pathLength={100}
-                        />
-                      </svg>
-                    </span>
-                  </em>
-                </Claim>
-              </h1>
-              <p className="animate-rise mt-8 text-lg font-semibold text-white [--d:150ms]">{h.tagline}</p>
-              <p className="animate-rise mt-2 max-w-2xl text-lg leading-relaxed text-white/80 [--d:200ms]">{h.intro}</p>
+              <p className="animate-rise text-lg font-semibold text-white [--d:150ms]">{h.tagline}</p>
+              <p className="animate-rise mt-2 max-w-3xl text-lg leading-relaxed text-white/85 [--d:200ms]">{h.intro}</p>
 
               {/* The three calls to action from GAU's copy */}
-              <div className="animate-rise mt-8 flex flex-wrap gap-3 [--d:250ms]">
+              <div className="animate-rise mt-6 flex flex-wrap gap-3 [--d:250ms]">
                 <CtaLink href="/courses/" primary dark>
                   {h.ctas.start}
                 </CtaLink>
@@ -228,46 +230,46 @@ export default function HomePage() {
                   {h.ctas.programs}
                 </CtaLink>
               </div>
-
-              <form
-                action="/courses/"
-                method="get"
-                role="search"
-                aria-label="Search courses"
-                className="animate-rise mt-6 max-w-xl [--d:300ms]"
-              >
-                <div className="flex items-center gap-2 rounded-lg bg-white p-1.5 pl-4 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)] focus-within:ring-3 focus-within:ring-brand-soft">
-                  <SearchIcon className="size-5 shrink-0 text-ink-muted" />
-                  <label htmlFor="hero-q" className="sr-only">
-                    Search courses
-                  </label>
-                  <input
-                    id="hero-q"
-                    name="q"
-                    type="search"
-                    placeholder="What do you want to learn?"
-                    className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="min-h-12 shrink-0 rounded-md bg-indigo-900 px-5 font-semibold text-white transition hover:bg-indigo-800 sm:px-6"
-                  >
-                    Search
-                  </button>
-                </div>
-              </form>
             </div>
 
-            {/* Three ways in, set low so the campus stays in view */}
-            <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <HeroTile slot="home-hero" href="/courses/" caption={`Browse all ${courses.length} courses`} delay="[--d:350ms]" />
-              <HeroTile slot="home-online" href="/online-learning/" caption="How online learning works" delay="[--d:450ms]" />
-              <HeroTile slot="home-programs" href="/programs/" caption="Programs by topic" delay="[--d:550ms]" />
-            </ul>
+            <form
+              action="/courses/"
+              method="get"
+              role="search"
+              aria-label="Search courses"
+              className="animate-rise max-w-xl [--d:300ms] lg:-mt-2 lg:max-w-none"
+            >
+              <div className="flex items-center gap-2 rounded-lg bg-white p-1.5 pl-4 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)] focus-within:ring-3 focus-within:ring-brand-soft">
+                <SearchIcon className="size-5 shrink-0 text-ink-muted" />
+                <label htmlFor="hero-q" className="sr-only">
+                  Search courses
+                </label>
+                <input
+                  id="hero-q"
+                  name="q"
+                  type="search"
+                  placeholder="What do you want to learn?"
+                  className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="min-h-12 shrink-0 rounded-md bg-indigo-900 px-5 font-semibold text-white transition hover:bg-indigo-800 sm:px-6"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
           </div>
 
+          {/* Three ways in */}
+          <ul className="mt-10 grid gap-3 lg:grid-cols-3">
+            <HeroTile slot="home-hero" href="/courses/" caption={`Browse all ${courses.length} courses`} delay="[--d:350ms]" />
+            <HeroTile slot="home-online" href="/online-learning/" caption="How online learning works" delay="[--d:450ms]" />
+            <HeroTile slot="home-programs" href="/programs/" caption="Programs by topic" delay="[--d:550ms]" />
+          </ul>
+
           {/* The offerings at a glance */}
-          <dl className="mt-14 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:grid-cols-4">
             {stats.map((s, i) => (
               <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-white/20 md:pl-8" : ""}`}>
                 <dt className="sr-only">{s.label}</dt>

@@ -69,8 +69,14 @@ says it is an illustration and that GAU courses are taught online; the content c
 | `illustrations/gau-campus-amphitheatre.webp` (and `-900` size) | Home page, illustration gallery, Invite our founder to speak page | **AI illustration**: AI-generated campus illustration (amphitheatre), supplied for the website | `assets/originals/gau-campus-illustration-amphitheatre.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (4)); creator and AI tool not stated | 2026-12-16 |
 | `illustrations/gau-campus-boathouse.webp` (and `-900` size) | Home page, illustration gallery, Global alumni association page | **AI illustration**: AI-generated campus illustration (boathouse), supplied for the website | `assets/originals/gau-campus-illustration-boathouse.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM (5)); creator and AI tool not stated | 2026-12-16 |
 | `illustrations/gau-campus-clock-tower.webp` (and `-900` size) | Home page, illustration gallery | **AI illustration**: AI-generated campus illustration (clock tower), supplied for the website | `assets/originals/gau-campus-illustration-clock-tower.jpg` | Supplied to Zaka for this website (WhatsApp image of 2026-12-15 5.52.40 AM); creator and AI tool not stated | 2026-12-16 |
-| `illustrations/gau-campus-dusk-hero.webp` (and `-900` size) | Home page, hero | **AI illustration**: AI-generated campus illustration (hillside-campus-at-dusk), supplied for the website | `assets/originals/gallery/hillside-campus-at-dusk.jpg` | Supplied to Zaka for this website (Dr. Davidson’s WhatsApp pictures of 22 Dec 2026); AI tool not stated | 2026-12-23 |
+| `illustrations/gau-campus-banner.webp` (and `-900` size) | Home page, top banner | **AI illustration**: AI-generated campus illustration (top banner), supplied for the website | `assets/originals/gau-campus-banner.jpg` | Supplied to Zaka for this website (WhatsApp picture of 24 Dec 2026); AI tool not stated | 2026-12-24 |
 | `illustrations/gau-campus-flagship.webp` (and `-900` size) | Home, schools and alliance pages, family of institutions | **AI illustration**: AI-generated campus illustration (evening-monument-promenade), supplied for the website | `assets/originals/gallery/evening-monument-promenade.jpg` | Supplied to Zaka for this website (Dr. Davidson’s WhatsApp pictures of 22 Dec 2026); AI tool not stated | 2026-12-23 |
+
+## Illustration gallery
+
+The gallery pictures are listed in `content/gallery.json` (names, alt text, approval) and made by `npm run gallery` from
+`assets/originals/gallery/`. All are AI-generated illustrations, supplied from 16 to 24 Dec 2026; the AI tool was
+not stated. Every one carries a visible “AI illustration” tag.
 
 ## Slots without a photograph
 

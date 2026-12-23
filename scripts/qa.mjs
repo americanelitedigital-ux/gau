@@ -583,6 +583,12 @@ await check("Floating buttons never cover the last lines of the footer", async (
         if (!texts.length) return ["no footer text found"];
         const floats = [...document.querySelectorAll("button, a")].filter((el) => getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().width > 0);
         if (floats.length < 3) return [`only ${floats.length} floating buttons found`];
+        const name = (el) => el.textContent.trim() || el.getAttribute("aria-label");
+        for (const [i, one] of floats.entries())
+          for (const two of floats.slice(i + 1)) {
+            const a = one.getBoundingClientRect(), b = two.getBoundingClientRect();
+            if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) return [`"${name(one)}" and "${name(two)}" are on top of each other`];
+          }
         return floats.flatMap((el) => {
           const f = el.getBoundingClientRect();
           return texts.filter(({ b }) => b.left < f.right && b.right > f.left && b.top < f.bottom && b.bottom > f.top).map(({ t }) => `"${el.textContent.trim() || el.getAttribute("aria-label")}" covers "${t}"`);
@@ -594,6 +600,35 @@ await check("Floating buttons never cover the last lines of the footer", async (
     await p.close();
   }
   return `${widths.length} screen widths`;
+});
+await check("Home banner: the campus picture loads, and nothing floats over the headline, buttons or search on the first screen", async () => {
+  const p = await browser.newPage();
+  const sizes = [[360, 740], [390, 844], [820, 1180], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]];
+  try {
+    for (const [width, height] of sizes) {
+      await p.setViewportSize({ width, height });
+      await p.goto(BASE + "/", { waitUntil: "load" });
+      await p.waitForSelector("[data-music-dock]");
+      await p.getByRole("button", { name: /Ask GAU/i }).first().waitFor();
+      const problem = await p.evaluate(() => {
+        const img = document.querySelector(".hero-scene img");
+        if (!img.currentSrc.includes("gau-campus-banner") || !img.naturalWidth) return "the banner picture did not load";
+        if (!document.querySelector("h1").getBoundingClientRect().height) return "no headline";
+        const main = [...document.querySelectorAll("h1, [data-hero-main] a, [data-hero-main] form")];
+        const floats = [...document.querySelectorAll("button, a")].filter((el) => getComputedStyle(el).position === "fixed" && getComputedStyle(el).opacity !== "0" && el.getBoundingClientRect().width > 0);
+        for (const f of floats)
+          for (const m of main) {
+            const a = f.getBoundingClientRect(), b = m.getBoundingClientRect();
+            if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) return `"${f.textContent.trim() || f.getAttribute("aria-label")}" covers "${m.textContent.trim().slice(0, 30)}"`;
+          }
+        return "";
+      });
+      if (problem) throw new Error(`${width}x${height}: ${problem}`);
+    }
+  } finally {
+    await p.close();
+  }
+  return `${sizes.length} screen sizes`;
 });
 await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
   const icons = await desk.evaluate(() =>

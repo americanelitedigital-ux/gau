@@ -4,6 +4,7 @@
 // Output per picture: public/images/<file>.webp (up to 1,400px wide) and public/images/<file>-640.webp.
 // Also writes content/gallery-tones.json: three colours per picture (top, middle, foot), painted in the frame until the
 // picture has loaded, so a frame is never empty.
+// A picture that is also used elsewhere on the site names its original in "original".
 // The ten pictures of the first collection keep the large files made by "npm run photos"; only the 640px one is added.
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -22,7 +23,7 @@ let total = 0;
 let made = 0;
 async function make(item) {
   const own = item.file.startsWith("gallery/");
-  const raw = own ? path.join(root, "assets", "originals", `${item.file}.jpg`) : path.join(images, `${item.file}.webp`);
+  const raw = own ? path.join(root, item.original ?? `assets/originals/${item.file}.jpg`) : path.join(images, `${item.file}.webp`);
   if (!existsSync(raw)) throw new Error(`Original not found for ${item.id}: ${raw}`);
   const { width } = await sharp(raw).metadata();
   const px = await sharp(raw).resize(1, 3, { fit: "fill" }).removeAlpha().raw().toBuffer();

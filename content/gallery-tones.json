@@ -1,4 +1,34 @@
 {
+ "gau-grand-campus": [
+  "#82817a",
+  "#7b6948",
+  "#6f5e43"
+ ],
+ "gau-green-dome-courtyard": [
+  "#8b877c",
+  "#7c5f3b",
+  "#7d6a43"
+ ],
+ "gau-grand-portico": [
+  "#86878e",
+  "#876d50",
+  "#6d5232"
+ ],
+ "gau-fountain-court": [
+  "#998881",
+  "#856140",
+  "#7c5b36"
+ ],
+ "gau-entrance-archway": [
+  "#8f9295",
+  "#8f694b",
+  "#845f43"
+ ],
+ "gau-campus-from-above": [
+  "#7b6a4e",
+  "#876842",
+  "#7a5f35"
+ ],
  "hillside-campus-at-dusk": [
   "#907963",
   "#6f5438",
