@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { GalleryChapter, GalleryPicture } from "@/lib/gallery";
 import { ChevronLeft, ChevronRight, ExpandIcon, PauseIcon, PlayIcon } from "./icons";
+import { GalleryPlaque } from "./gallery-plaque";
 import { MusicButton } from "./music-control";
 
 const INTERVAL = 7000;
@@ -200,6 +201,7 @@ export function GalleryStage({
       aria-roledescription="carousel"
       aria-label="Campus illustrations"
       data-gallery=""
+      data-in-view={inView ? "" : undefined}
       data-running={running ? "true" : "false"}
       data-index={index}
       className="gallery"
@@ -284,6 +286,7 @@ export function GalleryStage({
                     {tag}
                   </span>
                 </div>
+                <GalleryPlaque seal={near} />
                 {near ? (
                   <span aria-hidden="true" className="gallery-reflection">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

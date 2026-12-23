@@ -5,6 +5,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import type { GalleryChapter, GalleryPicture } from "@/lib/gallery";
+import { GalleryPlaque } from "./gallery-plaque";
 import { GalleryStage } from "./gallery-stage";
 
 export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPicture[]; chapters: GalleryChapter[]; tag: string }) {
@@ -37,22 +38,23 @@ export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPict
                       }}
                       className="group block w-full text-left"
                     >
-                      <span
-                        style={{ background: `linear-gradient(${p.tones.join(", ")})` }}
-                        className="shadow-card relative block aspect-video overflow-hidden rounded-md ring-1 ring-black/10 group-aria-[current=true]:ring-3 group-aria-[current=true]:ring-brand-ink">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={`/images/${p.file}-640.webp`}
-                          alt={p.alt}
-                          width={640}
-                          height={360}
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-cover transition duration-700 group-hover:scale-105"
-                        />
-                        <span aria-hidden="true" className="absolute bottom-2 left-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] leading-tight text-white">
-                          {tag}
+                      <span className="shadow-card block overflow-hidden rounded-md ring-1 ring-black/10 group-aria-[current=true]:ring-3 group-aria-[current=true]:ring-brand-ink">
+                        <span style={{ background: `linear-gradient(${p.tones.join(", ")})` }} className="relative block aspect-video overflow-hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`/images/${p.file}-640.webp`}
+                            alt={p.alt}
+                            width={640}
+                            height={360}
+                            loading="lazy"
+                            decoding="async"
+                            className="size-full object-cover transition duration-700 group-hover:scale-105"
+                          />
+                          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] leading-tight text-white">
+                            {tag}
+                          </span>
                         </span>
+                        <GalleryPlaque small />
                       </span>
                       <span className="mt-3 block leading-snug font-semibold text-ink group-hover:text-brand-ink">{p.name}</span>
                     </button>

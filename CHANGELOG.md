@@ -1,5 +1,12 @@
 # Changelog
 
+## 24 Dec 2026: the GAU name on every gallery picture
+
+- Every gallery picture now has a plaque along its foot with GAU's seal and "Global Allied Universities"
+  (`src/components/gallery-plaque.tsx`), in the carousel and in the list on `/gallery/`. The 110 pictures of 22 Dec show
+  "American Elite University" on the buildings; the pictures themselves are unchanged. Asked for by Zaka.
+- On phones the floating Music button steps aside while the gallery, which has its own, is on screen.
+
 ## 24 Dec 2026: new top banner
 
 - The picture supplied on 24 Dec (the campus with "Global Allied Universities" on its main hall) is the banner of the home

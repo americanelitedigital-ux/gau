@@ -271,11 +271,12 @@ const galleryItems = galleryData.chapters.flatMap((c) => c.items);
 const galleryName = (p) => p.locator("[data-gallery] [data-picture-name]").textContent();
 await check("Gallery: every picture supplied is on the gallery page with its name, its tag and a working file", async () => {
   await desk.goto(BASE + "/gallery/", { waitUntil: "networkidle" });
-  const shown = await desk.locator("main ul button").evaluateAll((bs) => bs.map((b) => ({ name: b.lastElementChild.textContent.trim(), src: b.querySelector("img").getAttribute("src"), tag: b.querySelector("span span").textContent.trim() })));
+  const shown = await desk.locator("main ul button").evaluateAll((bs) => bs.map((b) => ({ name: b.lastElementChild.textContent.trim(), src: b.querySelector("img").getAttribute("src"), tag: b.querySelector("span span").textContent.trim(), plaque: b.querySelector(".gallery-plaque img") ? b.querySelector(".gallery-plaque").textContent.trim() : "" })));
   if (shown.length !== galleryItems.length) throw new Error(`${shown.length} pictures, expected ${galleryItems.length}`);
   for (const [i, item] of galleryItems.entries()) {
     if (shown[i].name !== item.name) throw new Error(`"${shown[i].name}" shown, expected "${item.name}"`);
     if (shown[i].tag !== galleryData.tag) throw new Error(`${item.id}: tag missing`);
+    if (shown[i].plaque !== "Global Allied Universities") throw new Error(`${item.id}: no plaque with the GAU seal and name`);
   }
   // Both files of every picture really decode in the browser
   const bad = await desk.evaluate(async (files) => {
@@ -304,6 +305,7 @@ await check("Gallery: arrows, keyboard, chapters and pause work; only nearby pic
   const cards = await g.locator("figure").count();
   if (cards !== 5) throw new Error(`${cards} pictures on the page at once, expected 5`);
   if ((await g.locator(".gallery-tag").count()) !== cards) throw new Error("a picture has no AI illustration tag");
+  if ((await g.locator(".gallery-plaque img").count()) !== cards) throw new Error("a picture has no plaque with the GAU seal and name");
   const at = async () => Number(await g.getAttribute("data-index"));
   await g.getByRole("button", { name: "Pause the gallery" }).click();
   const start = await at();

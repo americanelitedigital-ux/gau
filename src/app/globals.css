@@ -513,6 +513,12 @@
 body:has([data-music-dock]) .back-to-top {
   bottom: 9rem;
 }
+/* On phones the gallery's own music button is enough while the gallery is on screen */
+@media (width < 40rem) {
+  body:has([data-gallery][data-in-view]) [data-music-dock] {
+    display: none;
+  }
+}
 @media (width >= 40rem) {
   body:has([data-music-dock]) .back-to-top {
     right: 8.75rem;
@@ -645,7 +651,7 @@ body:has([data-music-dock]) .back-to-top {
    ========================================================================================== */
 @layer components {
   .gallery {
-    --w: min(64vw, 70rem, calc((100svh - 21rem) * 1.7778));
+    --w: min(64vw, 70rem, calc((100svh - 25rem) * 1.7778));
     --w-safe: max(var(--w), 34rem);
     position: relative;
     overflow: hidden;
@@ -653,12 +659,12 @@ body:has([data-music-dock]) .back-to-top {
     color: white;
   }
   .gallery:fullscreen {
-    --w-safe: min(76vw, calc((100svh - 24rem) * 1.7778));
+    --w-safe: min(76vw, calc((100svh - 27rem) * 1.7778));
     overflow-y: auto;
   }
   .gallery-room {
     position: relative;
-    height: calc(var(--w-safe) * 0.5625 + 11rem);
+    height: calc(var(--w-safe) * 0.5625 + 12.5rem);
     perspective: 1500px;
     perspective-origin: 50% 42%;
     user-select: none;
@@ -756,7 +762,7 @@ body:has([data-music-dock]) .back-to-top {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 6px 6px 0 0;
     background: #17123d;
     box-shadow:
       0 0 0 1px rgb(255 214 150 / 0.4),
@@ -769,6 +775,40 @@ body:has([data-music-dock]) .back-to-top {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* The plaque at the foot of every picture: GAU's seal and name */
+  .gallery-plaque {
+    position: relative;
+    display: flex;
+    height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-top: 1px solid rgb(255 200 120 / 0.85);
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(to bottom, #1d1650, #0f0b30);
+    box-shadow: 0 0 0 1px rgb(255 214 150 / 0.4);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1;
+    color: #ffd79a;
+    white-space: nowrap;
+  }
+  .gallery-plaque img,
+  .gallery-plaque i {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .gallery-plaque[data-small] {
+    height: 2.25rem;
+    gap: 0.4rem;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: clamp(0.8rem, 3.4vw, 1.05rem);
+  }
+  .gallery-plaque[data-small] img {
+    width: 1.6rem;
+    height: 1.6rem;
   }
   .gallery-sharp {
     animation: fade-in 0.7s ease both;
@@ -900,7 +940,7 @@ body:has([data-music-dock]) .back-to-top {
       --w-safe: 88vw;
     }
     .gallery-room {
-      height: calc(88vw * 0.82 + 13rem);
+      height: calc(88vw * 0.82 + 15.5rem);
       perspective: 900px;
     }
     /* A taller picture fills a phone better; the sides are cropped a little */
@@ -910,6 +950,14 @@ body:has([data-music-dock]) .back-to-top {
     .gallery-card {
       --yy: var(--ym);
       top: 48%;
+    }
+    .gallery-plaque:not([data-small]) {
+      height: 2.75rem;
+      font-size: 1.25rem;
+    }
+    .gallery-plaque:not([data-small]) :is(img, i) {
+      width: 2rem;
+      height: 2rem;
     }
     .gallery-reflection {
       display: none;
