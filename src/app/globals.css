@@ -62,6 +62,7 @@
 
   /* The dark room of the illustration gallery and the hero */
   --color-night: #0b0826;
+  --color-gold-light: #ffd693; /* gold letters on the banner picture */
 
   --font-display: "Libre Caslon Display", "Caslon Fallback", Georgia, serif;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -578,35 +579,49 @@ body:has([data-music-dock]) .back-to-top {
 }
 
 /* ==========================================================================================
-   Hero: the campus banner. The picture keeps its own colours at the top; only its foot fades into the page's
-   night blue, where the words begin
+   Hero: the campus banner. The picture lies behind the whole section, under a light tint only: clear at the top,
+   and still easy to see behind the words, the buttons and the numbers (Dr. Davidson, 24 Dec 2026)
    ========================================================================================== */
 @layer components {
   .hero {
-    --scene: 90vw;
-    --words: 0.7;
+    /* Where the words begin: just below the building */
+    --words: 63vw;
+    --tint: 0.5;
+  }
+  .hero-picture {
+    height: 165vw;
   }
   @media (width >= 40rem) {
     .hero {
-      --scene: 72vw;
-      --words: 0.6;
+      --words: 48vw;
+    }
+    .hero-picture {
+      height: 125vw;
     }
   }
   @media (width >= 64rem) {
     .hero {
-      /* The whole width of the picture; its foot is trimmed when the window is low */
-      --scene: min(56.25vw, max(34rem, 100svh - 7rem));
-      --words: 0.52;
+      --words: calc(min(56.25vw, max(34rem, 100svh - 7rem)) * 0.52);
+      --tint: 0.42;
+    }
+    .hero-picture {
+      height: 100%;
     }
   }
-  .hero-picture {
-    height: var(--scene);
-  }
   .hero-words {
-    padding-top: calc(var(--scene) * var(--words));
+    padding-top: var(--words);
+    text-shadow:
+      0 0 3px rgb(11 8 38 / 0.9),
+      0 1px 10px rgb(11 8 38 / 0.85),
+      0 0 26px rgb(11 8 38 / 0.7);
   }
-  .hero-title {
-    text-shadow: 0 2px 18px rgb(11 8 38 / 0.7);
+  /* A lighter gold than elsewhere: these thin letters stand on the picture itself */
+  .hero-words h1 em {
+    color: var(--color-gold-light);
+  }
+  /* Dark letters on the gold button, and the white search box, need no shadow */
+  .hero-words :is(form, [data-hero-main] a:first-child) {
+    text-shadow: none;
   }
   .hero-scene img {
     animation: hero-push 30s ease-in-out infinite alternate;
@@ -616,16 +631,20 @@ body:has([data-music-dock]) .back-to-top {
   .hero-scene > span {
     display: none;
   }
-  /* Starts just above the words, so white text always has contrast and the building stays bright */
   .hero-shade {
-    --at: calc(var(--words) * 100%);
-    background: linear-gradient(
-      to bottom,
-      transparent calc(var(--at) - 16%),
-      rgb(11 8 38 / 0.78) var(--at),
-      rgb(11 8 38 / 0.9) calc(var(--at) + 16%),
-      var(--color-night) 100%
-    );
+    background:
+      linear-gradient(to bottom, transparent calc(var(--words) - 7rem), rgb(11 8 38 / var(--tint)) calc(var(--words) + 1rem)),
+      linear-gradient(to bottom, transparent 78%, var(--color-night) 100%);
+  }
+  @media (width >= 64rem) {
+    /* A little deeper only where the paragraph, the gold words and the numbers stand */
+    .hero-shade {
+      background:
+        linear-gradient(to bottom, transparent calc(var(--words) - 7rem), rgb(11 8 38 / var(--tint)) calc(var(--words) + 1rem)),
+        radial-gradient(60% 34% at 22% 58%, rgb(11 8 38 / 0.5), transparent 100%),
+        radial-gradient(34% 5.5rem at 70% calc(var(--words) + 2.4rem), rgb(11 8 38 / 0.42), transparent 100%),
+        linear-gradient(to bottom, transparent 78%, rgb(11 8 38 / 0.3) 86%);
+    }
   }
 }
 @keyframes hero-push {

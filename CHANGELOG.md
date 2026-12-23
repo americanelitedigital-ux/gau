@@ -1,5 +1,12 @@
 # Changelog
 
+## 24 Dec 2026: the banner picture shows through the blue
+
+- Home page banner: the picture now lies behind the whole section, under a light tint instead of solid blue, so the
+  waterfalls, the bridge and the gardens stay in view behind the headline, the buttons and the numbers. Asked for by
+  Dr. Davidson. Lighter gold letters and a soft text shadow keep the words readable: contrast measured on the picture at
+  five screen sizes, all within WCAG AA (4.5:1, large letters 3:1).
+
 ## 24 Dec 2026: the GAU name on every gallery picture
 
 - Every gallery picture now has a plaque along its foot with GAU's seal and "Global Allied Universities"

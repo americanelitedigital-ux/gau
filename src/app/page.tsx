@@ -173,7 +173,7 @@ export default function HomePage() {
           promise stands at its foot, with the calls to action, search and the offerings at a glance ---------------- */}
       <section className="hero on-dark relative isolate overflow-hidden bg-night text-white">
         <div className="hero-picture absolute inset-x-0 top-0 -z-10 overflow-hidden">
-          <ImageSlot id="home-scene" priority sizes="(min-width: 1024px) 100vw, 160vw" position="30% 0%" className="hero-scene absolute inset-0" />
+          <ImageSlot id="home-scene" priority sizes="(min-width: 1024px) 120vw, (min-width: 640px) 222vw, 293vw" position="37% 0%" className="hero-scene absolute inset-0" />
           <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
         </div>
         <span aria-hidden="true" className="absolute top-3 right-3 rounded bg-night/75 px-2 py-0.5 text-xs text-white">
@@ -181,8 +181,8 @@ export default function HomePage() {
         </span>
         <div className="hero-words mx-auto max-w-7xl px-4 pb-10 sm:px-6">
           {/* On wide screens the same words already stand in the bar at the top of the page */}
-          <p className="animate-rise text-base text-brand-soft sm:text-lg lg:hidden">{h.identity}</p>
-          <h1 className="hero-title animate-rise mt-2 text-[clamp(2.1rem,10.6vw,3.75rem)] leading-[1.06] text-balance text-white [--d:100ms] sm:text-6xl xl:text-[3.6rem]">
+          <p className="animate-rise text-base font-medium text-white sm:text-lg lg:hidden">{h.identity}</p>
+          <h1 className="animate-rise mt-2 text-[clamp(2.1rem,10.6vw,3.75rem)] leading-[1.06] text-balance text-white [--d:100ms] sm:text-6xl xl:text-[3.6rem]">
             <Claim
               status={h.status as "approved" | "pending"}
               reviewRef="Homepage copy supplied by GAU; content/home.json"
@@ -216,7 +216,7 @@ export default function HomePage() {
           <div data-hero-main="" className="mt-7 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
             <div className="min-w-0">
               <p className="animate-rise text-lg font-semibold text-white [--d:150ms]">{h.tagline}</p>
-              <p className="animate-rise mt-2 max-w-3xl text-lg leading-relaxed text-white/85 [--d:200ms]">{h.intro}</p>
+              <p className="animate-rise mt-2 max-w-3xl text-lg leading-relaxed text-white [--d:200ms]">{h.intro}</p>
 
               {/* The three calls to action from GAU's copy */}
               <div className="animate-rise mt-6 flex flex-wrap gap-3 [--d:250ms]">
@@ -269,21 +269,21 @@ export default function HomePage() {
           </ul>
 
           {/* The offerings at a glance */}
-          <dl className="mt-10 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 gap-y-8 border-t border-white/35 pt-8 md:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-white/20 md:pl-8" : ""}`}>
+              <div key={s.label} className={`px-1 ${i ? "md:border-l md:border-white/35 md:pl-8" : ""}`}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block font-display text-4xl text-brand-soft sm:text-5xl">
+                  <span className="block font-display text-4xl text-gold-light sm:text-5xl">
                     {s.count !== undefined ? <CountUp value={s.count} /> : s.value}
                   </span>
-                  <span className="mt-1 block text-sm text-white/80">{s.label}</span>
+                  <span className="mt-1 block text-sm font-medium text-white">{s.label}</span>
                 </dd>
               </div>
             ))}
           </dl>
           {/* The disclaimers sit at the bottom of the page; this link keeps them one step away */}
-          <p className="mt-8 text-sm text-white/80">
+          <p className="mt-8 text-sm text-white">
             Online, non-degree professional certificate courses.{" "}
             <a href="#important-information" className="font-semibold text-white underline underline-offset-2 hover:text-brand-soft">
               Important information about GAU
@@ -691,7 +691,7 @@ function HeroTile({ slot, href, caption, delay }: { slot: string; href: string; 
     <li className={`animate-rise ${delay}`}>
       <Link
         href={href}
-        className="group flex h-full items-center gap-4 rounded-lg border border-white/20 bg-night/70 p-2 pr-5 text-white no-underline backdrop-blur-md transition hover:border-brand-soft hover:bg-night/90"
+        className="group flex h-full items-center gap-4 rounded-lg border border-white/35 bg-night/45 p-2 pr-5 text-white no-underline backdrop-blur-sm transition hover:border-brand-soft hover:bg-night/80"
       >
         <ImageSlot id={slot} sizes="112px" className="h-18 w-28 shrink-0 rounded-md" />
         <span className="min-w-0 flex-1 leading-snug font-semibold">{caption}</span>
