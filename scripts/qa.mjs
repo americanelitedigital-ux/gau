@@ -560,8 +560,40 @@ else
     if (await desk.locator(".pending-box, .review-only").count()) throw new Error("review markers on a production page");
   });
 await check("Contact details and policy links in the footer", async () => {
-  for (const href of ["mailto:info@globalallieduniversities.com", "tel:+13107666600", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/"])
+  for (const href of ["mailto:info@globalallieduniversities.com", "tel:+12132694000", "/legal/terms/", "/legal/privacy/", "/legal/refunds/", "/legal/accessibility/"])
     if (!(await desk.locator(`footer a[href='${href}']`).count())) throw new Error(`footer link ${href} missing`);
+  const footer = await desk.locator("footer").innerText();
+  if (!/Global Allied Educational Institutions\s+213-269-4000/.test(footer)) throw new Error("the name and phone number are not together in the footer");
+});
+await check("Floating buttons never cover the last lines of the footer", async () => {
+  const p = await browser.newPage();
+  const widths = [360, 390, 640, 820, 1024, 1280, 1440, 1920];
+  try {
+    for (const width of widths) {
+      await p.setViewportSize({ width, height: 844 });
+      await p.goto(BASE + "/", { waitUntil: "load" }); // the home page shows all three buttons
+      await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await p.waitForTimeout(700);
+      const hits = await p.evaluate(() => {
+        const texts = [...document.querySelectorAll("[data-footer-end] p")].flatMap((el) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return [...r.getClientRects()].map((b) => ({ b, t: el.textContent.slice(0, 30) }));
+        });
+        if (!texts.length) return ["no footer text found"];
+        const floats = [...document.querySelectorAll("button, a")].filter((el) => getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().width > 0);
+        if (floats.length < 3) return [`only ${floats.length} floating buttons found`];
+        return floats.flatMap((el) => {
+          const f = el.getBoundingClientRect();
+          return texts.filter(({ b }) => b.left < f.right && b.right > f.left && b.top < f.bottom && b.bottom > f.top).map(({ t }) => `"${el.textContent.trim() || el.getAttribute("aria-label")}" covers "${t}"`);
+        });
+      });
+      if (hits.length) throw new Error(`${width}px: ${hits.join("; ")}`);
+    }
+  } finally {
+    await p.close();
+  }
+  return `${widths.length} screen widths`;
 });
 await check("Browser-tab and home-screen icons (GAU seal) load", async () => {
   const icons = await desk.evaluate(() =>

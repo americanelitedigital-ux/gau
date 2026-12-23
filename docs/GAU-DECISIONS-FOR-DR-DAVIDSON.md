@@ -40,7 +40,7 @@ The open points at the end need a decision or an action, but they do not block l
 | 12 | About page | Mission, the formula, the Lion Pride Leadership Philosophy, your biography and credentials (with GAU's note that they are listed for context only), faculty, motto | GAU's Mission, Founder and Faculty pages |
 | 13 | FAQ | 14 questions on the Admissions page | GAU's FAQ page |
 | 14 | Policies | Terms of Use, Privacy Policy and Refund Policy are GAU's published policies, adapted for this website: its address, the hosting (Vercel), the contact form (Brevo), no cookies, and the new contact details. The Accessibility statement describes this website | GAU's own policies. Legal review recommended, not blocking |
-| 15 | Contact details | info@globalallieduniversities.com, +1 (310) 766-6600 | Given by Zaka |
+| 15 | Contact details | info@globalallieduniversities.com, 213-269-4000 | Given by Zaka |
 | 16 | Photographs and seals | 16 licensed stock photos (illustrations only, without labels), your portrait, and the GAU seal plus six school seals from GAU's sites | Zaka's decision |
 | 17 | Publication check | A purchase test is no longer required to publish. Instead, every course link must have answered at the last link check. A purchase test is still recommended | Zaka's instruction; nothing on this website takes payment |
 | 18 | Homepage (10 Dec 2026) | GAU's homepage copy, word for word: the promise, benefits, mission and the three calls to action lead the page; the offerings come first; the disclaimers move to an "Important information" section at the bottom, linked from the top of the page; the site says six universities and schools throughout | GAU's copy and instruction of 10 Dec 2026, relayed by Zaka |

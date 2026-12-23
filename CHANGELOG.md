@@ -1,5 +1,11 @@
 # Changelog
 
+## 23 Dec 2026: new phone number
+
+- Phone is now 213-269-4000 everywhere (it was +1 (310) 766-6600): footer, contact page, school pages, FAQ and policies. The footer shows
+  it under "Global Allied Educational Institutions". Given by Zaka.
+- The last footer lines are centred, so the Music and Ask GAU buttons no longer cover them; `npm run qa` checks this.
+
 ## 23 Dec 2026: six-diamond redesign
 
 From the client's master prompt of 23 Dec 2026.

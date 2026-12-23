@@ -76,12 +76,16 @@ export function SiteFooter() {
                   {site.contact.email}
                 </a>
               </li>
-              <li>
-                <a href={site.contact.phoneHref} className="inline-flex min-h-10 items-center text-white/80 no-underline hover:text-brand-soft">
-                  {site.contact.phone}
-                </a>
-              </li>
             </ul>
+            <p className="mt-4 border-l-2 border-brand/70 pl-4">
+              <span className="block text-sm font-semibold text-white">{site.contact.phoneName}</span>
+              <a
+                href={site.contact.phoneHref}
+                className="inline-flex min-h-11 items-center text-xl font-semibold tracking-wide whitespace-nowrap text-brand-soft tabular-nums no-underline hover:text-white"
+              >
+                {site.contact.phone}
+              </a>
+            </p>
           </div>
           {COLUMNS.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
@@ -98,8 +102,9 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
+        {/* Kept away from the bottom corners, where the music, Ask GAU and back-to-top buttons float */}
+        <div data-footer-end="" className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:items-center sm:text-center xl:flex-row xl:justify-center xl:gap-x-10">
+          <p className="max-w-[12.5rem] sm:max-w-xs xl:max-w-none">Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
           <p>
             © {new Date().getFullYear()} {site.brand.name}
           </p>

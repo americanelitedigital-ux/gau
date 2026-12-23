@@ -361,11 +361,12 @@ collections:
               - *status
               - *approval
               - { label: Email, name: email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter an email address"] }
-              - { label: Phone (as shown), name: phone, widget: string, hint: "For example +1 (310) 766-6600" }
+              - { label: Name above the phone number, name: phoneName, widget: string, hint: "Shown at the bottom of every page" }
+              - { label: Phone (as shown), name: phone, widget: string, hint: "For example 213-269-4000. The FAQ and policy pages have the number in their text: change it there too." }
               - label: Phone link
                 name: phoneHref
                 widget: string
-                pattern: ['^tel:\+\d+$', "tel:+ followed by the digits only, for example tel:+13107666600"]
+                pattern: ['^tel:\+\d+$', "tel:+ followed by the digits only, for example tel:+12132694000"]
                 hint: The same number as digits only, so phones can dial it.
           - label: How enrollment works
             name: enrollmentSteps

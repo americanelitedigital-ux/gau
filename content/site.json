@@ -36,13 +36,14 @@
   },
   "contact": {
     "email": "info@globalallieduniversities.com",
-    "phone": "+1 (310) 766-6600",
-    "phoneHref": "tel:+13107666600",
+    "phoneName": "Global Allied Educational Institutions",
+    "phone": "213-269-4000",
+    "phoneHref": "tel:+12132694000",
     "status": "approved",
     "approval": {
       "by": "Zaka, for Dr. Davidson",
-      "on": "2026-12-06",
-      "basis": "Given by Zaka for this website."
+      "on": "2026-12-23",
+      "basis": "Email given by Zaka on 6 Dec 2026; phone number and the name above it given by Zaka on 23 Dec 2026."
     }
   },
   "platforms": {

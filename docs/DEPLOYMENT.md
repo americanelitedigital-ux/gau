@@ -145,7 +145,7 @@ New courses on the live sites are reported, not added. Each new course needs:
 | 5 | Kajabi offer links matched to courses | Developer | Done: 34 of 34, from the store's own cards |
 | 6 | Disclosures, About, FAQ, school profiles, policies (GAU's own wording) | Zaka for Dr. Davidson | Done 6 Dec; legal review recommended |
 | 7 | Photos, founder portrait and seals approved | Zaka for Dr. Davidson | Done 6 Dec |
-| 8 | Contact details | Zaka | Done: info@globalallieduniversities.com, +1 (310) 766-6600 |
+| 8 | Contact details | Zaka | Done: info@globalallieduniversities.com, 213-269-4000 |
 | 9 | `npm run check:production` passes | Developer | Done |
 | 10 | `npm run qa` passes on the production build | Developer | Done (25 pages, 3 widths, 0 accessibility issues, 0 broken links) |
 | 11 | Push to `main` | Zaka's go-ahead | Waiting |
