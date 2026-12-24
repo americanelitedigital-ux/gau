@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GalleryIntro } from "@/components/gallery-intro";
+import { GalleryIntro, GalleryStory } from "@/components/gallery-intro";
 import { GalleryPage } from "@/components/gallery-page";
 import { getGallery } from "@/lib/gallery";
 import { pageMeta } from "@/lib/seo";
@@ -16,7 +16,9 @@ export default function Page() {
       <section aria-labelledby="gallery-title" className="on-dark bg-night text-white">
         <GalleryIntro as="h1" id="gallery-title" />
       </section>
-      <GalleryPage {...getGallery()} />
+      <GalleryPage {...getGallery()}>
+        <GalleryStory />
+      </GalleryPage>
     </>
   );
 }

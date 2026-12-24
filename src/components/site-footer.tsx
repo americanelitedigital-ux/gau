@@ -103,8 +103,8 @@ export function SiteFooter() {
           ))}
         </div>
         {/* Kept away from the bottom corners, where the music, Ask GAU and back-to-top buttons float */}
-        <div data-footer-end="" className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:items-center sm:text-center xl:flex-row xl:justify-center xl:gap-x-10">
-          <p className="max-w-[12.5rem] sm:max-w-xs xl:max-w-none">Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
+        <div data-footer-end="" className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:items-center sm:text-center 2xl:flex-row 2xl:justify-center 2xl:gap-x-10">
+          <p className="max-w-[12.5rem] sm:max-w-xs 2xl:max-w-none">Enrollment and payment take place on Kajabi and Thinkific. Prices are set on those platforms.</p>
           <p>
             © {new Date().getFullYear()} {site.brand.name}
           </p>

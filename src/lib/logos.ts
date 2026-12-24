@@ -10,6 +10,8 @@ export interface Logo {
   nameOnLogo: string;
   placements: string[];
   file: string;
+  /** A larger file, for the logos that are also shown big */
+  large?: string;
   alt: string;
   original: { url: string; foundOn: string; usedThereAs: string; size: string; retrievedOn: string };
   mask: "circle" | "none";

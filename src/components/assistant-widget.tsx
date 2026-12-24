@@ -100,6 +100,7 @@ export function AssistantWidget({ mode }: { mode: Mode }) {
           aria-expanded={false}
           aria-controls={panelId}
           onClick={() => setOpen(true)}
+          data-ask-gau=""
           className="fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-indigo-900 px-4 py-3 font-semibold text-white shadow-[0_12px_28px_-10px_rgb(17_24_39/0.55)] transition hover:-translate-y-0.5 hover:bg-indigo-800 sm:right-6 sm:bottom-22"
         >
           <ChatIcon className="size-5" />

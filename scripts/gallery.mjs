@@ -1,7 +1,9 @@
 // Makes the web versions of the illustration gallery (content/gallery.json) from assets/originals/gallery/.
 //   npm run gallery              every picture that has no web version yet
 //   npm run gallery -- --all     every picture again
-// Output per picture: public/images/<file>.webp (up to 1,400px wide) and public/images/<file>-640.webp.
+// Output per picture: public/images/<file>.webp (1,672px wide, for the near full-width stage)
+// and public/images/<file>-640.webp. Smaller originals (about 1,100px) are enlarged here with a good filter and a light
+// sharpening, which looks clearly better than letting the browser stretch them.
 // Also writes content/gallery-tones.json: three colours per picture (top, middle, foot), painted in the frame until the
 // picture has loaded, so a frame is never empty.
 // A picture that is also used elsewhere on the site names its original in "original".
@@ -18,6 +20,7 @@ const all = process.argv.includes("--all");
 const images = path.join(root, "public", "images");
 mkdirSync(path.join(images, "gallery"), { recursive: true });
 
+const LARGE = 1672; // the width of the best originals
 const tones = {};
 let total = 0;
 let made = 0;
@@ -29,11 +32,13 @@ async function make(item) {
   const px = await sharp(raw).resize(1, 3, { fit: "fill" }).removeAlpha().raw().toBuffer();
   tones[item.id] = [0, 3, 6].map((o) => `#${px.subarray(o, o + 3).toString("hex")}`);
   const jobs = [[Math.min(640, width), `${item.file}-640.webp`, 54]];
-  if (own) jobs.push([Math.min(1400, width), `${item.file}.webp`, 56]);
+  if (own) jobs.push([LARGE, `${item.file}.webp`, 58]);
   for (const [w, name, quality] of jobs) {
     const out = path.join(images, name);
     if (all || !existsSync(out)) {
-      await sharp(raw).resize(w, Math.round((w * 9) / 16), { fit: "cover" }).webp({ quality, effort: 5 }).toFile(out);
+      let img = sharp(raw).resize(w, Math.round((w * 9) / 16), { fit: "cover", kernel: "lanczos3" });
+      if (w > width) img = img.sharpen({ sigma: 1.1, m1: 0.4, m2: 1.6 });
+      await img.webp({ quality, effort: 5 }).toFile(out);
       made++;
     }
     total += statSync(out).size;

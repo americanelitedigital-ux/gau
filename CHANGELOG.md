@@ -1,5 +1,27 @@
 # Changelog
 
+## 24 Dec 2026: "Website Refinement", the client's instructions carried out
+
+- **Institution nameplate** (`src/components/institution-brand.tsx`): the official seal on the left, "Global Allied Educational
+  Institutions" beside it in gold, "Global Educational Alliance" underneath, and "15 Institutions" (counted from
+  `content/home.json`). It stands right below the banner and, in the same treatment, heads "The wider family" on the home,
+  schools and alliance pages. The seal is GAU's own, in a larger file (`logos/gau-large.webp`, 480px).
+- **Pictures behind words**: blue tint 30%, only where words stand; the rest of each picture is clear. The letters carry a
+  soft halo. Banner, flagship panel and closing picture. Contrast measured on the pictures: WCAG AA at three screen sizes.
+- **Home page order**: banner; institution, introduction and figures; who we are, mission, vision; gallery; universities
+  and wider family; the schools that teach today; how we teach; what you can study; topics; tracks; featured courses;
+  enrollment; closing; important information. All wording is kept. What was said twice is said once: the three small tiles
+  in the banner are now large picture cards under "Find your way in", and the institution count left the row of figures.
+- **Gallery**: the picture fills the view under the header (up to 92% of the width, 95% on phones). Music, name and
+  controls take one line under it; Dr. Davidson's paragraphs follow below, his disclaimer stays directly above. The list
+  on `/gallery/` shows two large pictures to a row instead of three small ones. Picture files are 1,672px wide (were 1,400;
+  smaller originals are enlarged with a good filter). The 3D moves, depth, zoom and light are unchanged.
+- **Music on by default** on the pages with the gallery, with an ON/OFF switch. Browsers that refuse sound before the first
+  click show "Start music" and begin at that click; nothing is downloaded before. "Off" is remembered on the device (local
+  storage, no cookie). In step with the gallery: louder while the pictures are on screen, the light follows the music, and
+  pictures change on a note.
+- `npm run qa`: new checks for the nameplate, the size of the gallery picture, and music in both kinds of browser.
+
 ## 24 Dec 2026: the banner picture shows through the blue
 
 - Home page banner: the picture now lies behind the whole section, under a light tint instead of solid blue, so the

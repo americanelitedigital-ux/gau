@@ -46,6 +46,8 @@ for (const logo of logos) {
   const out = path.join(root, "public", "images", logo.file);
   mkdirSync(path.dirname(out), { recursive: true });
   await sharp(img).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toFile(out);
+  // The GAU seal also stands large in the institution panel (src/components/institution-brand.tsx)
+  if (logo.large) await sharp(trimmed).resize(480, 480, { fit: "contain", background: transparent }).webp({ quality: 88, alphaQuality: 92, effort: 6 }).toFile(path.join(root, "public", "images", logo.large));
   total += statSync(out).size;
   console.log(`${logo.id}: ${logo.file} (${Math.round(statSync(out).size / 1024)} KB)`);
 }
@@ -110,7 +112,7 @@ const lines = [
   "",
   "These are GAU's own seals, downloaded read-only from GAU's live Thinkific and Kajabi sites, where GAU publishes",
   "them. Nothing on those sites was changed. They are not stock images. Each one is trimmed, cut to a circle where",
-  "its square background would show, and saved as a 192px transparent WebP in `public/images/logos/`.",
+  "its square background would show, and saved as a 192px transparent WebP in `public/images/logos/` (the GAU seal also at 480px).",
   "",
   "| Logo | File (public/images/) | Name on the logo | Found on | Original | Retrieved | Status | Note |",
   "| --- | --- | --- | --- | --- | --- | --- | --- |",

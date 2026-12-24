@@ -4,6 +4,8 @@
 // room; the next three wait behind it at different depths. Each change is one camera move, and the moves alternate:
 //   from the right depth · from the left depth · from in front of the visitor, while the last one sinks away · from above
 // Only transform and opacity are animated, and only five pictures are on the page at any time, however many there are.
+// The picture takes nearly the whole width of the screen; everything else is kept to one line under it.
+// With music on, the room's light follows its loudness and a picture changes on a note (src/lib/music.ts).
 // It plays on its own while on screen; it waits for the next picture to be loaded before moving, so nothing flashes.
 // With "reduce motion" set it starts paused and pictures simply change. Pattern: WAI-ARIA carousel.
 
@@ -12,6 +14,7 @@ import type { GalleryChapter, GalleryPicture } from "@/lib/gallery";
 import { ChevronLeft, ChevronRight, ExpandIcon, PauseIcon, PlayIcon } from "./icons";
 import { GalleryPlaque } from "./gallery-plaque";
 import { MusicButton } from "./music-control";
+import { musicLoudness, onNextNote, setGalleryShown } from "@/lib/music";
 
 const INTERVAL = 7000;
 const AHEAD = 3; // pictures waiting in the depth
@@ -93,6 +96,7 @@ export function GalleryStage({
   const [focused, setFocused] = useState(false);
   const [near, setNear] = useState(false); // close enough to start loading
   const [inView, setInView] = useState(false);
+  const [barInView, setBarInView] = useState(false); // then the floating music switch steps aside
   const [hidden, setHidden] = useState(false);
   const [ready, setReady] = useState<ReadonlySet<string>>(() => new Set()); // large files loaded
   const [canExpand, setCanExpand] = useState(false);
@@ -145,9 +149,14 @@ export function GalleryStage({
     if (!running) return;
     const started = performance.now();
     const left = Math.max(300, INTERVAL + (nextReady ? 0 : 5000) - shownAt.current);
-    const timer = window.setTimeout(() => go(index + 1), left);
+    // When its time is over, the picture changes on the next note of the music, within a second and a half
+    let cancel = () => {};
+    const timer = window.setTimeout(() => {
+      cancel = onNextNote(() => go(index + 1), 1500);
+    }, left);
     return () => {
       window.clearTimeout(timer);
+      cancel();
       shownAt.current += performance.now() - started;
     };
   }, [running, index, nextReady, go]);
@@ -157,8 +166,11 @@ export function GalleryStage({
     if (!el) return;
     const soon = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "700px 0px" });
     const view = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
+    const bar = new IntersectionObserver(([e]) => setBarInView(e.isIntersecting));
     soon.observe(el);
     view.observe(el);
+    const barEl = el.querySelector(".gallery-bar [data-music-toggle]");
+    if (barEl) bar.observe(barEl);
     const onVisibility = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
     const frame = requestAnimationFrame(() => setCanExpand(Boolean(document.fullscreenEnabled)));
@@ -166,9 +178,25 @@ export function GalleryStage({
       cancelAnimationFrame(frame);
       soon.disconnect();
       view.disconnect();
+      bar.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
+
+  // The music swells while the pictures are on screen, and the light behind them follows it
+  useEffect(() => {
+    setGalleryShown(inView);
+    return () => setGalleryShown(false);
+  }, [inView]);
+  useEffect(() => {
+    if (!inView || hidden || reduced) return;
+    let smooth = 0;
+    const timer = window.setInterval(() => {
+      smooth += (musicLoudness() - smooth) * 0.45;
+      root.current?.style.setProperty("--level", smooth.toFixed(2));
+    }, 90);
+    return () => window.clearInterval(timer);
+  }, [inView, hidden, reduced]);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight") go(index + 1);
@@ -202,6 +230,7 @@ export function GalleryStage({
       aria-label="Campus illustrations"
       data-gallery=""
       data-in-view={inView ? "" : undefined}
+      data-bar-in-view={barInView ? "" : undefined}
       data-running={running ? "true" : "false"}
       data-index={index}
       className="gallery"
@@ -232,6 +261,7 @@ export function GalleryStage({
               })
             : null}
         </div>
+        <div aria-hidden="true" className="gallery-glow" />
         <div aria-hidden="true" className="gallery-beams" />
         <div aria-hidden="true" className="gallery-dust">
           {Array.from({ length: 16 }, (_, i) => (
@@ -276,7 +306,7 @@ export function GalleryStage({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={small(p)} alt={active ? p.alt : ""} width={640} height={360} draggable={false} />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {ready.has(p.id) ? <img data-double="" src={large(p)} alt="" width={1400} height={788} draggable={false} className="gallery-sharp" /> : null}
+                        {ready.has(p.id) ? <img data-double="" src={large(p)} alt="" width={1672} height={941} draggable={false} className="gallery-sharp" /> : null}
                       </>
                     ) : null}
                   </div>
@@ -298,54 +328,53 @@ export function GalleryStage({
           })}
         </div>
 
-        <button type="button" onClick={() => go(index - 1)} aria-label="Previous picture" className="gallery-arrow left-3 sm:left-6">
+        <button type="button" onClick={() => go(index - 1)} aria-label="Previous picture" className="gallery-arrow" data-side="left">
           <ChevronLeft className="size-5" />
         </button>
-        <button type="button" onClick={() => go(index + 1)} aria-label="Next picture" className="gallery-arrow right-3 sm:right-6">
+        <button type="button" onClick={() => go(index + 1)} aria-label="Next picture" className="gallery-arrow" data-side="right">
           <ChevronRight className="size-5" />
         </button>
       </div>
 
-      {/* The name of the picture, then the controls */}
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 sm:px-6">
-        <div key={current.id} className="carousel-caption min-h-24 text-center">
-          <p className="text-sm text-brand-soft">{chapterTitle}</p>
-          <p data-picture-name="" className="mt-1 font-display text-3xl leading-tight text-balance text-white sm:text-4xl">
+      {/* One line under the picture: the music, the picture's name, the controls */}
+      <div className="gallery-bar">
+        <MusicButton />
+        <div data-caption="" className="min-w-0 text-center">
+          <p key={current.id} data-picture-name="" title={chapterTitle} className="carousel-caption font-display text-2xl leading-tight text-balance text-white sm:text-3xl">
             {current.name}
           </p>
-        </div>
-        <div aria-hidden="true" className="mx-auto mt-4 h-px w-48 overflow-hidden bg-white/20">
-          <span
-            key={`${chapter}-${index}`}
-            className="carousel-progress block h-full bg-brand-soft"
-            style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: running ? "running" : "paused" }}
-          />
-        </div>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 md:justify-between">
-          <MusicButton />
-          <div className="flex items-center gap-3">
-            <p className="text-sm text-white/70 tabular-nums">
-              {index + 1} of {n}
-            </p>
-            <button type="button" onClick={() => setUserPaused(!paused)} aria-label={paused ? "Play the gallery" : "Pause the gallery"} className="gallery-round">
-              {paused ? <PlayIcon className="size-4" /> : <PauseIcon className="size-4" />}
-            </button>
-            {canExpand ? (
-              <button
-                type="button"
-                aria-label="Full screen on or off"
-                className="gallery-round"
-                onClick={() => {
-                  if (document.fullscreenElement) void document.exitFullscreen();
-                  else root.current?.requestFullscreen().catch(() => {});
-                }}
-              >
-                <ExpandIcon className="size-4" />
-              </button>
-            ) : null}
+          <div aria-hidden="true" className="mx-auto mt-2 h-px w-40 overflow-hidden bg-white/20">
+            <span
+              key={`${chapter}-${index}`}
+              className="carousel-progress block h-full bg-brand-soft"
+              style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: running ? "running" : "paused" }}
+            />
           </div>
         </div>
+        <div className="flex items-center justify-end gap-3">
+          <p className="text-sm whitespace-nowrap text-white/70 tabular-nums">
+            {index + 1} of {n}
+          </p>
+          <button type="button" onClick={() => setUserPaused(!paused)} aria-label={paused ? "Play the gallery" : "Pause the gallery"} className="gallery-round">
+            {paused ? <PlayIcon className="size-4" /> : <PauseIcon className="size-4" />}
+          </button>
+          {canExpand ? (
+            <button
+              type="button"
+              aria-label="Full screen on or off"
+              className="gallery-round"
+              onClick={() => {
+                if (document.fullscreenElement) void document.exitFullscreen();
+                else root.current?.requestFullscreen().catch(() => {});
+              }}
+            >
+              <ExpandIcon className="size-4" />
+            </button>
+          ) : null}
+        </div>
+      </div>
 
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 sm:px-6">
         <div role="group" aria-label="Choose a chapter" className="gallery-chapters">
           {[{ id: "all", title: "The whole journey", count: pictures.length }, ...chapters].map((c) => (
             <button

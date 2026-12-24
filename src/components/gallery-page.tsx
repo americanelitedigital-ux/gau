@@ -1,14 +1,15 @@
 "use client";
 
-// The whole illustration gallery on one page: the stage, then every picture with its name, chapter by chapter.
+// The whole illustration gallery on one page: the stage, Dr. Davidson's words about it (children), then every picture
+// with its name, chapter by chapter, two to a row and nearly as wide as the screen.
 // Choosing a picture in the list shows it on the stage.
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import type { GalleryChapter, GalleryPicture } from "@/lib/gallery";
 import { GalleryPlaque } from "./gallery-plaque";
 import { GalleryStage } from "./gallery-stage";
 
-export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPicture[]; chapters: GalleryChapter[]; tag: string }) {
+export function GalleryPage({ pictures, chapters, tag, children }: { pictures: GalleryPicture[]; chapters: GalleryChapter[]; tag: string; children: ReactNode }) {
   const [show, setShow] = useState<{ id: string; n: number }>();
   const [current, setCurrent] = useState("");
   const top = useRef<HTMLDivElement>(null);
@@ -18,13 +19,21 @@ export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPict
       <div ref={top} className="on-dark scroll-mt-20">
         <GalleryStage pictures={pictures} chapters={chapters} tag={tag} showId={show} onShown={onShown} />
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div className="on-dark bg-night text-white">{children}</div>
+      <div className="mx-auto max-w-[110rem] px-4 py-20 sm:px-6 lg:px-10">
+        <nav aria-label="Chapters" className="mb-16 flex flex-wrap gap-x-7 gap-y-1">
+          {chapters.map((c) => (
+            <a key={c.id} href={`#chapter-${c.id}`} className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand-ink hover:decoration-brand-ink">
+              {c.title}
+            </a>
+          ))}
+        </nav>
         {chapters.map((c) => (
-          <section key={c.id} aria-labelledby={`chapter-${c.id}`} className="mt-20 first:mt-0">
-            <h2 id={`chapter-${c.id}`} className="border-b border-line pb-4 text-3xl text-ink sm:text-4xl">
+          <section key={c.id} aria-labelledby={`chapter-${c.id}`} className="mt-24 first-of-type:mt-0">
+            <h2 id={`chapter-${c.id}`} className="scroll-mt-32 text-4xl text-ink sm:text-5xl">
               {c.title}
             </h2>
-            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3">
+            <ul className="mt-9 grid gap-x-8 gap-y-12 sm:grid-cols-2">
               {pictures
                 .filter((p) => p.chapter === c.id)
                 .map((p) => (
@@ -43,6 +52,8 @@ export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPict
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={`/images/${p.file}-640.webp`}
+                            srcSet={`/images/${p.file}-640.webp 640w, /images/${p.file}.webp 1672w`}
+                            sizes="(min-width: 1760px) 840px, (min-width: 640px) 48vw, 100vw"
                             alt={p.alt}
                             width={640}
                             height={360}
@@ -50,13 +61,13 @@ export function GalleryPage({ pictures, chapters, tag }: { pictures: GalleryPict
                             decoding="async"
                             className="size-full object-cover transition duration-700 group-hover:scale-105"
                           />
-                          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] leading-tight text-white">
+                          <span aria-hidden="true" className="absolute bottom-2 left-2 rounded bg-black/65 px-1.5 py-0.5 text-xs leading-tight text-white">
                             {tag}
                           </span>
                         </span>
-                        <GalleryPlaque small />
+                        <GalleryPlaque />
                       </span>
-                      <span className="mt-3 block leading-snug font-semibold text-ink group-hover:text-brand-ink">{p.name}</span>
+                      <span className="mt-4 block font-display text-2xl leading-snug text-ink group-hover:text-brand-ink">{p.name}</span>
                     </button>
                   </li>
                 ))}

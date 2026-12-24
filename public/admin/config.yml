@@ -111,7 +111,8 @@ collections:
               - { label: Source note, name: source, widget: text }
               - { label: Small heading, name: eyebrow, widget: string }
               - { label: Main platform name, name: platform, widget: string }
-              - { label: Words after the total number, name: totalLabel, widget: string }
+              - { label: Line under the platform name, name: alliance, widget: string }
+              - { label: Word after the total number, name: totalLabel, widget: string }
               - { label: Line under the universities heading, name: lead, widget: string }
               - { label: Heading above the academies and institutes, name: wider, widget: string }
               - label: Groups
@@ -121,6 +122,7 @@ collections:
                 fields:
                   - { label: Key, name: key, widget: select, options: [universities, academies, institutes] }
                   - { label: Title, name: title, widget: string }
+                  - { label: Short word for the count, name: short, widget: string }
                   - { label: Kind (plural), name: kind, widget: string }
                   - label: Institutions
                     name: items

@@ -37,10 +37,12 @@
     "source": "The client’s list of GAU institutions, supplied 20 Dec 2026 (Zaka, for Dr. Davidson). Names used word for word; only the list numbering was corrected. The sixth university had no area label in the list, so none is shown. Area labels updated from the client’s structure of 23 Dec 2026 (Leadership, Healthcare, Naturopathic Medicine, Psychospiritual Medicine, Science and Technology). “Sciences” stays in the sixth name: without the s it is the name of an existing university in Lebanon (docs/SITE-PLAN.md, question 2).",
     "eyebrow": "Our family of institutions",
     "platform": "Global Allied Educational Institutions",
-    "totalLabel": "educational institutions so far",
+    "alliance": "Global Educational Alliance",
+    "totalLabel": "Institutions",
     "groups": [
       {
         "key": "universities",
+        "short": "universities",
         "title": "Global Allied Universities",
         "kind": "Private universities",
         "items": [
@@ -72,6 +74,7 @@
       },
       {
         "key": "academies",
+        "short": "academies",
         "title": "Academies",
         "kind": "Academies",
         "items": [
@@ -97,6 +100,7 @@
       },
       {
         "key": "institutes",
+        "short": "institutes",
         "title": "Educational institutes",
         "kind": "Institutes",
         "items": [

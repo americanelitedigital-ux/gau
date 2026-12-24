@@ -92,7 +92,8 @@ await new Promise((resolve) => server.stdout.on("data", (d) => String(d).include
 
 const { chromium } = require("playwright-core");
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const browser = await chromium.launch({ channel: "msedge", headless: true });
+// Like a visitor's own browser: no sound before the first click
+const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--autoplay-policy=document-user-activation-required"] });
 
 const PAGES = [
   "/", "/courses/", "/courses/guhs-mapping-who-owns-what/", "/courses/aeu-telehealth-program-operations/",
@@ -217,6 +218,8 @@ async function check(name, fn) {
   }
 }
 const desk = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+// Music has checks of its own; here it would keep the network busy and "networkidle" would never come
+await desk.addInitScript(() => localStorage.setItem("gau-music", "off"));
 await check("404 page for an unknown address", async () => {
   const r = await desk.goto(BASE + "/no-such-page/");
   if (r.status() !== 404) throw new Error(`status ${r.status()}`);
@@ -368,32 +371,94 @@ await check("Dr. Davidson's gallery disclaimer stands directly above the picture
     if (gap < 0 || gap > 80) throw new Error(`${url}: ${Math.round(gap)}px between the disclaimer and the pictures`);
   }
 });
-await check("Music: silent until asked, plays, continues on the next page, stops, and is remembered", async () => {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const p = await ctx.newPage();
-  const files = [];
-  p.on("request", (r) => /\.mp3/.test(r.url()) && files.push(r.url()));
-  await p.goto(BASE + "/", { waitUntil: "networkidle" });
-  if (files.length) throw new Error("music downloaded before the visitor asked for it");
-  const dock = p.locator("button.fixed[data-music-toggle]");
-  const playing = () => p.locator("button.fixed .music-bars[data-playing]").waitFor({ timeout: 8000 });
-  await dock.click();
-  await playing();
-  await p.locator("header").getByRole("link", { name: "Free education" }).click();
-  await p.waitForURL("**/free-education/");
-  await playing();
-  await p.reload({ waitUntil: "networkidle" });
-  if ((await dock.getAttribute("aria-pressed")) !== "true") throw new Error("choice forgotten after a reload");
-  await p.locator("main h1").click();
-  await playing();
-  await dock.click();
-  await dock.waitFor({ state: "detached" }); // off again: the button only stays on pages with the gallery
-  await p.goto(BASE + "/", { waitUntil: "networkidle" });
-  if ((await dock.getAttribute("aria-pressed")) !== "false") throw new Error("music on again after the visitor turned it off");
-  const tracks = [...readFileSync(path.join(root, "src", "lib", "music.ts"), "utf8").matchAll(/src: "([^"]+)"/g)].map((m) => m[1]);
-  for (const t of tracks) if ((await p.request.head(BASE + t)).status() !== 200) throw new Error(`${t} missing`);
-  await ctx.close();
-  return `${tracks.length} recordings`;
+// Music is on by default (client's instruction of 24 Dec 2026). Browsers differ in whether they let a page play before
+// the first click, so both cases are tested, each in its own browser.
+const musicBrowser = (policy) => chromium.launch({ channel: "msedge", args: [`--autoplay-policy=${policy}`] });
+await check("Music, browser that allows it: plays on arrival, carries on to the next page, and stays off once turned off", async () => {
+  const own = await musicBrowser("no-user-gesture-required");
+  try {
+    const p = await (await own.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    const dock = p.locator("button[data-music-dock]");
+    const playing = () => p.locator("[data-music-dock] .music-bars[data-playing]").waitFor({ timeout: 8000 });
+    await p.goto(BASE + "/", { waitUntil: "load" });
+    await playing();
+    if (!/ON/.test(await dock.innerText())) throw new Error(`switch reads "${await dock.innerText()}"`);
+    await p.locator("header").getByRole("link", { name: "Free education" }).click();
+    await p.waitForURL("**/free-education/");
+    await playing();
+    await dock.click();
+    await dock.waitFor({ state: "detached" }); // off: the switch only stays on pages with the gallery
+    await p.goto(BASE + "/", { waitUntil: "load" });
+    await dock.waitFor();
+    await p.waitForTimeout(800);
+    if ((await dock.getAttribute("aria-pressed")) !== "false" || !/OFF/.test(await dock.innerText())) throw new Error("on again after the visitor turned it off");
+    const tracks = [...readFileSync(path.join(root, "src", "lib", "music.ts"), "utf8").matchAll(/src: "([^"]+)"/g)].map((m) => m[1]);
+    for (const f of tracks) if ((await p.request.head(BASE + f)).status() !== 200) throw new Error(`${f} missing`);
+    return `${tracks.length} recordings`;
+  } finally {
+    await own.close();
+  }
+});
+await check("Music, browser that blocks it: a Start music button, nothing downloaded, and it begins at the first click", async () => {
+  const own = await musicBrowser("document-user-activation-required");
+  try {
+    const p = await (await own.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    const files = [];
+    p.on("request", (r) => /\.mp3/.test(r.url()) && files.push(r.url()));
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    await p.locator("[data-music-dock][data-invite]", { hasText: "Start music" }).waitFor({ timeout: 5000 });
+    if (files.length) throw new Error("music downloaded although the browser does not play it");
+    await p.locator("main h1").click();
+    await p.locator("[data-music-dock] .music-bars[data-playing]").waitFor({ timeout: 8000 });
+    // The button itself starts it too, rather than turning it off
+    const q = await (await own.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
+    await q.goto(BASE + "/", { waitUntil: "networkidle" });
+    await q.locator("[data-music-dock][data-invite]").tap();
+    await q.locator("[data-music-dock] .music-bars[data-playing]").waitFor({ timeout: 8000 });
+  } finally {
+    await own.close();
+  }
+});
+await check("Gallery picture is large: nearly the whole width on phones and tablets, the whole view on wide screens", async () => {
+  const p = await browser.newPage();
+  const seen = [];
+  try {
+    for (const [width, height] of [[390, 844], [820, 1180], [1366, 768], [1440, 900], [1920, 1080]]) {
+      await p.setViewportSize({ width, height });
+      await p.goto(BASE + "/", { waitUntil: "load" });
+      const m = await p.evaluate(() => {
+        const f = document.querySelector(".gallery-card[data-active]");
+        return { w: f.offsetWidth, h: f.offsetHeight, head: document.querySelector("header").offsetHeight };
+      });
+      const wide = m.w / width;
+      const tall = m.h / (height - m.head);
+      if (wide < 0.9 && tall < 0.94) throw new Error(`${width}x${height}: ${Math.round(wide * 100)}% of the width, ${Math.round(tall * 100)}% of the height`);
+      seen.push(`${width}: ${Math.round(wide * 100)}%`);
+    }
+  } finally {
+    await p.close();
+  }
+  return seen.join(", ");
+});
+await check("Institution nameplate: seal, exact name, alliance and 15 Institutions, at the top of the home page and in the wider family", async () => {
+  const s = JSON.parse(readFileSync(path.join(root, "content", "home.json"), "utf8")).structure;
+  const total = s.groups.reduce((n, g) => n + g.items.length, 0);
+  for (const [url, n] of [["/", 2], ["/schools/", 1], ["/alliance/", 1]]) {
+    await desk.goto(BASE + url, { waitUntil: "networkidle" });
+    const plates = desk.locator("[data-institution-brand]");
+    if ((await plates.count()) !== n) throw new Error(`${url}: ${await plates.count()} nameplates`);
+    for (let i = 0; i < n; i++) {
+      await plates.nth(i).scrollIntoViewIfNeeded();
+      const m = await plates.nth(i).evaluate(async (el) => {
+        const img = el.querySelector("img");
+        await img.decode();
+        const name = el.querySelector(".nameplate-name"), sub = el.querySelector(".nameplate-alliance");
+        return { text: el.textContent.replace(/\s+/g, " "), seal: img.naturalWidth, left: img.getBoundingClientRect().right <= name.getBoundingClientRect().left, under: sub.getBoundingClientRect().top >= name.getBoundingClientRect().bottom - 2 };
+      });
+      if (!m.text.includes("Global Allied Educational Institutions") || !m.text.includes("Global Educational Alliance") || !m.text.includes(`${total} Institutions`)) throw new Error(`${url}: "${m.text}"`);
+      if (m.seal < 400 || !m.left || !m.under) throw new Error(`${url}: seal ${m.seal}px, left ${m.left}, alliance underneath ${m.under}`);
+    }
+  }
 });
 await check("The online education statement is word for word, once, and the old paragraph is gone", async () => {
   await desk.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -466,7 +531,7 @@ await check("All GAU institutions are listed the same way on the home, schools a
     const missing = names.filter((n) => !found.includes(n));
     if (missing.length || found.length !== names.length) throw new Error(`${url}: ${found.length} names, missing ${missing.join(", ")}`);
     const text = await desk.locator("#family").textContent();
-    if (!text.includes(`${names.length} educational institutions so far`) || !text.includes("Six private universities so far")) throw new Error(`${url}: totals missing`);
+    if (!text.includes(`${names.length} Institutions`) || !text.includes("Six private universities so far")) throw new Error(`${url}: totals missing`);
   }
   return `${names.length} institutions on 3 pages`;
 });
